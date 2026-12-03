@@ -1,5 +1,4 @@
 export const PROFILE = {
-  brand: 'MAJI',
   name: 'Vijay Pradhap S',
   headline: 'AI systems and full-stack software that verify what they output.',
   subheadline:
@@ -16,7 +15,7 @@ export const PROFILE = {
   photoUrl: './photo high quality.jpeg',
   about: {
     intro:
-      'I am Vijay Pradhap S, also known online as MAJI. After finishing my B.Sc. in Computer Science at Gandhigram Rural Institute, I stayed on for my MCA. Most of my time goes into building AI tools that check their own claims against real data, along with the backends and interfaces around them.',
+      'I am Vijay Pradhap S. After finishing my B.Sc. in Computer Science at Gandhigram Rural Institute, I stayed on for my MCA. Most of my time goes into building AI tools that check their own claims against real data, along with the backends and interfaces around them.',
     interests: [
       'Agentic workflows & Model Context Protocol (MCP)',
       'Retrieval-Augmented Generation (RAG) & grounded LLMs',

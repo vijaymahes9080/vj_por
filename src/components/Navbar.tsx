@@ -24,7 +24,6 @@ export default function Navbar() {
           <span className="font-display text-base font-bold tracking-tight text-ink group-hover:text-electric transition-colors">
             {PROFILE.name}
           </span>
-          <span className="font-mono text-xs text-muted">/ {PROFILE.brand}</span>
         </a>
 
         <div className="hidden items-center gap-1 md:flex">

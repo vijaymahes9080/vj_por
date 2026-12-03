@@ -23,7 +23,7 @@ export default function HeroSection({ reducedMotion }: { reducedMotion: boolean 
                   />
                   <div>
                     <p className="font-display text-sm font-bold text-white leading-tight">
-                      {PROFILE.name} <span className="font-mono text-xs text-electric">({PROFILE.brand})</span>
+                      {PROFILE.name}
                     </p>
                     <p className="font-mono text-[11px] text-slate-400">{PROFILE.roleLine}</p>
                   </div>

@@ -32,7 +32,7 @@ interface GitHubState {
   fromCache: boolean;
 }
 
-const CACHE_KEY = 'maji_gh_cache_v1';
+const CACHE_KEY = 'vj_gh_cache_v1';
 const CACHE_TTL_MS = 15 * 60 * 1000;
 
 const FALLBACK_USER: GitHubUser = {

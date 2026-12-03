@@ -201,7 +201,7 @@ export default function ContactSection() {
       </div>
 
       <footer className="mt-20 border-t border-white/[0.08] pt-8 flex flex-wrap items-center justify-between gap-4 text-xs text-muted">
-        <span>{PROFILE.name} ({PROFILE.brand}) · {PROFILE.educationShort}</span>
+        <span>{PROFILE.name} · {PROFILE.educationShort}</span>
         <span>Built with React, TypeScript &amp; Three.js</span>
       </footer>
     </section>

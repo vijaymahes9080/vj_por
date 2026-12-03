@@ -17,7 +17,7 @@ export default function CommandTerminal() {
     {
       id: 1,
       cmd: 'whoami',
-      out: `${PROFILE.name} (${PROFILE.brand}) — ${PROFILE.roleLine} · ${PROFILE.educationShort}`,
+      out: `${PROFILE.name} — ${PROFILE.roleLine} · ${PROFILE.educationShort}`,
     },
   ]);
 
@@ -35,7 +35,7 @@ export default function CommandTerminal() {
         out = 'Commands: whoami | projects | skills | github | resume | contact | clear';
         break;
       case 'whoami':
-        out = `${PROFILE.name} (${PROFILE.brand}) — ${PROFILE.status}`;
+        out = `${PROFILE.name} — ${PROFILE.status}`;
         break;
       case 'projects':
         out = PROJECTS.slice(0, 4)
@@ -73,7 +73,7 @@ export default function CommandTerminal() {
       <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
         <div className="flex items-center gap-2 font-mono text-xs text-slate-300">
           <TerminalIcon className="h-3.5 w-3.5 text-electric" />
-          <span>maji@portfolio:~</span>
+          <span>vijay@portfolio:~</span>
         </div>
         <div className="flex flex-wrap gap-1.5">
           {QUICK_CMDS.map((c) => (
