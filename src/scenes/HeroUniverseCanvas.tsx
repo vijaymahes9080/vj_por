@@ -158,9 +158,9 @@ function UniverseCore({ reducedMotion }: { reducedMotion: boolean }) {
         const m = monolithData[i];
         const a = m.phase + t * m.speed;
         dummy.position.set(
-          Math.cos(a) * m.radius + 1.4,
+          Math.cos(a) * m.radius,
           m.yOffset + Math.sin(t * 0.6 + m.phase) * 0.18,
-          Math.sin(a) * m.radius - 1.2
+          Math.sin(a) * m.radius
         );
         dummy.rotation.set(t * 0.3 + m.phase, t * 0.4 + m.phase, 0);
         dummy.scale.setScalar(m.scale);
@@ -172,14 +172,14 @@ function UniverseCore({ reducedMotion }: { reducedMotion: boolean }) {
 
     // Subtle mouse-responsive camera parallax
     if (!reducedMotion) {
-      camTarget.set(pointer.x * 0.65, pointer.y * 0.4, 7.2);
-      camera.position.lerp(camTarget, 0.04);
-      camera.lookAt(0.75, 0, 0);
+      camTarget.set(pointer.x * 0.55, pointer.y * 0.35, 6.2);
+      camera.position.lerp(camTarget, 0.05);
+      camera.lookAt(0, 0, 0);
     }
   });
 
   return (
-    <group position={[1.85, 0, -0.5]}>
+    <group position={[0, 0, 0]}>
       <points geometry={starGeo}>
         <shaderMaterial
           vertexShader={STAR_VERT}
