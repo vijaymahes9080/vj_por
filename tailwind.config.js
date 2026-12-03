@@ -4,17 +4,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        void: '#04060d',
-        obsidian: '#0a0f1d',
-        glass: 'rgba(12, 18, 34, 0.72)',
-        electric: '#38bdf8',
-        violet: '#8b5cf6',
-        cyanGlow: '#22d3ee',
+        void: '#0c0d10',
+        obsidian: '#14161b',
+        elevated: '#1b1e25',
+        ink: '#f2f0ea',
+        muted: '#a1a1aa',
+        electric: '#e29d48',
+        violet: '#7c98b3',
+        cyanGlow: '#d97706',
       },
       fontFamily: {
-        display: ['Outfit', 'system-ui', 'sans-serif'],
-        sans: ['Space Grotesk', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
+        display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
       },
     },
   },

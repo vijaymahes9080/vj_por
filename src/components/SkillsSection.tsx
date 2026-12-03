@@ -1,5 +1,4 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
-import { Network } from 'lucide-react';
 import { SKILL_CATEGORIES, SKILLS, SkillCategory, SkillNode } from '../data/skills';
 import { WebGLErrorBoundary } from './WebGLErrorBoundary';
 
@@ -15,21 +14,23 @@ export default function SkillsSection({ reducedMotion }: { reducedMotion: boolea
   );
 
   return (
-    <section id="skills" className="section-shell">
-      <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
+    <section id="skills" className="section-shell border-b border-white/[0.07]">
+      <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
         <div>
-          <span className="section-kicker">02 // 3D SKILL UNIVERSE</span>
-          <h2 className="section-title">Interactive Technology Constellation</h2>
+          <h2 className="section-title">Skills &amp; Stack</h2>
+          <p className="mt-2 text-sm text-muted">
+            Select a category or click any node in the graph to inspect how tools connect across projects.
+          </p>
         </div>
 
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter skills by category">
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter skills by category">
           <button
             type="button"
             onClick={() => setActiveCategory('All')}
-            className={`rounded-full px-3.5 py-1.5 font-mono text-xs transition border ${
+            className={`rounded-lg px-3 py-1.5 text-xs font-medium transition border ${
               activeCategory === 'All'
-                ? 'border-electric bg-electric text-void font-bold'
-                : 'border-white/10 bg-obsidian text-slate-300 hover:border-electric/40'
+                ? 'border-electric bg-electric text-void font-semibold'
+                : 'border-white/10 bg-obsidian text-muted hover:text-ink hover:border-white/25'
             }`}
           >
             All ({SKILLS.length})
@@ -39,10 +40,10 @@ export default function SkillsSection({ reducedMotion }: { reducedMotion: boolea
               key={cat.name}
               type="button"
               onClick={() => setActiveCategory(cat.name)}
-              className={`rounded-full px-3.5 py-1.5 font-mono text-xs transition border ${
+              className={`rounded-lg px-3 py-1.5 text-xs font-medium transition border ${
                 activeCategory === cat.name
-                  ? 'border-electric bg-electric text-void font-bold'
-                  : 'border-white/10 bg-obsidian text-slate-300 hover:border-electric/40'
+                  ? 'border-electric bg-electric text-void font-semibold'
+                  : 'border-white/10 bg-obsidian text-muted hover:text-ink hover:border-white/25'
               }`}
             >
               {cat.name}
@@ -52,11 +53,11 @@ export default function SkillsSection({ reducedMotion }: { reducedMotion: boolea
       </div>
 
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="glass-panel relative h-[380px] sm:h-[440px] overflow-hidden rounded-3xl lg:col-span-7">
+        <div className="surface-card relative h-[380px] sm:h-[440px] overflow-hidden rounded-xl lg:col-span-7">
           <WebGLErrorBoundary
             fallback={
-              <div className="flex h-full items-center justify-center p-6 text-center text-sm text-slate-400">
-                3D Skill Constellation unavailable — select any skill pill on the right to inspect relationships.
+              <div className="flex h-full items-center justify-center p-6 text-center text-sm text-muted">
+                3D view unavailable — choose any skill on the right to inspect its connections.
               </div>
             }
           >
@@ -69,27 +70,20 @@ export default function SkillsSection({ reducedMotion }: { reducedMotion: boolea
               />
             </Suspense>
           </WebGLErrorBoundary>
-          <span className="pointer-events-none absolute bottom-3 left-4 font-mono text-[11px] text-slate-400">
-            Drag to rotate · Hover or click any 3D node
+          <span className="pointer-events-none absolute bottom-3 left-4 text-[11px] text-muted/80">
+            Drag to orbit · Click a node to inspect
           </span>
         </div>
 
         <div className="flex flex-col gap-4 lg:col-span-5">
-          <div className="glass-panel rounded-3xl p-6">
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-xs uppercase tracking-wider text-electric">
-                {selectedSkill.category}
-              </span>
-              <Network className="h-4 w-4 text-violet-300" />
-            </div>
-            <h3 className="mt-2 font-display text-2xl font-bold text-white">{selectedSkill.name}</h3>
-            <p className="mt-2 text-sm text-slate-300 leading-relaxed">{selectedSkill.description}</p>
+          <div className="surface-card rounded-xl p-6">
+            <span className="font-mono text-xs text-electric">{selectedSkill.category}</span>
+            <h3 className="mt-1.5 font-display text-2xl font-bold text-ink">{selectedSkill.name}</h3>
+            <p className="mt-2 text-sm text-muted leading-relaxed">{selectedSkill.description}</p>
 
-            <div className="mt-4 pt-4 border-t border-white/10">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400 mb-2">
-                Connected Technologies
-              </p>
-              <div className="flex flex-wrap gap-2">
+            <div className="mt-5 pt-4 border-t border-white/[0.08]">
+              <p className="text-xs font-medium text-muted mb-2.5">Often paired with</p>
+              <div className="flex flex-wrap gap-1.5">
                 {selectedSkill.relations.map((rel) => (
                   <button
                     key={rel}
@@ -98,7 +92,7 @@ export default function SkillsSection({ reducedMotion }: { reducedMotion: boolea
                       const found = SKILLS.find((s) => s.name.toLowerCase() === rel.toLowerCase());
                       if (found) setSelectedSkill(found);
                     }}
-                    className="rounded-lg border border-electric/30 bg-electric/10 px-2.5 py-1 font-mono text-xs text-electric hover:bg-electric/20"
+                    className="rounded-md border border-white/10 bg-void px-2.5 py-1 font-mono text-xs text-ink/90 transition hover:border-electric/50 hover:text-electric"
                   >
                     {rel}
                   </button>
@@ -107,11 +101,9 @@ export default function SkillsSection({ reducedMotion }: { reducedMotion: boolea
             </div>
           </div>
 
-          <div className="glass-subtle rounded-3xl p-5 flex-1">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400 mb-3">
-              Accessible Skill Index
-            </p>
-            <div className="flex flex-wrap gap-2 max-h-48 overflow-y-auto pr-1">
+          <div className="surface-subtle rounded-xl p-5 flex-1">
+            <p className="text-xs font-medium text-muted mb-3">All in {activeCategory}</p>
+            <div className="flex flex-wrap gap-1.5 max-h-48 overflow-y-auto pr-1">
               {visibleSkills.map((skill) => {
                 const active = selectedSkill.id === skill.id;
                 return (
@@ -120,10 +112,10 @@ export default function SkillsSection({ reducedMotion }: { reducedMotion: boolea
                     type="button"
                     onMouseEnter={() => setSelectedSkill(skill)}
                     onClick={() => setSelectedSkill(skill)}
-                    className={`rounded-lg px-2.5 py-1.5 font-mono text-xs transition border ${
+                    className={`rounded-md px-2.5 py-1 font-mono text-xs transition border ${
                       active
-                        ? 'border-electric bg-electric/20 text-white'
-                        : 'border-white/10 bg-void/60 text-slate-300 hover:border-electric/40'
+                        ? 'border-electric bg-electric/15 text-electric'
+                        : 'border-white/[0.08] bg-void text-muted hover:text-ink hover:border-white/20'
                     }`}
                   >
                     {skill.name}

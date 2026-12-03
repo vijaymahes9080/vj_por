@@ -1,108 +1,88 @@
-import { lazy, Suspense } from 'react';
-import { motion } from 'framer-motion';
-import { Cpu, Compass, ShieldCheck, Target } from 'lucide-react';
+import { Github, Linkedin, Mail } from 'lucide-react';
 import { PROFILE } from '../data/profile';
-import { WebGLErrorBoundary } from './WebGLErrorBoundary';
 
-const IdentityCard3D = lazy(() => import('../scenes/IdentityCard3D'));
-
-export default function AboutSection({ reducedMotion }: { reducedMotion: boolean }) {
+export default function AboutSection({ reducedMotion: _reducedMotion }: { reducedMotion: boolean }) {
   return (
-    <section id="about" className="section-shell">
-      <div className="grid items-center gap-10 lg:grid-cols-12">
-        <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.55 }}
-          className="lg:col-span-5"
-        >
-          <div className="glass-panel relative overflow-hidden rounded-3xl p-6">
-            <div className="relative h-64 w-full overflow-hidden rounded-2xl bg-void/70 border border-white/10">
-              <WebGLErrorBoundary
-                fallback={<div className="h-full w-full bg-gradient-to-br from-electric/15 to-violet/15" />}
-              >
-                <Suspense fallback={null}>
-                  <IdentityCard3D reducedMotion={reducedMotion} />
-                </Suspense>
-              </WebGLErrorBoundary>
-
-              <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                <div className="h-28 w-28 overflow-hidden rounded-2xl border-2 border-electric/50 shadow-2xl shadow-electric/20 bg-obsidian">
-                  <img
-                    src={PROFILE.photoUrl}
-                    alt={`${PROFILE.name} portrait`}
-                    className="h-full w-full object-cover object-top"
-                    loading="lazy"
-                  />
-                </div>
-              </div>
+    <section id="about" className="section-shell border-b border-white/[0.07]">
+      <div className="grid items-start gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <div className="surface-card overflow-hidden rounded-xl p-4">
+            <div className="aspect-[4/5] w-full overflow-hidden rounded-lg bg-void">
+              <img
+                src={PROFILE.photoUrl}
+                alt={`${PROFILE.name} portrait`}
+                className="h-full w-full object-cover object-top"
+                loading="lazy"
+              />
             </div>
 
-            <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
-              <div>
-                <p className="font-display text-xl font-bold text-white">{PROFILE.name}</p>
-                <p className="font-mono text-xs text-electric">{PROFILE.educationShort}</p>
+            <div className="mt-4 pt-3 border-t border-white/[0.08]">
+              <p className="font-display text-lg font-bold text-ink">{PROFILE.name}</p>
+              <p className="mt-0.5 text-xs text-muted">{PROFILE.educationShort}</p>
+
+              <div className="mt-3 flex items-center gap-2">
+                <a
+                  href={`mailto:${PROFILE.email}`}
+                  aria-label="Email Vijay Pradhap S"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/10 text-muted transition hover:border-electric/50 hover:text-electric"
+                >
+                  <Mail className="h-4 w-4" />
+                </a>
+                <a
+                  href={PROFILE.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub profile"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/10 text-muted transition hover:border-electric/50 hover:text-electric"
+                >
+                  <Github className="h-4 w-4" />
+                </a>
+                <a
+                  href={PROFILE.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn profile"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/10 text-muted transition hover:border-electric/50 hover:text-electric"
+                >
+                  <Linkedin className="h-4 w-4" />
+                </a>
               </div>
-              <span className="rounded-lg border border-violet/30 bg-violet/10 px-2.5 py-1 font-mono text-xs text-violet-300">
-                {PROFILE.brand}
-              </span>
             </div>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.55, delay: 0.1 }}
-          className="lg:col-span-7 space-y-6"
-        >
-          <div>
-            <span className="section-kicker">01 // DIGITAL IDENTITY</span>
-            <h2 className="section-title">Engineering Intelligent Systems</h2>
+        <div className="lg:col-span-8 space-y-6">
+          <h2 className="section-title">About</h2>
+
+          <div className="space-y-4 max-w-[65ch] text-base text-ink/90 leading-relaxed">
+            <p>{PROFILE.about.intro}</p>
+            <p className="text-muted">{PROFILE.about.philosophy}</p>
+            <p className="text-muted">{PROFILE.about.approach}</p>
           </div>
 
-          <p className="text-base sm:text-lg text-slate-300 leading-relaxed">{PROFILE.about.intro}</p>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="glass-subtle rounded-2xl p-4">
-              <div className="flex items-center gap-2 text-electric font-mono text-xs uppercase tracking-wider mb-2">
-                <Cpu className="h-4 w-4" />
-                Technical Interests
-              </div>
-              <ul className="space-y-1.5 text-sm text-slate-300">
+          <div className="grid gap-8 border-t border-white/[0.08] pt-6 sm:grid-cols-2">
+            <div>
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-electric mb-3">
+                Current Focus
+              </h3>
+              <ul className="space-y-2 text-sm text-muted">
                 {PROFILE.about.interests.map((item) => (
-                  <li key={item}>• {item}</li>
+                  <li key={item} className="flex items-start gap-2">
+                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-electric" />
+                    <span>{item}</span>
+                  </li>
                 ))}
               </ul>
             </div>
 
-            <div className="glass-subtle rounded-2xl p-4">
-              <div className="flex items-center gap-2 text-violet-300 font-mono text-xs uppercase tracking-wider mb-2">
-                <ShieldCheck className="h-4 w-4" />
-                Philosophy
-              </div>
-              <p className="text-sm text-slate-300 leading-relaxed">{PROFILE.about.philosophy}</p>
-            </div>
-
-            <div className="glass-subtle rounded-2xl p-4">
-              <div className="flex items-center gap-2 text-cyan-300 font-mono text-xs uppercase tracking-wider mb-2">
-                <Compass className="h-4 w-4" />
-                Problem-Solving
-              </div>
-              <p className="text-sm text-slate-300 leading-relaxed">{PROFILE.about.approach}</p>
-            </div>
-
-            <div className="glass-subtle rounded-2xl p-4">
-              <div className="flex items-center gap-2 text-electric font-mono text-xs uppercase tracking-wider mb-2">
-                <Target className="h-4 w-4" />
-                Career Objective
-              </div>
-              <p className="text-sm text-slate-300 leading-relaxed">{PROFILE.about.objective}</p>
+            <div>
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-electric mb-3">
+                Availability
+              </h3>
+              <p className="text-sm text-muted leading-relaxed">{PROFILE.about.objective}</p>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

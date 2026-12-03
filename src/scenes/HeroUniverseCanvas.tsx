@@ -32,14 +32,14 @@ const CORE_FRAG = /* glsl */ `
     vec3 viewDir = normalize(vViewPos);
     float fresnel = pow(1.0 - max(dot(n, viewDir), 0.0), 2.4);
 
-    vec3 deepVoid = vec3(0.03, 0.06, 0.14);
-    vec3 electricBlue = vec3(0.22, 0.74, 0.97);
-    vec3 violet = vec3(0.55, 0.36, 0.96);
+    vec3 deepVoid = vec3(0.05, 0.055, 0.07);
+    vec3 warmAmber = vec3(0.89, 0.62, 0.28);
+    vec3 steelBlue = vec3(0.49, 0.60, 0.70);
 
     float mixVal = clamp(vWave * 5.0 + 0.5, 0.0, 1.0);
-    vec3 col = mix(deepVoid, electricBlue, 0.35 + mixVal * 0.45);
-    col = mix(col, violet, fresnel * 0.75);
-    col += fresnel * electricBlue * 0.95;
+    vec3 col = mix(deepVoid, steelBlue, 0.35 + mixVal * 0.4);
+    col = mix(col, warmAmber, fresnel * 0.72);
+    col += fresnel * warmAmber * 0.65;
 
     gl_FragColor = vec4(col, 0.94);
   }
@@ -74,8 +74,8 @@ const STAR_FRAG = /* glsl */ `
     float d = length(uv);
     if (d > 0.5) discard;
     float glow = smoothstep(0.5, 0.05, d);
-    vec3 c1 = vec3(0.22, 0.74, 0.97);
-    vec3 c2 = vec3(0.55, 0.36, 0.96);
+    vec3 c1 = vec3(0.89, 0.62, 0.28);
+    vec3 c2 = vec3(0.49, 0.60, 0.70);
     gl_FragColor = vec4(mix(c1, c2, vHue), glow * vAlpha);
   }
 `;
@@ -179,7 +179,7 @@ function UniverseCore({ reducedMotion }: { reducedMotion: boolean }) {
   });
 
   return (
-    <group position={[1.4, 0, -0.5]}>
+    <group position={[1.85, 0, -0.5]}>
       <points geometry={starGeo}>
         <shaderMaterial
           vertexShader={STAR_VERT}
@@ -198,17 +198,17 @@ function UniverseCore({ reducedMotion }: { reducedMotion: boolean }) {
 
       <mesh ref={ring1Ref}>
         <torusGeometry args={[1.75, 0.015, 12, 96]} />
-        <meshBasicMaterial color="#38bdf8" transparent opacity={0.48} blending={THREE.AdditiveBlending} depthWrite={false} />
+        <meshBasicMaterial color="#e29d48" transparent opacity={0.34} blending={THREE.AdditiveBlending} depthWrite={false} />
       </mesh>
 
       <mesh ref={ring2Ref} rotation={[Math.PI * 0.25, Math.PI * 0.3, 0]}>
         <torusGeometry args={[2.18, 0.012, 12, 96]} />
-        <meshBasicMaterial color="#8b5cf6" transparent opacity={0.4} blending={THREE.AdditiveBlending} depthWrite={false} />
+        <meshBasicMaterial color="#7c98b3" transparent opacity={0.28} blending={THREE.AdditiveBlending} depthWrite={false} />
       </mesh>
 
       <instancedMesh ref={instancedRef} args={[undefined, undefined, monolithData.length]}>
         <octahedronGeometry args={[1, 0]} />
-        <meshStandardMaterial color="#38bdf8" emissive="#8b5cf6" emissiveIntensity={0.45} metalness={0.75} roughness={0.2} />
+        <meshStandardMaterial color="#7c98b3" emissive="#e29d48" emissiveIntensity={0.28} metalness={0.8} roughness={0.25} />
       </instancedMesh>
     </group>
   );
@@ -248,14 +248,14 @@ export default function HeroUniverseCanvas({ reducedMotion }: { reducedMotion: b
         frameloop={inView ? 'always' : 'demand'}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       >
-        <fogExp2 attach="fog" args={['#04060d', 0.05]} />
-        <ambientLight intensity={0.6} />
-        <directionalLight position={[5, 6, 5]} intensity={1.6} color="#38bdf8" />
-        <directionalLight position={[-5, -4, -3]} intensity={1.1} color="#8b5cf6" />
+        <fogExp2 attach="fog" args={['#0c0d10', 0.05]} />
+        <ambientLight intensity={0.65} />
+        <directionalLight position={[5, 6, 5]} intensity={1.4} color="#e29d48" />
+        <directionalLight position={[-5, -4, -3]} intensity={1.0} color="#7c98b3" />
         <UniverseCore reducedMotion={reducedMotion} />
         {isDesktop && !reducedMotion && (
           <EffectComposer multisampling={0}>
-            <Bloom luminanceThreshold={0.45} mipmapBlur intensity={0.55} />
+            <Bloom luminanceThreshold={0.55} mipmapBlur intensity={0.32} />
           </EffectComposer>
         )}
       </Canvas>

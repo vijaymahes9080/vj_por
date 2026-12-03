@@ -1,6 +1,5 @@
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import { useReducedMotion } from './hooks/useReducedMotion';
-import { CustomCursor, Preloader } from './components/PreloaderAndCursor';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import AboutSection from './components/AboutSection';
@@ -14,9 +13,7 @@ function PortfolioPage() {
   const reducedMotion = useReducedMotion();
 
   return (
-    <div className="min-h-screen bg-void text-slate-100">
-      <Preloader reducedMotion={reducedMotion} />
-      <CustomCursor reducedMotion={reducedMotion} />
+    <div className="min-h-screen bg-void text-ink">
       <Navbar />
       <main>
         <HeroSection reducedMotion={reducedMotion} />

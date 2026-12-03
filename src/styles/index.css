@@ -8,47 +8,60 @@
   }
 
   body {
-    background-color: #04060d;
-    background-image:
-      radial-gradient(circle at 80% 10%, rgba(139, 92, 246, 0.14), transparent 42%),
-      radial-gradient(circle at 12% 35%, rgba(56, 189, 248, 0.1), transparent 44%);
-    color: #f1f5f9;
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    background-color: #0c0d10;
+    color: #f2f0ea;
+    font-family: 'Inter', system-ui, sans-serif;
+    caret-color: #e29d48;
     overflow-x: hidden;
   }
 
+  ::selection {
+    background-color: rgba(226, 157, 72, 0.28);
+    color: #f2f0ea;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0c0d10;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #272a33;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3a3f4d;
+  }
+
   *:focus-visible {
-    outline: 2px solid #38bdf8;
+    outline: 2px solid #e29d48;
     outline-offset: 2px;
   }
 }
 
 @layer components {
-  .glass-panel {
-    background: rgba(10, 15, 29, 0.72);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(56, 189, 248, 0.18);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  .surface-card {
+    background-color: #14161b;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
   }
 
-  .glass-subtle {
-    background: rgba(15, 23, 42, 0.56);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(248, 250, 252, 0.1);
+  .surface-subtle {
+    background-color: #111318;
+    border: 1px solid rgba(255, 255, 255, 0.07);
   }
 
   .section-shell {
-    @apply relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-24;
-  }
-
-  .section-kicker {
-    @apply font-mono text-xs uppercase tracking-[0.22em] text-electric;
+    @apply relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-20 sm:py-24;
   }
 
   .section-title {
-    @apply font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mt-2;
+    @apply font-display text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-ink;
   }
 }
 

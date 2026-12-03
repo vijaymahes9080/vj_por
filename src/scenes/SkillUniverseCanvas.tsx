@@ -85,8 +85,8 @@ function ConstellationContent({ activeCategory, selectedSkill, onSelectSkill, re
               />
             </mesh>
             {(isSelected || isRelated) && (
-              <Html distanceFactor={9} position={[0, 0.28, 0]} center>
-                <span className="pointer-events-none whitespace-nowrap rounded-full border border-sky-400/40 bg-void/90 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-white shadow-lg">
+              <Html position={[0, 0.24, 0]} center>
+                <span className="pointer-events-none whitespace-nowrap rounded-md border border-white/15 bg-void/95 px-2 py-0.5 font-mono text-[11px] font-medium text-ink shadow-md">
                   {skill.name}
                 </span>
               </Html>
@@ -101,9 +101,9 @@ function ConstellationContent({ activeCategory, selectedSkill, onSelectSkill, re
 export default function SkillUniverseCanvas(props: SkillSceneProps) {
   return (
     <Canvas dpr={[1, 1.75]} camera={{ position: [0, 0.6, 7.6], fov: 45 }} gl={{ antialias: true, alpha: true }}>
-      <ambientLight intensity={0.75} />
-      <directionalLight position={[4, 5, 5]} intensity={1.4} color="#38bdf8" />
-      <directionalLight position={[-4, -3, -4]} intensity={1.0} color="#8b5cf6" />
+      <ambientLight intensity={0.8} />
+      <directionalLight position={[4, 5, 5]} intensity={1.3} color="#e29d48" />
+      <directionalLight position={[-4, -3, -4]} intensity={0.95} color="#7c98b3" />
       <ConstellationContent {...props} />
       <OrbitControls enableZoom={false} enablePan={false} autoRotate={!props.reducedMotion} autoRotateSpeed={0.45} />
     </Canvas>

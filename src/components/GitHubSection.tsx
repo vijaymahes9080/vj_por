@@ -6,44 +6,46 @@ export default function GitHubSection() {
   const { user, repos, loading, error, fromCache } = useGitHubProfile();
 
   return (
-    <section id="github" className="section-shell">
-      <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
+    <section id="github" className="section-shell border-b border-white/[0.07]">
+      <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
         <div>
-          <span className="section-kicker">05 // OPEN-SOURCE TELEMETRY</span>
-          <h2 className="section-title">GitHub Live Integration</h2>
+          <h2 className="section-title">Open Source &amp; Repositories</h2>
+          <p className="mt-2 text-sm text-muted">
+            Recent public repositories pulled from GitHub.
+          </p>
         </div>
 
         <a
           href={PROFILE.githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-obsidian px-4 py-2.5 font-mono text-xs font-semibold text-white hover:border-electric/50"
+          className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-obsidian px-4 py-2 text-xs font-semibold text-ink transition hover:border-white/30"
         >
           <Github className="h-4 w-4 text-electric" />
           @{PROFILE.githubUsername}
-          <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
+          <ExternalLink className="h-3.5 w-3.5 text-muted" />
         </a>
       </div>
 
       {loading ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="glass-subtle h-36 animate-pulse rounded-2xl p-5" />
+            <div key={i} className="surface-subtle h-36 animate-pulse rounded-xl p-5" />
           ))}
         </div>
       ) : (
         <div className="space-y-6">
           {user && (
-            <div className="glass-panel flex flex-wrap items-center justify-between gap-4 rounded-2xl p-5">
+            <div className="surface-card flex flex-wrap items-center justify-between gap-4 rounded-xl p-5">
               <div className="flex items-center gap-4">
                 <img
                   src={user.avatar_url}
                   alt={user.name || user.login}
-                  className="h-12 w-12 rounded-xl border border-electric/40 object-cover"
+                  className="h-12 w-12 rounded-lg border border-white/15 object-cover"
                 />
                 <div>
-                  <h3 className="font-display text-lg font-bold text-white">{user.name || user.login}</h3>
-                  <p className="font-mono text-xs text-slate-400">
+                  <h3 className="font-display text-base font-bold text-ink">{user.name || user.login}</h3>
+                  <p className="font-mono text-xs text-muted">
                     {user.public_repos} Public Repositories · {user.followers} Followers
                     {fromCache ? ' · Cached' : ''}
                   </p>
@@ -51,7 +53,7 @@ export default function GitHubSection() {
               </div>
               {error && (
                 <span className="font-mono text-[11px] text-amber-300">
-                  Live API fallback active ({error})
+                  Showing snapshot ({error})
                 </span>
               )}
             </div>
@@ -64,21 +66,21 @@ export default function GitHubSection() {
                 href={repo.html_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="glass-subtle group flex flex-col justify-between rounded-2xl p-5 transition hover:border-electric/45"
+                className="surface-subtle group flex flex-col justify-between rounded-xl p-5 transition hover:border-white/25"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
-                    <h4 className="font-display text-base font-bold text-white group-hover:text-electric break-all">
+                    <h4 className="font-display text-sm font-bold text-ink group-hover:text-electric break-all">
                       {repo.name}
                     </h4>
-                    <ExternalLink className="h-4 w-4 shrink-0 text-slate-500 group-hover:text-electric" />
+                    <ExternalLink className="h-4 w-4 shrink-0 text-muted/60 group-hover:text-electric" />
                   </div>
-                  <p className="mt-2 text-xs text-slate-400 line-clamp-2">
+                  <p className="mt-2 text-xs text-muted line-clamp-2 leading-relaxed">
                     {repo.description || 'Public engineering repository on GitHub.'}
                   </p>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 font-mono text-[11px] text-slate-400">
+                <div className="mt-4 flex items-center justify-between border-t border-white/[0.08] pt-3 font-mono text-[11px] text-muted">
                   <span className="text-electric">{repo.language || 'Code'}</span>
                   <div className="flex items-center gap-3">
                     <span className="inline-flex items-center gap-1">

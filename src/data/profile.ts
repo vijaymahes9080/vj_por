@@ -1,10 +1,11 @@
 export const PROFILE = {
   brand: 'MAJI',
   name: 'Vijay Pradhap S',
-  headline: 'ENGINEERING THE FUTURE WITH AI & CODE',
-  subheadline: 'Building intelligent systems, immersive experiences, and impactful digital solutions.',
-  roleLine: 'AI Engineer | Full-Stack Developer | Technology Innovator',
-  status: 'Open to Opportunities',
+  headline: 'AI systems and full-stack software that verify what they output.',
+  subheadline:
+    'I am an MCA student at Gandhigram Rural Institute building LLM tools that check their own outputs, IoT telemetry systems, and full-stack web apps.',
+  roleLine: 'AI Engineer · Full-Stack Developer',
+  status: 'Open to internships & full-time roles',
   educationShort: 'MCA & B.Sc. Computer Science · Gandhigram Rural Institute',
   email: 'vijaypradhap2004@gmail.com',
   phone: '+91 90804 41431',
@@ -15,18 +16,18 @@ export const PROFILE = {
   photoUrl: './photo high quality.jpeg',
   about: {
     intro:
-      'I am Vijay Pradhap S (MAJI), an AI Engineer and Full-Stack Developer pursuing MCA after a B.Sc. in Computer Science at Gandhigram Rural Institute. I build evidence-first AI systems, IoT-cloud telemetry platforms, and modern full-stack web applications.',
+      'I am Vijay Pradhap S, also known online as MAJI. After finishing my B.Sc. in Computer Science at Gandhigram Rural Institute, I stayed on for my MCA. Most of my time goes into building AI tools that check their own claims against real data, along with the backends and interfaces around them.',
     interests: [
-      'Agentic AI & Model Context Protocol (MCP)',
-      'Retrieval-Augmented Generation (RAG) & Grounded LLMs',
-      'Full-Stack TypeScript, React, FastAPI & IoT Systems',
-      'Application & AI Security Engineering',
+      'Agentic workflows & Model Context Protocol (MCP)',
+      'Retrieval-Augmented Generation (RAG) & grounded LLMs',
+      'Full-stack TypeScript, React, FastAPI & IoT systems',
+      'Application & AI security engineering',
     ],
     philosophy:
-      'Every intelligent system should separate verified evidence from generated output, stay resilient under real-world constraints, and pair deep engineering with clear human-centered design.',
+      'Generated text is cheap; verified facts are not. When I build with LLMs, I keep a hard line between what the model guesses and what the system can prove from source code, sensor logs, or APIs.',
     approach:
-      'Decompose complex problems into observable pipelines—from edge sensors or raw GitHub/job APIs to typed backends, deterministic validation, and responsive 3D/web interfaces.',
+      'I usually start with the raw data source, whether that is an ESP32 sensor stream or a GitHub repository, and build outward to typed APIs, validation checks, and the UI.',
     objective:
-      'Seeking AI Engineering, Full-Stack Development, and Applied ML roles where I can ship reliable agentic products, scalable APIs, and interactive software.',
+      'Looking for AI Engineering, Full-Stack Development, or Applied ML roles where I can ship reliable software and work on real production problems.',
   },
 } as const;
