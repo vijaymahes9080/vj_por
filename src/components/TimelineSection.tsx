@@ -1,150 +1,109 @@
-import { useMemo, useState } from 'react';
-import { Award, ExternalLink, Search } from 'lucide-react';
+import { ArrowUpRight, Download } from 'lucide-react';
+import { PROFILE } from '../data/profile';
 import { TIMELINE } from '../data/timeline';
-import { CREDENTIALS } from '../data/credentials';
+import CredentialsVault from './CredentialsVault';
+import Reveal from './Reveal';
+import SectionHeading from './SectionHeading';
 
-const CRED_FILTERS = [
-  { id: 'all', label: 'All (182)' },
-  { id: 'Internship', label: 'Internships (32)' },
-  { id: 'online course', label: 'Courses (140)' },
-  { id: 'Extra', label: 'Events & Extra (10)' },
-] as const;
-
-export default function TimelineSection({ reducedMotion: _reducedMotion }: { reducedMotion: boolean }) {
-  const [cat, setCat] = useState<string>('all');
-  const [query, setQuery] = useState('');
-  const [limit, setLimit] = useState(12);
-
-  const filteredCreds = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return CREDENTIALS.filter((c) => {
-      const okCat = cat === 'all' || c.folder === cat;
-      const okQ =
-        !q ||
-        c.title.toLowerCase().includes(q) ||
-        c.category.toLowerCase().includes(q) ||
-        c.path.toLowerCase().includes(q);
-      return okCat && okQ;
-    });
-  }, [cat, query]);
-
-  const visibleCreds = query.trim() ? filteredCreds : filteredCreds.slice(0, limit);
-  const remaining = filteredCreds.length - visibleCreds.length;
-
+export default function TimelineSection() {
   return (
-    <section id="timeline" className="section-shell border-b border-white/[0.07] space-y-16">
-      <div>
-        <h2 className="section-title">Education &amp; Experience</h2>
+    <section id="trajectory">
+      <div className="shell py-20 sm:py-24 lg:py-28">
+        <Reveal>
+          <SectionHeading
+            index="04"
+            label="Trajectory"
+            title={
+              <>
+                A record of <em className="italic text-flare">doing the work.</em>
+              </>
+            }
+            description={
+              <>
+                Education, structured internships, and competition work. The short version is in the CV;
+                the evidence is in the archive below.
+              </>
+            }
+          />
+        </Reveal>
 
-        <div className="relative mt-10 space-y-5 border-l border-white/15 pl-6 sm:pl-8">
-          {TIMELINE.map((entry) => (
-            <div
-              key={entry.id}
-              className="surface-subtle relative rounded-xl p-5 sm:p-6"
-            >
-              <span
-                aria-hidden="true"
-                className="absolute -left-[30px] sm:-left-[38px] top-6 h-2.5 w-2.5 rounded-full border-2 border-electric bg-void"
-              />
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-xs font-medium text-electric">{entry.type}</span>
-                <span className="font-mono text-xs text-muted">{entry.period}</span>
-              </div>
-              <h3 className="mt-1.5 font-display text-lg sm:text-xl font-bold text-ink">{entry.title}</h3>
-              <p className="text-xs text-muted mt-0.5">{entry.organization}</p>
-              <p className="mt-2.5 text-sm text-ink/85 leading-relaxed max-w-[65ch]">{entry.description}</p>
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {entry.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-md border border-white/[0.08] bg-void px-2 py-0.5 font-mono text-[11px] text-muted"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
+        <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-10">
+          <Reveal className="lg:col-span-3">
+            <div className="lg:sticky lg:top-28">
+              <p className="eyebrow text-muted">Timeline / 05 entries</p>
+              <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
+                Five records across postgraduate study, 32 internship tracks, and national-level
+                competition work.
+              </p>
+              <a
+                href={PROFILE.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex items-center gap-2 border border-ink/20 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.12em] transition-colors hover:border-ink hover:bg-ink hover:text-paper"
+              >
+                <Download className="h-3.5 w-3.5" />
+                Download CV
+              </a>
             </div>
-          ))}
+          </Reveal>
+
+          <div className="lg:col-span-9">
+            <div className="border-t border-ink/15">
+              {TIMELINE.map((entry, index) => (
+                <Reveal key={entry.id} delay={index * 0.04}>
+                  <article className="group grid gap-4 border-b border-ink/15 py-7 transition-colors hover:bg-parchment/50 sm:grid-cols-[150px_1fr] sm:gap-8 lg:grid-cols-[190px_1fr]">
+                    <div className="flex items-baseline justify-between gap-2 sm:block">
+                      <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-flare-deep">
+                        {entry.type}
+                      </span>
+                      <p className="font-mono text-[10px] text-muted sm:mt-2">{entry.period}</p>
+                    </div>
+
+                    <div>
+                      <h3 className="display-title text-[1.8rem] leading-[1.02] sm:text-[2.2rem]">
+                        {entry.title}
+                      </h3>
+                      <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+                        {entry.organization}
+                      </p>
+                      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink/70">
+                        {entry.description}
+                      </p>
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {entry.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="border border-ink/10 px-2 py-1 font-mono text-[8px] uppercase tracking-[0.08em] text-muted"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+
+            <div className="mt-6 flex items-center justify-between gap-4">
+              <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
+                Verified records / 2024—2026
+              </p>
+              <a
+                href={PROFILE.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-line text-muted transition-colors hover:text-ink"
+              >
+                LinkedIn
+                <ArrowUpRight className="h-3 w-3" />
+              </a>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div id="credentials" className="surface-card rounded-xl p-6 sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-          <div className="flex items-center gap-2.5">
-            <Award className="h-5 w-5 text-electric" />
-            <h3 className="font-display text-xl sm:text-2xl font-bold text-ink">Certificates &amp; Records</h3>
-          </div>
-          <span className="font-mono text-xs text-muted">
-            Showing {filteredCreds.length} of {CREDENTIALS.length}
-          </span>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2.5 mb-6">
-          <div className="relative flex-1 min-w-[220px]">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search Azure, IBM, Foundry, Cognia, Python..."
-              aria-label="Search verified credentials"
-              className="w-full rounded-lg border border-white/10 bg-void py-2.5 pl-9 pr-4 text-sm text-ink placeholder:text-muted/60 focus:border-electric"
-            />
-          </div>
-
-          {CRED_FILTERS.map((f) => (
-            <button
-              key={f.id}
-              type="button"
-              onClick={() => {
-                setCat(f.id);
-                setLimit(12);
-              }}
-              className={`rounded-lg px-3 py-2 text-xs font-medium transition border ${
-                cat === f.id
-                  ? 'border-electric bg-electric text-void font-semibold'
-                  : 'border-white/10 bg-void text-muted hover:text-ink hover:border-white/25'
-              }`}
-            >
-              {f.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {visibleCreds.map((c) => (
-            <a
-              key={c.path}
-              href={encodeURI(c.path)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex min-w-0 items-start justify-between gap-3 rounded-lg border border-white/[0.08] bg-void p-3.5 transition hover:border-white/25"
-            >
-              <div className="min-w-0">
-                <span className="block font-mono text-[10px] uppercase tracking-wider text-muted">
-                  {c.ext} · {c.folder}
-                </span>
-                <span className="mt-1 block truncate text-sm font-medium text-ink/90 group-hover:text-electric">
-                  {c.title}
-                </span>
-              </div>
-              <ExternalLink className="h-4 w-4 shrink-0 text-muted/60 group-hover:text-electric" />
-            </a>
-          ))}
-        </div>
-
-        {!query.trim() && remaining > 0 && (
-          <div className="mt-6 text-center">
-            <button
-              type="button"
-              onClick={() => setLimit((l) => l + 12)}
-              className="rounded-lg border border-white/15 bg-void px-5 py-2 text-xs font-semibold text-ink hover:border-electric/50 hover:text-electric transition"
-            >
-              Load more ({remaining} remaining)
-            </button>
-          </div>
-        )}
-      </div>
+      <CredentialsVault />
     </section>
   );
 }

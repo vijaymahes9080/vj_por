@@ -2,6 +2,8 @@ export interface ProjectItem {
   id: string;
   title: string;
   subtitle: string;
+  tagline: string;
+  year: string;
   category: 'AI & IoT' | 'AI & Automation' | 'Cybersecurity' | 'RAG & Full-Stack';
   problem: string;
   solution: string;
@@ -17,16 +19,18 @@ export interface ProjectItem {
 export const PROJECTS: ProjectItem[] = [
   {
     id: 'agrilink-ai',
-    title: 'AGRI LINK AI (ORBIT-X)',
-    subtitle: 'Smart Agriculture & IoT Telemetry',
+    title: 'Agri Link AI',
+    subtitle: 'ORBIT-X smart agriculture & IoT telemetry',
+    tagline: 'Real-time field telemetry, anomaly detection, and a cloud command console.',
+    year: '2026',
     category: 'AI & IoT',
     problem:
       'Field sensors produce noisy readings, and if an anomaly goes unnoticed for hours, crops take damage or hardware fails.',
     solution:
       'I wired ESP32 sensor nodes to a Node.js command server, a Python LSTM + Autoencoder service for anomaly detection, and ThingsBoard for cloud sync.',
     architecture:
-      'ESP32 Firmware (firmware_agri_link.ino) → Node.js Server & Health Check → Python ai_service (LSTM + Autoencoders) → ThingsBoard IoT Cloud & Web Command Console.',
-    stack: ['JavaScript', 'Node.js', 'Python', 'ESP32', 'LSTM / Autoencoders', 'ThingsBoard'],
+      'ESP32 firmware → Node.js server & health checks → Python AI service (LSTM + Autoencoders) → ThingsBoard IoT cloud & web command console.',
+    stack: ['JavaScript', 'Node.js', 'Python', 'ESP32', 'LSTM', 'Autoencoders', 'ThingsBoard'],
     features: [
       'Reads 15+ agricultural and environmental sensor parameters in real time',
       'Runs an LSTM + Autoencoder microservice to flag unusual sensor drift',
@@ -41,14 +45,16 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'repovision-ai',
     title: 'RepoVision AI',
-    subtitle: 'Evidence-First GitHub Analyzer & LinkedIn Publisher',
+    subtitle: 'Evidence-first GitHub analyzer & LinkedIn publisher',
+    tagline: 'Repository analysis that refuses to publish claims the code cannot support.',
+    year: '2026',
     category: 'AI & Automation',
     problem:
       'When LLMs write developer posts about a repo, they routinely invent metrics, guess frameworks, or exaggerate what the code actually does.',
     solution:
       'Built a static analyzer that extracts real signals from a repository first, then checks every generated LinkedIn draft against stored evidence IDs before allowing export or publishing.',
     architecture:
-      'React + TypeScript + Vite UI → FastAPI Backend → GitHub Snapshot & Static Analyzer → Multi-LLM Engine + Fact Verifier → LinkedIn OAuth PKCE & PNG/PDF Exporter.',
+      'React + TypeScript + Vite → FastAPI backend → GitHub snapshot & static analyzer → multi-LLM engine + fact verifier → LinkedIn OAuth PKCE & PNG/PDF exporter.',
     stack: ['React', 'TypeScript', 'Vite', 'FastAPI', 'Python', 'Tailwind CSS', 'Playwright'],
     features: [
       'Detects tech stack, API routes, CI/test files, and static security patterns deterministically',
@@ -62,14 +68,16 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'ai-job-hunter',
     title: 'AI Job Hunter',
-    subtitle: 'Transparent Job Matching & Career Workspace',
+    subtitle: 'Transparent job matching & career workspace',
+    tagline: 'Transparent job matching with a human approval gate before every application.',
+    year: '2026',
     category: 'AI & Automation',
     problem:
       'Most job boards hide why a role matched your profile, and blind auto-apply scripts send out half-baked applications without asking.',
     solution:
       'Built a job workspace that pulls from public ATS feeds, scores matches with a visible formula, lists missing skills, and requires manual approval before any submission.',
     architecture:
-      'React 19 + TypeScript + Vite → Express 5 API (Zod, JWT, CSRF, Rate Limits) → PostgreSQL / pg-mem → Public ATS Connectors (Remotive, Greenhouse, Lever).',
+      'React 19 + TypeScript + Vite → Express 5 API (Zod, JWT, CSRF, rate limits) → PostgreSQL / pg-mem → public ATS connectors (Remotive, Greenhouse, Lever).',
     stack: ['React 19', 'TypeScript', 'Express 5', 'PostgreSQL', 'Tailwind CSS', 'Vitest', 'Docker'],
     features: [
       'Pulls open roles from Remotive, Greenhouse, and Lever public APIs',
@@ -82,15 +90,17 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'finshield-360',
-    title: 'FINSHIELD 360',
-    subtitle: 'Financial Awareness & Cyber Hygiene Concept',
+    title: 'FinShield 360',
+    subtitle: 'Financial awareness & cyber hygiene concept',
+    tagline: 'A practical threat model for everyday payment and phishing scams.',
+    year: 'Concept',
     category: 'Cybersecurity',
     problem:
       'Students and everyday users run into payment scams and phishing links long before anyone teaches them how to spot them.',
     solution:
       'Designed a financial safety and cyber-hygiene concept focused on practical scam awareness for daily digital transactions.',
     architecture:
-      'Concept & threat-modeling scope only — no public repository is published for this project.',
+      'Concept and threat-modeling scope only — no public repository is published for this project.',
     stack: ['Cybersecurity Awareness', 'Financial Literacy', 'Threat Modeling'],
     features: [
       'Practical checklists for UPI, card, and phishing safety',
@@ -100,15 +110,17 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'foundryiq-rag',
-    title: 'FoundryIQ Knowledge Agent',
-    subtitle: 'Azure AI Foundry RAG & Query Routing',
+    title: 'FoundryIQ',
+    subtitle: 'Azure AI Foundry RAG & query routing',
+    tagline: 'Hybrid retrieval that keeps Azure AI answers pinned to source documents.',
+    year: 'Lab',
     category: 'RAG & Full-Stack',
     problem:
       'Searching across scattered technical docs with plain keyword search misses context, while pure LLM answers tend to drift.',
     solution:
       'Built a RAG assistant on Azure AI Foundry that pairs semantic vector search with keyword lookup and routes queries to grounded answers.',
     architecture:
-      'User Query → Query Router → Hybrid Vector + Keyword Index → Grounded Azure AI Foundry Response.',
+      'User query → query router → hybrid vector + keyword index → grounded Azure AI Foundry response.',
     stack: ['Azure AI Foundry', 'RAG', 'Vector Search', 'Python'],
     features: [
       'Hybrid semantic and keyword retrieval over technical docs',
@@ -120,14 +132,16 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'solarconnect',
     title: 'SolarConnect',
-    subtitle: 'Solar Sizing & Installer MERN Platform',
+    subtitle: 'Solar sizing & installer MERN platform',
+    tagline: 'A MERN platform for solar sizing, payback estimates, and installer workflows.',
+    year: '2025',
     category: 'RAG & Full-Stack',
     problem:
       'Homeowners comparing rooftop solar quotes rarely have a clear way to estimate system size and payback before calling an installer.',
     solution:
       'Built a MERN application with separate views for homeowners and installers, centered around a solar sizing and ROI estimator.',
     architecture:
-      'React Client → Express + Node.js REST API → MongoDB Persistence (Consumer & Installer Views).',
+      'React client → Express + Node.js REST API → MongoDB persistence (consumer and installer views).',
     stack: ['MongoDB', 'Express', 'React', 'Node.js'],
     features: [
       'Interactive solar capacity and ROI estimator',
@@ -137,3 +151,13 @@ export const PROJECTS: ProjectItem[] = [
     verifiedNote: 'Full-stack MERN project record.',
   },
 ];
+
+export const PROJECT_CATEGORIES = [
+  'All systems',
+  'AI & IoT',
+  'AI & Automation',
+  'Cybersecurity',
+  'RAG & Full-Stack',
+] as const;
+
+export type ProjectFilter = (typeof PROJECT_CATEGORIES)[number];

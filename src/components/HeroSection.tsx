@@ -1,124 +1,137 @@
-import { lazy, Suspense } from 'react';
-import { ArrowDown, ArrowUpRight, Compass, Download } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Download, MapPin } from 'lucide-react';
 import { PROFILE } from '../data/profile';
-import { WebGLErrorBoundary } from './WebGLErrorBoundary';
-import CommandTerminal from './CommandTerminal';
+import { HERO_STATS } from '../data/site';
+import HeroCoreCard from './HeroCoreCard';
+import LocalTime from './LocalTime';
 
-const HeroUniverseCanvas = lazy(() => import('../scenes/HeroUniverseCanvas'));
-
-export default function HeroSection({ reducedMotion }: { reducedMotion: boolean }) {
+export default function HeroSection() {
   return (
-    <section id="hero" className="relative pt-24 sm:pt-28 pb-12 sm:pb-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-5 lg:grid-cols-12 lg:items-stretch">
-          {/* Left 7-col Editorial Bento Card */}
-          <div className="surface-card flex flex-col justify-between rounded-3xl p-6 sm:p-10 lg:col-span-7">
-            <div>
-              <div className="flex flex-wrap items-center justify-between gap-3 mb-7">
-                <div className="flex items-center gap-3">
-                  <img
-                    src={PROFILE.photoUrl}
-                    alt={`${PROFILE.name} portrait`}
-                    className="h-11 w-11 rounded-xl border border-white/15 object-cover object-top"
-                  />
-                  <div>
-                    <p className="font-display text-sm font-bold text-white leading-tight">
-                      {PROFILE.name}
-                    </p>
-                    <p className="font-mono text-[11px] text-slate-400">{PROFILE.roleLine}</p>
-                  </div>
-                </div>
+    <section id="hero" className="relative overflow-hidden">
+      <div aria-hidden="true" className="paper-grid pointer-events-none absolute inset-0 opacity-70" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(244,240,232,0)_0%,rgba(244,240,232,0.4)_55%,#f4f0e8_100%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 top-10 h-80 w-80 rounded-full bg-flare/10 blur-3xl motion-safe:animate-[float_12s_ease-in-out_infinite]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-20 bottom-0 h-72 w-72 rounded-full bg-parchment/70 blur-3xl motion-safe:animate-[float_16s_ease-in-out_infinite_reverse]"
+      />
 
-                <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] text-emerald-300">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+      <div className="shell relative grid gap-14 pb-16 pt-10 sm:pt-14 lg:grid-cols-12 lg:gap-10 lg:pb-20 lg:pt-16">
+        <div className="flex flex-col lg:col-span-7 lg:pr-6">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 eyebrow text-muted">
+            <span className="flex items-center gap-2 text-ink">
+              <span className="h-1.5 w-1.5 animate-blink rounded-full bg-flare" />
+              {PROFILE.name}
+            </span>
+            <span className="hidden h-px w-8 bg-ink/20 sm:block" />
+            <span>{PROFILE.roleLine}</span>
+          </div>
+
+          <h1 className="display-title mt-7 max-w-[13ch] text-[clamp(3.5rem,7.2vw,6.7rem)] leading-[0.91] tracking-[-0.035em]">
+            {PROFILE.headlineLead}{' '}
+            <em className="italic text-flare">{PROFILE.headlineAccent}</em>{' '}
+            {PROFILE.headlineTail}
+          </h1>
+
+          <p className="mt-7 max-w-[58ch] text-[15px] leading-relaxed text-ink/70 sm:text-[17px]">
+            {PROFILE.subheadline}{' '}
+            <span className="text-ink">
+              I care about the line between what a model guesses and what the system can prove.
+            </span>
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+            <a href="#work" className="btn-primary group">
+              View selected work
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </a>
+            <a href={PROFILE.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary">
+              <Download className="h-4 w-4" />
+              Download CV
+            </a>
+            <a
+              href={`mailto:${PROFILE.email}`}
+              className="link-line ml-1 text-muted transition-colors hover:text-ink"
+            >
+              Email me
+              <ArrowUpRight className="h-3 w-3" />
+            </a>
+          </div>
+
+          <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-line pt-6 sm:grid-cols-4">
+            {HERO_STATS.map((stat) => (
+              <div key={stat.label}>
+                <p className="display-title text-4xl leading-none sm:text-[2.75rem]">{stat.value}</p>
+                <p className="mt-2 font-mono text-[9px] uppercase leading-relaxed tracking-[0.14em] text-muted">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-3 font-mono text-[9px] uppercase tracking-[0.15em] text-muted">
+            <span className="inline-flex items-center gap-2">
+              <MapPin className="h-3 w-3 text-flare-deep" />
+              {PROFILE.location}
+            </span>
+            <LocalTime className="inline-flex items-center gap-2" />
+            <a href="#work" className="inline-flex items-center gap-2 transition-colors hover:text-ink">
+              Scroll to inspect
+              <ArrowDown className="h-3 w-3 animate-drift" />
+            </a>
+          </div>
+        </div>
+
+        <div className="relative lg:col-span-5">
+          <div className="relative mx-auto max-w-[410px] lg:ml-auto lg:mr-0">
+            <span
+              aria-hidden="true"
+              className="absolute -left-7 top-24 hidden font-mono text-[9px] uppercase tracking-[0.28em] text-muted [writing-mode:vertical-rl] lg:block"
+            >
+              Portrait / Engineering dossier
+            </span>
+
+            <div className="relative border border-ink bg-parchment p-2.5 sm:p-3">
+              <div className="flex items-center justify-between px-1 pb-2.5 font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
+                <span>Portrait / 001</span>
+                <span className="inline-flex items-center gap-1.5 text-flare-deep">
+                  <span className="h-1.5 w-1.5 rounded-full bg-flare" />
                   {PROFILE.status}
                 </span>
               </div>
 
-              <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-white leading-[1.05]">
-                {PROFILE.headline}
-              </h1>
+              <div className="relative aspect-[4/5] overflow-hidden bg-[#ded5c4]">
+                <img
+                  src={PROFILE.photoUrl}
+                  alt={`Portrait of ${PROFILE.name}`}
+                  width={800}
+                  height={1000}
+                  fetchPriority="high"
+                  className="h-full w-full object-cover object-top grayscale transition-[filter] duration-700 hover:grayscale-0"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-3 top-3 h-4 w-4 border-l border-t border-ink/40"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-3 right-3 h-4 w-4 border-b border-r border-ink/40"
+                />
+              </div>
 
-              <p className="mt-5 max-w-2xl text-base sm:text-lg text-slate-300 leading-relaxed">
-                {PROFILE.subheadline}
-              </p>
-
-              <div className="mt-7 flex flex-wrap gap-3">
-                <a
-                  href="#about"
-                  className="inline-flex items-center gap-2 rounded-xl bg-electric px-5 py-3 font-sans text-sm font-bold text-void transition hover:brightness-110"
-                >
-                  <Compass className="h-4 w-4" />
-                  Explore My Work
-                </a>
-                <a
-                  href="#projects"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 font-sans text-sm font-semibold text-white transition hover:border-electric/50"
-                >
-                  View Projects
-                  <ArrowUpRight className="h-4 w-4 text-electric" />
-                </a>
-                <a
-                  href={PROFILE.resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-void/60 px-5 py-3 font-sans text-sm font-semibold text-slate-200 transition hover:border-violet/50 hover:text-white"
-                >
-                  <Download className="h-4 w-4 text-violet-300" />
-                  Resume (PDF)
-                </a>
+              <div className="flex items-center justify-between px-1 pt-2.5 font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
+                <span>MCA / GRI</span>
+                <span>2026</span>
               </div>
             </div>
 
-            <div className="mt-8 grid grid-cols-3 gap-3 border-t border-white/10 pt-5">
-              <div>
-                <p className="font-display text-xl sm:text-2xl font-bold text-white">6</p>
-                <p className="font-mono text-[11px] text-slate-400">Featured Systems</p>
-              </div>
-              <div>
-                <p className="font-display text-xl sm:text-2xl font-bold text-electric">182</p>
-                <p className="font-mono text-[11px] text-slate-400">Verified Records</p>
-              </div>
-              <div>
-                <p className="font-display text-xl sm:text-2xl font-bold text-white">208+</p>
-                <p className="font-mono text-[11px] text-slate-400">GitHub Repos</p>
-              </div>
-            </div>
+            <HeroCoreCard />
           </div>
-
-          {/* Right 5-col Stacked Bento: 3D Studio Viewport + Interactive Terminal */}
-          <div className="flex flex-col gap-5 lg:col-span-5">
-            <div className="surface-card relative h-60 sm:h-64 overflow-hidden rounded-3xl">
-              <WebGLErrorBoundary
-                fallback={
-                  <div className="flex h-full items-center justify-center bg-gradient-to-br from-electric/10 to-violet/10 font-mono text-xs text-slate-400">
-                    3D Studio Preview Unavailable
-                  </div>
-                }
-              >
-                <Suspense fallback={null}>
-                  <HeroUniverseCanvas reducedMotion={reducedMotion} />
-                </Suspense>
-              </WebGLErrorBoundary>
-              <div className="pointer-events-none absolute bottom-3 left-4 right-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                <span>Interactive 3D Core</span>
-                <span>Move pointer</span>
-              </div>
-            </div>
-
-            <CommandTerminal />
-          </div>
-        </div>
-
-        <div className="mt-8 flex justify-center">
-          <a
-            href="#about"
-            aria-label="Scroll to About section"
-            className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400 transition hover:text-electric"
-          >
-            <span>Scroll to explore</span>
-            <ArrowDown className="h-3.5 w-3.5" />
-          </a>
         </div>
       </div>
     </section>

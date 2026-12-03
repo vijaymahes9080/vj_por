@@ -1,11 +1,17 @@
 export const PROFILE = {
   name: 'Vijay Pradhap S',
-  headline: 'AI systems and full-stack software that verify what they output.',
+  shortName: 'Vijay Pradhap',
+  headline: 'I build AI systems that prove what they claim.',
+  headlineLead: 'I build AI systems that',
+  headlineAccent: 'prove',
+  headlineTail: 'what they claim.',
   subheadline:
-    'I am an MCA student at Gandhigram Rural Institute building LLM tools that check their own outputs, IoT telemetry systems, and full-stack web apps.',
-  roleLine: 'AI Engineer · Full-Stack Developer',
-  status: 'Open to internships & full-time roles',
-  educationShort: 'MCA & B.Sc. Computer Science · Gandhigram Rural Institute',
+    'MCA student and full-stack engineer building grounded LLM tools, IoT telemetry pipelines, and web products with verification built into the workflow.',
+  roleLine: 'AI Systems · Full-Stack Engineer',
+  status: 'Open to AI & full-stack roles',
+  location: 'Tamil Nadu, India',
+  timezone: 'Asia/Kolkata',
+  educationShort: 'MCA · Gandhigram Rural Institute',
   email: 'vijaypradhap2004@gmail.com',
   phone: '+91 90804 41431',
   githubUrl: 'https://github.com/vijaymahes9080',
@@ -25,8 +31,8 @@ export const PROFILE = {
     philosophy:
       'Generated text is cheap; verified facts are not. When I build with LLMs, I keep a hard line between what the model guesses and what the system can prove from source code, sensor logs, or APIs.',
     approach:
-      'I usually start with the raw data source, whether that is an ESP32 sensor stream or a GitHub repository, and build outward to typed APIs, validation checks, and the UI.',
+      'I usually start with the raw data source, whether that is an ESP32 sensor stream or a GitHub repository, and build outward to typed APIs, validation checks, and the interface people actually use.',
     objective:
-      'Looking for AI Engineering, Full-Stack Development, or Applied ML roles where I can ship reliable software and work on real production problems.',
+      'Looking for AI engineering, full-stack development, or applied ML roles where I can ship reliable software and work on real production problems.',
   },
 } as const;

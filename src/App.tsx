@@ -1,51 +1,37 @@
-import { lazy, Suspense } from 'react';
-import { HashRouter, Route, Routes } from 'react-router-dom';
-import { useReducedMotion } from './hooks/useReducedMotion';
+import ScrollProgress from './components/ScrollProgress';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
+import TechMarquee from './components/TechMarquee';
+import ProjectsSection from './components/ProjectsSection';
 import AboutSection from './components/AboutSection';
 import SkillsSection from './components/SkillsSection';
-import ProjectsSection from './components/ProjectsSection';
 import TimelineSection from './components/TimelineSection';
 import GitHubSection from './components/GitHubSection';
 import ContactSection from './components/ContactSection';
-import { WebGLErrorBoundary } from './components/WebGLErrorBoundary';
-
-const EditorialSilkCanvas = lazy(() => import('./scenes/EditorialSilkCanvas'));
-
-function PortfolioPage() {
-  const reducedMotion = useReducedMotion();
-
-  return (
-    <div className="relative min-h-screen bg-void text-ink">
-      <WebGLErrorBoundary fallback={null}>
-        <Suspense fallback={null}>
-          <EditorialSilkCanvas reducedMotion={reducedMotion} />
-        </Suspense>
-      </WebGLErrorBoundary>
-
-      <div className="relative z-10">
-        <Navbar />
-        <main>
-          <HeroSection reducedMotion={reducedMotion} />
-          <AboutSection reducedMotion={reducedMotion} />
-          <SkillsSection reducedMotion={reducedMotion} />
-          <ProjectsSection reducedMotion={reducedMotion} />
-          <TimelineSection reducedMotion={reducedMotion} />
-          <GitHubSection />
-          <ContactSection />
-        </main>
-      </div>
-    </div>
-  );
-}
+import Footer from './components/Footer';
 
 export default function App() {
   return (
-    <HashRouter>
-      <Routes>
-        <Route path="*" element={<PortfolioPage />} />
-      </Routes>
-    </HashRouter>
+    <div className="relative min-h-screen overflow-x-clip bg-paper text-ink">
+      <a href="#work" className="skip-link">
+        Skip to selected work
+      </a>
+      <ScrollProgress />
+      <Navbar />
+
+      <main id="main-content">
+        <HeroSection />
+        <TechMarquee />
+        <ProjectsSection />
+        <AboutSection />
+        <SkillsSection />
+        <TimelineSection />
+        <GitHubSection />
+        <ContactSection />
+      </main>
+
+      <Footer />
+      <div className="noise-overlay" aria-hidden="true" />
+    </div>
   );
 }
