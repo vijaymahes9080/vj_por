@@ -1,240 +1,54 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vijay Pradhap S — Full-Stack MERN &amp; AI Agents Architect</title>
-  <link rel="shortcut icon" href="./assets/images/logo.ico" type="image/x-icon" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/css/style.css" />
-</head>
-<body>
-  <div id="aria-live-region" class="sr-only" aria-live="polite"></div>
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MAJI · Vijay Pradhap S — AI Engineer &amp; Full-Stack Developer</title>
+    <meta
+      name="description"
+      content="Immersive 3D portfolio of MAJI (Vijay Pradhap S) — AI Engineer, Full-Stack Developer, and Technology Innovator building intelligent systems, RAG pipelines, IoT telemetry, and web experiences."
+    />
+    <meta name="theme-color" content="#04060d" />
 
-  <!-- Spatial Command Hero -->
-  <section id="hero" class="spatial-hero">
-    <div class="hero-left">
-      <div class="identity-row">
-        <div class="holo-portrait" id="holo-portrait">
-          <img
-            src="./photo high quality.jpeg"
-            alt="Vijay Pradhap S portrait"
-            class="holo-img"
-            onerror="this.closest('.holo-portrait').classList.add('img-missing')"
-          />
-          <div class="holo-fallback" aria-hidden="true">VP</div>
-        </div>
-        <div>
-          <span class="cmd-kicker">MERN FULL-STACK · AI AGENTS · RAG</span>
-          <h1>Vijay Pradhap S</h1>
-          <p class="edu-sub">MCA &amp; B.Sc. Computer Science · Gandhigram Rural Institute</p>
-        </div>
-      </div>
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="MAJI · Vijay Pradhap S — Engineering the Future with AI &amp; Code" />
+    <meta
+      property="og:description"
+      content="Building intelligent systems, immersive 3D experiences, and impactful digital solutions."
+    />
+    <meta property="og:image" content="./photo high quality.jpeg" />
 
-      <p class="hero-summary">
-        Architecting Multi-Agent Orchestrators, FoundryIQ RAG knowledge systems, and production MERN applications. Orbit the 3D swarm or align the anamorphic constellation to <code>0°</code>.
-      </p>
+    <link rel="shortcut icon" href="./assets/images/logo.ico" type="image/x-icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
-      <div class="hero-metrics">
-        <div class="metric-pill"><strong>6</strong><span>Engineered Systems</span></div>
-        <div class="metric-pill"><strong>182</strong><span>Verified Credentials</span></div>
-        <div class="metric-pill"><strong>32</strong><span>Internships &amp; AI Tracks</span></div>
-      </div>
-
-      <div class="hero-cta-row">
-        <a href="./VJ.pdf" target="_blank" rel="noopener" class="cmd-btn primary">Open VJ Resume (PDF) ↗</a>
-        <a href="#projects" class="cmd-btn">Inspect 6 Systems</a>
-        <a href="#credentials" class="cmd-btn">Credential Console</a>
-      </div>
-    </div>
-
-    <div class="constellation-box" aria-label="Interactive 3D Multi-Agent Constellation">
-      <div class="canvas-stage">
-        <canvas id="swarm-canvas" role="img" aria-label="Interactive 3D multi-agent swarm with GLSL liquid-plasma router core"></canvas>
-        <div class="stage-hud" aria-hidden="true">
-          <span id="angle-pill" class="angle-pill aligned"><i class="hud-dot"></i> ALIGNED · 0°</span>
-          <span class="hud-hint">Drag to orbit · Scroll to zoom · Click node</span>
-        </div>
-        <div id="node-pins" class="node-pins">
-          <button type="button" class="node-pin active" data-agent="rag"><span class="pin-dot"></span>01 · RAG</button>
-          <button type="button" class="node-pin" data-agent="orchestrator"><span class="pin-dot"></span>02 · SWARM</button>
-          <button type="button" class="node-pin" data-agent="mern"><span class="pin-dot"></span>03 · MERN</button>
-          <button type="button" class="node-pin" data-agent="cloud"><span class="pin-dot"></span>04 · CLOUD</button>
-        </div>
-        <div id="webgl-fallback" class="webgl-fallback">
-          <div>
-            <strong>3D Constellation Unavailable</strong>
-            <p>Use the agent buttons below to inspect Vijay's architecture domains.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="swarm-toolbar">
-        <div class="toolbar-actions">
-          <button type="button" id="btn-align" class="cmd-btn mini">Align Sweet Spot (0°)</button>
-          <button type="button" id="btn-depth" class="cmd-btn mini">Reveal 3D Depth</button>
-          <button type="button" id="btn-orbit" class="cmd-btn mini" aria-pressed="false">Auto-Orbit</button>
-        </div>
-      </div>
-
-      <div class="agent-pills" role="group" aria-label="Agent Node Selectors">
-        <button type="button" class="agent-btn active" data-agent="rag" aria-pressed="true"><span class="agent-dot"></span>01 · FoundryIQ RAG</button>
-        <button type="button" class="agent-btn" data-agent="orchestrator" aria-pressed="false"><span class="agent-dot"></span>02 · Multi-Agent Swarm</button>
-        <button type="button" class="agent-btn" data-agent="mern" aria-pressed="false"><span class="agent-dot"></span>03 · MERN Full-Stack</button>
-        <button type="button" class="agent-btn" data-agent="cloud" aria-pressed="false"><span class="agent-dot"></span>04 · Azure AI &amp; Cloud</button>
-      </div>
-      <div id="swarm-readout" class="swarm-readout">
-        <span class="readout-badge" id="readout-badge">FoundryIQ RAG</span>
-        <span class="readout-text" id="readout-text">Enterprise RAG &amp; knowledge retrieval agent pipelines with Azure AI Foundry &amp; vector indexing.</span>
-      </div>
-    </div>
-  </section>
-
-  <main class="console-body">
-    <section id="projects">
-      <div class="sec-head">
-        <div>
-          <span class="sec-kicker">ARCHITECTURE MATRIX</span>
-          <h2>Systems &amp; Product Builds</h2>
-        </div>
-        <div class="domain-tabs" role="group" aria-label="Filter systems by domain">
-          <button type="button" class="tab-btn active" data-filter="all">All (6)</button>
-          <button type="button" class="tab-btn" data-filter="rag">RAG &amp; AI</button>
-          <button type="button" class="tab-btn" data-filter="orchestrator">Agents</button>
-          <button type="button" class="tab-btn" data-filter="mern">MERN</button>
-        </div>
-      </div>
-
-      <div class="matrix-grid" id="systems-grid">
-        <article class="matrix-card" data-agent="rag" data-sys="foundryiq" tabindex="0" role="button">
-          <div class="tag">AZURE AI · RAG</div>
-          <h3>FoundryIQ Knowledge Agent</h3>
-          <p>Retrieval-Augmented Generation assistant grounding answers in indexed technical documents with low-latency query routing.</p>
-          <span class="sys-open">Inspect Pipeline →</span>
-        </article>
-        <article class="matrix-card" data-agent="orchestrator" data-sys="orchestrator" tabindex="0" role="button">
-          <div class="tag">AGENTIC AI · ROUTING</div>
-          <h3>Multi-Agent Orchestrator</h3>
-          <p>Coordinated multi-agent workflow decomposing user objectives into specialized tool-calling subtasks.</p>
-          <span class="sys-open">Inspect Pipeline →</span>
-        </article>
-        <article class="matrix-card" data-agent="mern" data-sys="solarconnect" tabindex="0" role="button">
-          <div class="tag">MERN · CLEAN ENERGY</div>
-          <h3>SolarConnect</h3>
-          <p>Full-stack solar platform connecting consumers, installers, and sizing calculators in a responsive MERN interface.</p>
-          <span class="sys-open">Inspect Pipeline →</span>
-        </article>
-        <article class="matrix-card" data-agent="mern" data-sys="wren" tabindex="0" role="button">
-          <div class="tag">MERN · WEB PLATFORM</div>
-          <h3>WREN</h3>
-          <p>Modern full-stack web application engineered with modular REST APIs and clean state management.</p>
-          <span class="sys-open">Inspect Pipeline →</span>
-        </article>
-        <article class="matrix-card" data-agent="rag" data-sys="callcenter" tabindex="0" role="button">
-          <div class="tag">AI SUPPORT · WORKFLOW</div>
-          <h3>Call Center Assistance</h3>
-          <p>Intelligent call-triage and response assistance tool reducing resolution time for support operators.</p>
-          <span class="sys-open">Inspect Pipeline →</span>
-        </article>
-        <article class="matrix-card" data-agent="mern" data-sys="redstream" tabindex="0" role="button">
-          <div class="tag">FULL-STACK · HEALTHCARE</div>
-          <h3>RED STREAM</h3>
-          <p>Blood-donor discovery and emergency coordination web platform built for rapid real-world access.</p>
-          <span class="sys-open">Inspect Pipeline →</span>
-        </article>
-      </div>
-    </section>
-
-    <section id="experience">
-      <div class="sec-head">
-        <div>
-          <span class="sec-kicker">TRACK RECORD</span>
-          <h2>Education, Internships &amp; Leadership</h2>
-        </div>
-        <span class="sec-sub">GANDHIGRAM RURAL INSTITUTE · COGNIA 2026</span>
-      </div>
-      <div class="matrix-grid">
-        <article class="matrix-card static-card" data-agent="cloud">
-          <div class="tag">EDUCATION</div>
-          <h3>MCA &amp; B.Sc. Computer Science</h3>
-          <p>Gandhigram Rural Institute — strong foundation in algorithms, distributed systems, and software engineering.</p>
-        </article>
-        <article class="matrix-card static-card" data-agent="rag">
-          <div class="tag">AICTE · EDUNET · MICROSOFT</div>
-          <h3>AI &amp; Data Science Internships</h3>
-          <p>Completed multiple AI virtual internships, Azure AI Foundry agent tracks, and Python Full-Stack June 2026 training.</p>
-        </article>
-        <article class="matrix-card static-card" data-agent="orchestrator">
-          <div class="tag">CO-CURRICULAR</div>
-          <h3>Cognia 2026, Hackathon &amp; NSS</h3>
-          <p>Technology &amp; Startup Innovation Exhibition, Women's Day Hackathon 2026, and NSS Camp Leadership.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="credentials">
-      <div class="sec-head">
-        <div>
-          <span class="sec-kicker">VERIFIED INDEX</span>
-          <h2>Credential Console</h2>
-        </div>
-        <span id="cred-count" class="sec-sub">182 / 182 CREDENTIALS</span>
-      </div>
-      <div class="cred-toolbar">
-        <input id="cred-search" type="search" placeholder="Search Azure, Foundry, IBM, Cognia, Python, MERN..." aria-label="Search credentials" />
-        <button type="button" class="chip active" data-cat="all">All (182)</button>
-        <button type="button" class="chip" data-cat="Internship">Internships (32)</button>
-        <button type="button" class="chip" data-cat="online course">Courses (140)</button>
-        <button type="button" class="chip" data-cat="Extra">Extra &amp; Events (10)</button>
-      </div>
-      <div id="cred-grid" class="cred-grid"></div>
-      <div class="console-footer">
-        <button type="button" id="cred-load-more" class="cmd-btn" hidden>Load More Credentials</button>
-      </div>
-    </section>
-
-    <section id="contact" class="contact-console">
-      <div>
-        <div class="tag">DIRECT CHANNELS</div>
-        <h2>Connect with Vijay Pradhap S</h2>
-        <p class="contact-sub">MERN Full-Stack · Multi-Agent AI · RAG Systems</p>
-      </div>
-      <div class="contact-links">
-        <a href="mailto:vijaypradhap2004@gmail.com">vijaypradhap2004@gmail.com</a>
-        <a href="tel:+919080441431">+91 90804 41431</a>
-        <a href="https://www.linkedin.com/in/vijaypradhaps" target="_blank" rel="noopener">LinkedIn ↗</a>
-      </div>
-    </section>
-  </main>
-
-  <!-- Floating Bottom Command Dock -->
-  <nav class="command-dock" aria-label="Command Dock Navigation">
-    <a href="#hero" class="active" data-dock="hero">01 Swarm</a>
-    <a href="#projects" data-dock="projects">02 Systems</a>
-    <a href="#experience" data-dock="experience">03 Track</a>
-    <a href="#credentials" data-dock="credentials">04 Vault</a>
-    <a href="#contact" data-dock="contact">05 Contact</a>
-    <a href="./VJ.pdf" target="_blank" rel="noopener" class="dock-cta">VJ.pdf ↗</a>
-  </nav>
-
-  <!-- System Architecture Modal -->
-  <div id="sys-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sys-title" hidden>
-    <div class="modal-panel">
-      <button type="button" id="sys-close" class="modal-close" aria-label="Close system inspector">✕</button>
-      <span id="sys-tag" class="tag"></span>
-      <h2 id="sys-title"></h2>
-      <p id="sys-desc"></p>
-      <ul id="sys-points" class="sys-points"></ul>
-      <div id="sys-stack" class="sys-stack"></div>
-    </div>
-  </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
-  <script src="./assets/js/credentials-data.js"></script>
-  <script src="./assets/js/scene3d.js"></script>
-  <script src="./assets/js/script.js"></script>
-</body>
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Vijay Pradhap S",
+        "alternateName": "MAJI",
+        "jobTitle": "AI Engineer & Full-Stack Developer",
+        "url": "https://github.com/vijaymahes9080",
+        "sameAs": [
+          "https://github.com/vijaymahes9080",
+          "https://www.linkedin.com/in/vijaypradhaps"
+        ],
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Gandhigram Rural Institute"
+        }
+      }
+    </script>
+  </head>
+  <body class="bg-void text-slate-100 antialiased selection:bg-electric/30 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
