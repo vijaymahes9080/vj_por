@@ -1,3 +1,16 @@
+export interface ProjectMedia {
+  src: string;
+  alt: string;
+  caption: string;
+  kind: 'Live capture' | 'Repository asset' | 'Project photo';
+}
+
+export interface ProjectCover {
+  src: string;
+  alt: string;
+  kind: 'Live capture' | 'Repository asset' | 'Project photo';
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
@@ -13,6 +26,8 @@ export interface ProjectItem {
   githubUrl?: string;
   liveUrl?: string;
   imageUrl?: string;
+  cover?: ProjectCover;
+  media?: ProjectMedia[];
   verifiedNote: string;
 }
 
@@ -40,6 +55,43 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: 'https://github.com/vijaymahes9080/IOT_application',
     liveUrl: 'https://vijaymahes9080.github.io/IOT_application/',
     imageUrl: 'https://raw.githubusercontent.com/vijaymahes9080/IOT_application/main/assets/hero_banner.png',
+    cover: {
+      src: './assets/projects/agrilink/live-console.png',
+      alt: 'Agri Link AI / ORBIT-X mission console running with live telemetry panels',
+      kind: 'Live capture',
+    },
+    media: [
+      {
+        src: './assets/projects/agrilink/live-console.png',
+        alt: 'Agri Link AI live console showing satellite telemetry, decision engine, and sensor readings',
+        caption: 'Live console — captured from the public deployment.',
+        kind: 'Live capture',
+      },
+      {
+        src: './assets/projects/agrilink/dashboard-preview.png',
+        alt: 'ORBIT-X mission control dashboard concept from the project repository',
+        caption: 'Mission control dashboard asset from the project repository.',
+        kind: 'Repository asset',
+      },
+      {
+        src: './assets/projects/agrilink/circuit-diagram.png',
+        alt: 'ESP32 sensor and telemetry circuit schematic from the project repository',
+        caption: 'ESP32 telemetry schematic from the project repository.',
+        kind: 'Repository asset',
+      },
+      {
+        src: './assets/projects/agrilink/hardware-setup.jpg',
+        alt: 'ESP32, soil moisture, DHT11, and ultrasonic sensor wiring diagram',
+        caption: 'Sensor wiring and hardware map from the project repository.',
+        kind: 'Repository asset',
+      },
+      {
+        src: './assets/projects/agrilink/hero-banner.png',
+        alt: 'ORBIT-X hero artwork used in the Agri Link AI repository',
+        caption: 'Repository hero artwork for the ORBIT-X mission framing.',
+        kind: 'Repository asset',
+      },
+    ],
     verifiedNote: 'Source: github.com/vijaymahes9080/IOT_application',
   },
   {
@@ -63,6 +115,21 @@ export const PROJECTS: ProjectItem[] = [
       'Exports PNG banners and multi-page PDF carousels in the browser, with LinkedIn OAuth PKCE',
     ],
     githubUrl: 'https://github.com/vijaymahes9080/RepoVision-AI-GitHub-Repository-to-LinkedIn-Auto-Publisher',
+    liveUrl:
+      'https://vijaymahes9080.github.io/RepoVision-AI-GitHub-Repository-to-LinkedIn-Auto-Publisher/',
+    cover: {
+      src: './assets/projects/repovision/live-analyzer.png',
+      alt: 'RepoVision AI repository analyzer interface captured from the public deployment',
+      kind: 'Live capture',
+    },
+    media: [
+      {
+        src: './assets/projects/repovision/live-analyzer.png',
+        alt: 'RepoVision AI analyzer with repository URL input and evidence-first workflow',
+        caption: 'Analyzer workspace captured from the public deployment.',
+        kind: 'Live capture',
+      },
+    ],
     verifiedNote: 'Source: github.com/vijaymahes9080/RepoVision-AI-GitHub-Repository-to-LinkedIn-Auto-Publisher',
   },
   {
@@ -86,6 +153,21 @@ export const PROJECTS: ProjectItem[] = [
       'Enforces a manual approval step (Prepared → Approved → Submitted)',
     ],
     githubUrl: 'https://github.com/vijaymahes9080/AI-Job-Hunter-Intelligent-Job-Matching-Auto-Apply',
+    liveUrl:
+      'https://vijaymahes9080.github.io/AI-Job-Hunter-Intelligent-Job-Matching-Auto-Apply/',
+    cover: {
+      src: './assets/projects/jobhunter/live-signin.png',
+      alt: 'AI Job Hunter sign-in screen captured from the public deployment',
+      kind: 'Live capture',
+    },
+    media: [
+      {
+        src: './assets/projects/jobhunter/live-signin.png',
+        alt: 'AI Job Hunter sign-in screen with demo workspace entry and evidence-first workflow notes',
+        caption: 'Sign-in and demo entry captured from the public deployment.',
+        kind: 'Live capture',
+      },
+    ],
     verifiedNote: 'Source: github.com/vijaymahes9080/AI-Job-Hunter-Intelligent-Job-Matching-Auto-Apply',
   },
   {
@@ -147,6 +229,37 @@ export const PROJECTS: ProjectItem[] = [
       'Interactive solar capacity and ROI estimator',
       'Separate workflows for consumers and solar installers',
       'MongoDB + Express REST APIs with role-based views',
+    ],
+    cover: {
+      src: './assets/projects/solarconnect/solar-panel.jpg',
+      alt: 'Rooftop solar panels at sunrise, project media from the SolarConnect repository',
+      kind: 'Project photo',
+    },
+    media: [
+      {
+        src: './assets/projects/solarconnect/solar-panel.jpg',
+        alt: 'Rooftop solar array at sunrise used in the SolarConnect project',
+        caption: 'Solar array project media supplied with the repository.',
+        kind: 'Project photo',
+      },
+      {
+        src: './assets/projects/solarconnect/solar.jpg',
+        alt: 'Hand releasing a house key above a rooftop solar installation',
+        caption: 'Homeowner handoff imagery from the SolarConnect repository.',
+        kind: 'Project photo',
+      },
+      {
+        src: './assets/projects/solarconnect/growth.jpg',
+        alt: 'Solar installer holding a connected network of panels and devices',
+        caption: 'Installer network imagery from the SolarConnect repository.',
+        kind: 'Project photo',
+      },
+      {
+        src: './assets/projects/solarconnect/explain.jpg',
+        alt: 'Two people reviewing a solar panel and plans together',
+        caption: 'Consultation imagery from the SolarConnect repository.',
+        kind: 'Project photo',
+      },
     ],
     verifiedNote: 'Full-stack MERN project record.',
   },

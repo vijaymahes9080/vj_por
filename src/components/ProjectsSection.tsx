@@ -25,7 +25,7 @@ export default function ProjectsSection() {
         <Reveal>
           <SectionHeading
             index="01"
-            label="Selected systems"
+            label="Selected work & architectures"
             title={
               <>
                 Work that survives <em className="italic text-flare">contact with reality.</em>
@@ -33,8 +33,8 @@ export default function ProjectsSection() {
             }
             description={
               <>
-                Six systems across AI, IoT, security, and full-stack engineering. Each case file shows the
-                problem, the architecture, and the evidence — not just the stack list.
+                Six systems across AI, IoT, security, and full-stack engineering. Every file opens with a
+                live capture, a repository asset, or a labelled architecture plate — never a borrowed screenshot.
               </>
             }
           />
@@ -163,19 +163,26 @@ export default function ProjectsSection() {
                   <button
                     type="button"
                     onClick={() => setActiveProject(project)}
-                    className="group grid w-full gap-4 border-t border-ink/15 py-7 text-left transition-colors duration-300 hover:bg-ink md:grid-cols-12 md:items-center md:gap-4 md:px-5 md:py-8"
+                    className="group grid w-full gap-4 border-t border-ink/15 py-6 text-left transition-colors duration-300 hover:bg-ink md:grid-cols-12 md:items-center md:gap-5 md:px-5 md:py-7"
                   >
-                    <div className="flex items-center gap-3 md:col-span-1 md:block">
-                      <span className="font-mono text-[10px] text-flare-deep">
-                        {String(projectIndex + 1).padStart(2, '0')}
-                      </span>
+                    <div className="md:col-span-3">
+                      <CaseArt
+                        project={project}
+                        index={projectIndex}
+                        variant="thumb"
+                        className="aspect-[16/10] w-full transition-transform duration-500 group-hover:scale-[1.015]"
+                      />
                     </div>
 
-                    <div className="md:col-span-6">
-                      <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted transition-colors group-hover:text-paper/45">
-                        {project.category} / {project.year}
-                      </span>
-                      <h3 className="display-title mt-1.5 text-3xl leading-none transition-colors group-hover:text-paper sm:text-[2.4rem]">
+                    <div className="md:col-span-5">
+                      <div className="flex flex-wrap items-center gap-2.5 font-mono text-[9px] uppercase tracking-[0.14em] text-muted transition-colors group-hover:text-paper/45">
+                        <span className="text-flare-deep">{String(projectIndex + 1).padStart(2, '0')}</span>
+                        <span className="h-px w-5 bg-ink/20 transition-colors group-hover:bg-paper/20" />
+                        <span>{project.category}</span>
+                        <span>/</span>
+                        <span>{project.year}</span>
+                      </div>
+                      <h3 className="display-title mt-2 text-3xl leading-none transition-colors group-hover:text-paper sm:text-[2.5rem]">
                         {project.title}
                       </h3>
                       <p className="mt-2 line-clamp-1 text-sm text-muted transition-colors group-hover:text-paper/55">
@@ -183,7 +190,7 @@ export default function ProjectsSection() {
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap gap-1.5 md:col-span-3">
+                    <div className="flex flex-wrap gap-1.5 md:col-span-2">
                       {project.stack.slice(0, 3).map((tech) => (
                         <span
                           key={tech}
@@ -209,10 +216,58 @@ export default function ProjectsSection() {
           </div>
         )}
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+        <div className="mt-16 border-t border-ink/15 pt-6">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="eyebrow text-flare-deep">Architecture atlas</p>
+              <h3 className="display-title mt-2 text-[clamp(2rem,3.6vw,3.2rem)] leading-[0.96]">
+                Six systems, <em className="italic text-flare">one flow each.</em>
+              </h3>
+            </div>
+            <p className="max-w-sm text-xs leading-relaxed text-muted">
+              These plates are drawn from each project&apos;s documented architecture and evidence notes.
+              Open any plate to read the full case file.
+            </p>
+          </div>
+
+          <div className="mt-6 grid gap-x-5 gap-y-8 sm:grid-cols-2">
+            {PROJECTS.map((project, atlasIndex) => (
+              <Reveal key={project.id} delay={(atlasIndex % 2) * 0.05}>
+                <button
+                  type="button"
+                  onClick={() => setActiveProject(project)}
+                  className="group block w-full text-left"
+                >
+                  <CaseArt
+                    project={project}
+                    index={atlasIndex}
+                    variant="plate"
+                    className="aspect-[16/9] w-full transition-colors duration-300 group-hover:border-flare/60"
+                  />
+                  <div className="mt-3 flex items-end justify-between gap-4 border-b border-ink/15 pb-3">
+                    <div>
+                      <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
+                        {project.category} / {project.year}
+                      </span>
+                      <h4 className="display-title mt-1 text-2xl leading-none transition-colors group-hover:text-flare-deep">
+                        {project.title}
+                      </h4>
+                    </div>
+                    <span className="flex shrink-0 items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-muted transition-colors group-hover:text-ink">
+                      Open file
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+                </button>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
           <p className="max-w-xl text-xs leading-relaxed text-muted">
             Every selected system links back to a public repository or a clearly labelled concept scope.
-            No invented metrics, no borrowed screenshots.
+            Live captures are dated, repository assets are attributed, and architecture plates are diagrams.
           </p>
           <a
             href="https://github.com/vijaymahes9080?tab=repositories"

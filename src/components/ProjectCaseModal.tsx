@@ -124,10 +124,48 @@ export default function ProjectCaseModal({ project, index, onClose }: ProjectCas
               <p className="mt-4 border border-ink/15 bg-parchment/60 p-4 font-mono text-[11px] leading-relaxed text-ink/75 sm:p-5">
                 {project.architecture}
               </p>
+              <CaseArt project={project} index={index} variant="plate" className="mt-5 aspect-[16/9] w-full" />
+              <p className="mt-2 font-mono text-[9px] uppercase leading-relaxed tracking-[0.12em] text-muted">
+                Architecture plate — drawn from project documentation, not a screenshot.
+              </p>
             </section>
 
+            {project.media && project.media.length > 0 ? (
+              <section className="mt-10 border-t border-ink/15 pt-7">
+                <div className="flex flex-wrap items-end justify-between gap-3">
+                  <h3 className="eyebrow text-flare-deep">04 / Project media</h3>
+                  <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
+                    {String(project.media.length).padStart(2, '0')} assets
+                  </span>
+                </div>
+                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                  {project.media.map((media, mediaIndex) => (
+                    <figure key={media.src} className="group border border-ink/15 bg-parchment/40">
+                      <div className="relative aspect-[16/10] overflow-hidden bg-ink">
+                        <img
+                          src={media.src}
+                          alt={media.alt}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
+                        />
+                        <span className="absolute left-2.5 top-2.5 border border-paper/25 bg-ink/75 px-2 py-1 font-mono text-[8px] uppercase tracking-[0.12em] text-paper/75">
+                          {String(mediaIndex + 1).padStart(2, '0')} / {media.kind}
+                        </span>
+                      </div>
+                      <figcaption className="border-t border-ink/15 px-3 py-2.5 text-[11px] leading-relaxed text-ink/65">
+                        {media.caption}
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+
             <section className="mt-10 border-t border-ink/15 pt-7">
-              <h3 className="eyebrow text-flare-deep">04 / What it does</h3>
+              <h3 className="eyebrow text-flare-deep">
+                {project.media && project.media.length > 0 ? '05' : '04'} / What it does
+              </h3>
               <ol className="mt-4 divide-y divide-ink/10">
                 {project.features.map((feature, featureIndex) => (
                   <li key={feature} className="grid grid-cols-[36px_1fr] gap-3 py-3.5 text-sm">
@@ -168,7 +206,10 @@ export default function ProjectCaseModal({ project, index, onClose }: ProjectCas
           </div>
 
           <aside className="lg:col-span-4">
-            <CaseArt project={project} index={index} className="w-full" />
+            <CaseArt project={project} index={index} className="aspect-[16/10] w-full" />
+            <p className="mt-2 font-mono text-[9px] uppercase leading-relaxed tracking-[0.12em] text-muted">
+              {project.cover ? `Cover asset / ${project.cover.kind}` : 'Cover plate / architecture diagram'}
+            </p>
 
             <div className="mt-5 border border-ink/15 p-5">
               <p className="eyebrow text-muted">Stack</p>
