@@ -206,11 +206,11 @@ export default function CaseArt({ project, index, variant = 'cover', className =
             alt={cover.alt}
             loading="lazy"
             decoding="async"
-            className="absolute inset-0 z-0 h-full w-full object-cover object-top opacity-95"
+            className="absolute inset-0 z-0 h-full w-full object-cover object-top"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 z-0 bg-gradient-to-t from-ink/90 via-ink/10 to-ink/45"
+            className="absolute inset-0 z-0 bg-gradient-to-t from-ink/85 via-ink/5 to-ink/30"
           />
           <div className="relative z-10 flex flex-1 flex-col justify-between p-4 sm:p-5">
             <div className="flex items-start justify-between gap-4 font-mono text-[8px] uppercase tracking-[0.16em]">
