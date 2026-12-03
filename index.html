@@ -34,7 +34,7 @@
       </div>
 
       <p class="hero-summary">
-        Architecting Multi-Agent Orchestrators, FoundryIQ RAG knowledge systems, and production MERN applications. Orbit the 3D swarm or align the anamorphic constellation to `0°`.
+        Architecting Multi-Agent Orchestrators, FoundryIQ RAG knowledge systems, and production MERN applications. Orbit the 3D swarm or align the anamorphic constellation to <code>0°</code>.
       </p>
 
       <div class="hero-metrics">
@@ -53,6 +53,16 @@
     <div class="constellation-box" aria-label="Interactive 3D Multi-Agent Constellation">
       <div class="canvas-stage">
         <canvas id="swarm-canvas" role="img" aria-label="Interactive 3D multi-agent swarm with GLSL liquid-plasma router core"></canvas>
+        <div class="stage-hud" aria-hidden="true">
+          <span id="angle-pill" class="angle-pill aligned"><i class="hud-dot"></i> ALIGNED · 0°</span>
+          <span class="hud-hint">Drag to orbit · Scroll to zoom · Click node</span>
+        </div>
+        <div id="node-pins" class="node-pins">
+          <button type="button" class="node-pin active" data-agent="rag"><span class="pin-dot"></span>01 · RAG</button>
+          <button type="button" class="node-pin" data-agent="orchestrator"><span class="pin-dot"></span>02 · SWARM</button>
+          <button type="button" class="node-pin" data-agent="mern"><span class="pin-dot"></span>03 · MERN</button>
+          <button type="button" class="node-pin" data-agent="cloud"><span class="pin-dot"></span>04 · CLOUD</button>
+        </div>
         <div id="webgl-fallback" class="webgl-fallback">
           <div>
             <strong>3D Constellation Unavailable</strong>
@@ -62,20 +72,23 @@
       </div>
 
       <div class="swarm-toolbar">
-        <span id="angle-pill" class="angle-pill">CONSTELLATION ALIGNED (0°)</span>
         <div class="toolbar-actions">
-          <button type="button" id="btn-align" class="cmd-btn mini">Align Sweet Spot</button>
+          <button type="button" id="btn-align" class="cmd-btn mini">Align Sweet Spot (0°)</button>
           <button type="button" id="btn-depth" class="cmd-btn mini">Reveal 3D Depth</button>
+          <button type="button" id="btn-orbit" class="cmd-btn mini" aria-pressed="false">Auto-Orbit</button>
         </div>
       </div>
 
       <div class="agent-pills" role="group" aria-label="Agent Node Selectors">
-        <button type="button" class="agent-btn active" data-agent="rag" aria-pressed="true">01 · FoundryIQ RAG</button>
-        <button type="button" class="agent-btn" data-agent="orchestrator" aria-pressed="false">02 · Multi-Agent Swarm</button>
-        <button type="button" class="agent-btn" data-agent="mern" aria-pressed="false">03 · MERN Full-Stack</button>
-        <button type="button" class="agent-btn" data-agent="cloud" aria-pressed="false">04 · Azure AI &amp; Cloud</button>
+        <button type="button" class="agent-btn active" data-agent="rag" aria-pressed="true"><span class="agent-dot"></span>01 · FoundryIQ RAG</button>
+        <button type="button" class="agent-btn" data-agent="orchestrator" aria-pressed="false"><span class="agent-dot"></span>02 · Multi-Agent Swarm</button>
+        <button type="button" class="agent-btn" data-agent="mern" aria-pressed="false"><span class="agent-dot"></span>03 · MERN Full-Stack</button>
+        <button type="button" class="agent-btn" data-agent="cloud" aria-pressed="false"><span class="agent-dot"></span>04 · Azure AI &amp; Cloud</button>
       </div>
-      <div id="swarm-readout" class="swarm-readout">Click any 3D agent node or orbit to reveal its spatial depth.</div>
+      <div id="swarm-readout" class="swarm-readout">
+        <span class="readout-badge" id="readout-badge">FoundryIQ RAG</span>
+        <span class="readout-text" id="readout-text">Enterprise RAG &amp; knowledge retrieval agent pipelines with Azure AI Foundry &amp; vector indexing.</span>
+      </div>
     </div>
   </section>
 

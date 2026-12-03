@@ -77,11 +77,14 @@ const SYSTEMS = {
   },
 };
 
-const readout = document.getElementById('swarm-readout');
+const readoutBadge = document.getElementById('readout-badge');
+const readoutText = document.getElementById('readout-text');
 const anglePill = document.getElementById('angle-pill');
 const liveRegion = document.getElementById('aria-live-region');
 const agentBtns = document.querySelectorAll('.agent-btn');
-const projectCards = document.querySelectorAll('[data-agent]');
+const nodePins = document.querySelectorAll('.node-pin');
+const pinMap = new Map(Array.from(nodePins).map((el) => [el.dataset.agent, el]));
+const projectCards = document.querySelectorAll('.matrix-card[data-agent]');
 
 let agentSpecs = AGENT_FALLBACK;
 
@@ -93,10 +96,17 @@ function selectAgent(id) {
     btn.classList.toggle('active', active);
     btn.setAttribute('aria-pressed', String(active));
   });
+  nodePins.forEach((pin) => {
+    pin.classList.toggle('active', pin.dataset.agent === id);
+  });
   projectCards.forEach((card) => {
     card.classList.toggle('highlighted', card.dataset.agent === id);
   });
-  if (readout) readout.textContent = `${spec.label}: ${spec.summary}`;
+  if (readoutBadge) {
+    readoutBadge.textContent = spec.label;
+    if (spec.hex) readoutBadge.style.setProperty('--readout-color', spec.hex);
+  }
+  if (readoutText) readoutText.textContent = spec.summary;
   if (liveRegion) liveRegion.textContent = `Focused agent node ${spec.label}.`;
 }
 
@@ -109,7 +119,22 @@ try {
       onSelectAgent: (id) => selectAgent(id),
       onAngleChange: (deg) => {
         if (!anglePill) return;
-        anglePill.textContent = deg <= 4 ? `CONSTELLATION ALIGNED (${deg}°)` : `3D DEPTH VIEW (${deg}° off-axis)`;
+        const aligned = deg <= 4;
+        anglePill.classList.toggle('aligned', aligned);
+        anglePill.innerHTML = `<i class="hud-dot"></i> ${aligned ? `ALIGNED · ${deg}°` : `3D DEPTH · ${deg}°`}`;
+      },
+      onProjectNodes: (nodes) => {
+        for (let i = 0; i < nodes.length; i++) {
+          const item = nodes[i];
+          const el = pinMap.get(item.id);
+          if (!el) continue;
+          if (!item.visible) {
+            el.style.opacity = '0';
+            continue;
+          }
+          el.style.opacity = '1';
+          el.style.transform = `translate3d(${item.x.toFixed(1)}px, ${item.y.toFixed(1)}px, 0) translate(-50%, -100%)`;
+        }
       },
       onContextFailure: () => {
         document.getElementById('webgl-fallback')?.classList.add('visible');
@@ -122,16 +147,30 @@ try {
   document.getElementById('webgl-fallback')?.classList.add('visible');
 }
 
+function handleAgentPick(id) {
+  selectAgent(id);
+  sceneCtrl?.focusAgent(id);
+}
+
 agentBtns.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const id = btn.dataset.agent;
-    selectAgent(id);
-    sceneCtrl?.focusAgent(id);
-  });
+  btn.addEventListener('click', () => handleAgentPick(btn.dataset.agent));
+});
+
+nodePins.forEach((pin) => {
+  pin.addEventListener('click', () => handleAgentPick(pin.dataset.agent));
 });
 
 document.getElementById('btn-align')?.addEventListener('click', () => sceneCtrl?.alignSweetSpot());
 document.getElementById('btn-depth')?.addEventListener('click', () => sceneCtrl?.revealDepth());
+
+const orbitBtn = document.getElementById('btn-orbit');
+let autoOrbitOn = false;
+orbitBtn?.addEventListener('click', () => {
+  autoOrbitOn = !autoOrbitOn;
+  orbitBtn.setAttribute('aria-pressed', String(autoOrbitOn));
+  orbitBtn.textContent = autoOrbitOn ? 'Auto-Orbit: On' : 'Auto-Orbit';
+  sceneCtrl?.setAutoOrbit(autoOrbitOn);
+});
 
 // Holographic portrait pointer tilt
 const holo = document.getElementById('holo-portrait');
