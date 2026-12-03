@@ -1,194 +1,283 @@
-'use strict';
+(function () {
+const CREDENTIALS = window.CREDENTIALS || [];
 
+const AGENT_FALLBACK = [
+  { id: 'rag', label: 'FoundryIQ RAG', summary: 'Enterprise RAG & knowledge retrieval agent pipelines with Azure AI Foundry & vector indexing.' },
+  { id: 'orchestrator', label: 'Multi-Agent Swarm', summary: 'Multi-Agent Orchestrator coordinating specialized tool-calling agents and state routing.' },
+  { id: 'mern', label: 'MERN Full-Stack', summary: 'Production MongoDB, Express, React & Node.js applications: SolarConnect, WREN, RED STREAM.' },
+  { id: 'cloud', label: 'Azure AI & Cloud', summary: '140+ Microsoft Azure AI, Security, IBM Data Science & ML credentials + Cognia 2026.' },
+];
 
+const SYSTEMS = {
+  foundryiq: {
+    tag: 'AZURE AI · RAG',
+    title: 'FoundryIQ Knowledge Agent',
+    desc: 'Retrieval-Augmented Generation assistant grounding answers in indexed technical documents with low-latency query routing.',
+    points: [
+      'Hybrid semantic + keyword retrieval pipeline for accurate technical grounding',
+      'Low-latency query routing across indexed enterprise documentation',
+      'Built on Microsoft Azure AI Foundry agent workflows',
+    ],
+    stack: ['Azure AI Foundry', 'RAG', 'Vector Search', 'Python'],
+  },
+  orchestrator: {
+    tag: 'AGENTIC AI · ROUTING',
+    title: 'Multi-Agent Orchestrator',
+    desc: 'Coordinated multi-agent workflow decomposing user objectives into specialized tool-calling subtasks.',
+    points: [
+      'Supervisor-worker task decomposition and deterministic state routing',
+      'Structured tool-calling contracts with error recovery',
+      'Designed for scalable multi-step reasoning pipelines',
+    ],
+    stack: ['Multi-Agent AI', 'Tool Calling', 'Python', 'State Routing'],
+  },
+  solarconnect: {
+    tag: 'MERN · CLEAN ENERGY',
+    title: 'SolarConnect',
+    desc: 'Full-stack solar platform connecting consumers, installers, and sizing calculators in a responsive MERN interface.',
+    points: [
+      'Interactive solar sizing & ROI estimation workflow',
+      'MongoDB + Express REST APIs with React state management',
+      'Role-aware consumer and installer views',
+    ],
+    stack: ['MongoDB', 'Express', 'React', 'Node.js'],
+  },
+  wren: {
+    tag: 'MERN · WEB PLATFORM',
+    title: 'WREN',
+    desc: 'Modern full-stack web application engineered with modular REST APIs and clean state management.',
+    points: [
+      'Modular RESTful backend with structured validation',
+      'Responsive component-driven frontend architecture',
+      'Optimized API payload design for snappy UX',
+    ],
+    stack: ['MERN Stack', 'REST API', 'React', 'Node.js'],
+  },
+  callcenter: {
+    tag: 'AI SUPPORT · WORKFLOW',
+    title: 'Call Center Assistance',
+    desc: 'Intelligent call-triage and response assistance tool reducing resolution time for support operators.',
+    points: [
+      'Real-time intent classification and suggested response drafting',
+      'Grounded knowledge-base lookup for operator accuracy',
+      'Streamlined triage dashboard UX',
+    ],
+    stack: ['Applied AI', 'RAG', 'NLP', 'Web UI'],
+  },
+  redstream: {
+    tag: 'FULL-STACK · HEALTHCARE',
+    title: 'RED STREAM',
+    desc: 'Blood-donor discovery and emergency coordination web platform built for rapid real-world access.',
+    points: [
+      'Fast blood-group & location filtering for emergency requests',
+      'Donor registration and availability tracking',
+      'Mobile-ready interface built for urgent field usability',
+    ],
+    stack: ['MongoDB', 'Express', 'React', 'Node.js'],
+  },
+};
 
-// element toggle function
-const elementToggleFunc = function (elem) { elem.classList.toggle("active"); }
+const readout = document.getElementById('swarm-readout');
+const anglePill = document.getElementById('angle-pill');
+const liveRegion = document.getElementById('aria-live-region');
+const agentBtns = document.querySelectorAll('.agent-btn');
+const projectCards = document.querySelectorAll('[data-agent]');
 
+let agentSpecs = AGENT_FALLBACK;
 
-
-// sidebar variables
-const sidebar = document.querySelector("[data-sidebar]");
-const sidebarBtn = document.querySelector("[data-sidebar-btn]");
-
-// sidebar toggle functionality for mobile
-sidebarBtn.addEventListener("click", function () { elementToggleFunc(sidebar); });
-
-
-
-// testimonials variables
-const testimonialsItem = document.querySelectorAll("[data-testimonials-item]");
-const modalContainer = document.querySelector("[data-modal-container]");
-const modalCloseBtn = document.querySelector("[data-modal-close-btn]");
-const overlay = document.querySelector("[data-overlay]");
-
-// modal variable
-const modalImg = document.querySelector("[data-modal-img]");
-const modalTitle = document.querySelector("[data-modal-title]");
-const modalText = document.querySelector("[data-modal-text]");
-
-// modal toggle function
-const testimonialsModalFunc = function () {
-  modalContainer.classList.toggle("active");
-  overlay.classList.toggle("active");
-}
-
-// add click event to all modal items
-for (let i = 0; i < testimonialsItem.length; i++) {
-
-  testimonialsItem[i].addEventListener("click", function () {
-
-    modalImg.src = this.querySelector("[data-testimonials-avatar]").src;
-    modalImg.alt = this.querySelector("[data-testimonials-avatar]").alt;
-    modalTitle.innerHTML = this.querySelector("[data-testimonials-title]").innerHTML;
-    modalText.innerHTML = this.querySelector("[data-testimonials-text]").innerHTML;
-
-    testimonialsModalFunc();
-
+function selectAgent(id) {
+  const spec = agentSpecs.find((a) => a.id === id);
+  if (!spec) return;
+  agentBtns.forEach((btn) => {
+    const active = btn.dataset.agent === id;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
   });
-
-}
-
-// add click event to modal close button
-modalCloseBtn.addEventListener("click", testimonialsModalFunc);
-overlay.addEventListener("click", testimonialsModalFunc);
-
-
-
-// custom select variables
-const select = document.querySelector("[data-select]");
-const selectItems = document.querySelectorAll("[data-select-item]");
-const selectValue = document.querySelector("[data-selecct-value]");
-const filterBtn = document.querySelectorAll("[data-filter-btn]");
-
-select.addEventListener("click", function () { elementToggleFunc(this); });
-
-// add event in all select items
-for (let i = 0; i < selectItems.length; i++) {
-  selectItems[i].addEventListener("click", function () {
-
-    let selectedValue = this.innerText.toLowerCase();
-    selectValue.innerText = this.innerText;
-    elementToggleFunc(select);
-    filterFunc(selectedValue);
-
+  projectCards.forEach((card) => {
+    card.classList.toggle('highlighted', card.dataset.agent === id);
   });
+  if (readout) readout.textContent = `${spec.label}: ${spec.summary}`;
+  if (liveRegion) liveRegion.textContent = `Focused agent node ${spec.label}.`;
 }
 
-// filter variables
-const filterItems = document.querySelectorAll("[data-filter-item]");
-
-const filterFunc = function (selectedValue) {
-
-  for (let i = 0; i < filterItems.length; i++) {
-
-    if (selectedValue === "all") {
-      filterItems[i].classList.add("active");
-    } else if (selectedValue === filterItems[i].dataset.category) {
-      filterItems[i].classList.add("active");
-    } else {
-      filterItems[i].classList.remove("active");
-    }
-
-  }
-
-}
-
-// add event in all filter button items for large screen
-let lastClickedBtn = filterBtn[0];
-
-for (let i = 0; i < filterBtn.length; i++) {
-
-  filterBtn[i].addEventListener("click", function () {
-
-    let selectedValue = this.innerText.toLowerCase();
-    selectValue.innerText = this.innerText;
-    filterFunc(selectedValue);
-
-    lastClickedBtn.classList.remove("active");
-    this.classList.add("active");
-    lastClickedBtn = this;
-
-  });
-
-}
-
-
-
-// Certificates filter functionality
-const certFilterBtn = document.querySelectorAll("[data-cert-filter-btn]");
-const certFilterItems = document.querySelectorAll("[data-cert-filter-item]");
-
-const certFilterFunc = function (selectedValue) {
-  for (let i = 0; i < certFilterItems.length; i++) {
-    if (selectedValue === "all") {
-      certFilterItems[i].classList.add("active");
-    } else if (selectedValue === certFilterItems[i].dataset.category) {
-      certFilterItems[i].classList.add("active");
-    } else {
-      certFilterItems[i].classList.remove("active");
-    }
-  }
-}
-
-if (certFilterBtn.length > 0) {
-  let lastClickedCertBtn = certFilterBtn[0];
-  
-  for (let i = 0; i < certFilterBtn.length; i++) {
-    certFilterBtn[i].addEventListener("click", function () {
-      let selectedValue = this.innerText.toLowerCase();
-      certFilterFunc(selectedValue);
-      
-      if (lastClickedCertBtn) {
-        lastClickedCertBtn.classList.remove("active");
-      }
-      this.classList.add("active");
-      lastClickedCertBtn = this;
+let sceneCtrl = null;
+try {
+  if (window.AGENT_NODES) agentSpecs = window.AGENT_NODES;
+  if (typeof window.initSwarmScene === 'function') {
+    sceneCtrl = window.initSwarmScene({
+      canvas: document.getElementById('swarm-canvas'),
+      onSelectAgent: (id) => selectAgent(id),
+      onAngleChange: (deg) => {
+        if (!anglePill) return;
+        anglePill.textContent = deg <= 4 ? `CONSTELLATION ALIGNED (${deg}°)` : `3D DEPTH VIEW (${deg}° off-axis)`;
+      },
+      onContextFailure: () => {
+        document.getElementById('webgl-fallback')?.classList.add('visible');
+      },
     });
+  } else {
+    document.getElementById('webgl-fallback')?.classList.add('visible');
+  }
+} catch {
+  document.getElementById('webgl-fallback')?.classList.add('visible');
+}
+
+agentBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const id = btn.dataset.agent;
+    selectAgent(id);
+    sceneCtrl?.focusAgent(id);
+  });
+});
+
+document.getElementById('btn-align')?.addEventListener('click', () => sceneCtrl?.alignSweetSpot());
+document.getElementById('btn-depth')?.addEventListener('click', () => sceneCtrl?.revealDepth());
+
+// Holographic portrait pointer tilt
+const holo = document.getElementById('holo-portrait');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (holo && !reducedMotion) {
+  holo.addEventListener('pointermove', (e) => {
+    const r = holo.getBoundingClientRect();
+    const rx = ((e.clientY - r.top) / r.height - 0.5) * -12;
+    const ry = ((e.clientX - r.left) / r.width - 0.5) * 12;
+    holo.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+  });
+  holo.addEventListener('pointerleave', () => { holo.style.transform = ''; });
+}
+
+// Systems Domain Filter Tabs
+const domainTabs = document.querySelectorAll('.tab-btn[data-filter]');
+const systemCards = document.querySelectorAll('#systems-grid .matrix-card');
+domainTabs.forEach((tab) => {
+  tab.addEventListener('click', () => {
+    const f = tab.dataset.filter;
+    domainTabs.forEach((t) => t.classList.toggle('active', t === tab));
+    systemCards.forEach((card) => {
+      card.hidden = f !== 'all' && card.dataset.agent !== f;
+    });
+  });
+});
+
+// System Architecture Modal
+const sysModal = document.getElementById('sys-modal');
+const sysClose = document.getElementById('sys-close');
+const sysTag = document.getElementById('sys-tag');
+const sysTitle = document.getElementById('sys-title');
+const sysDesc = document.getElementById('sys-desc');
+const sysPoints = document.getElementById('sys-points');
+const sysStack = document.getElementById('sys-stack');
+let lastFocused = null;
+
+function openSysModal(key) {
+  const data = SYSTEMS[key];
+  if (!data || !sysModal) return;
+  lastFocused = document.activeElement;
+  sysTag.textContent = data.tag;
+  sysTitle.textContent = data.title;
+  sysDesc.textContent = data.desc;
+  sysPoints.innerHTML = data.points.map((p) => `<li>${p}</li>`).join('');
+  sysStack.innerHTML = data.stack.map((s) => `<span>${s}</span>`).join('');
+  sysModal.hidden = false;
+  sysClose?.focus();
+}
+function closeSysModal() {
+  if (sysModal) sysModal.hidden = true;
+  lastFocused?.focus?.();
+}
+
+systemCards.forEach((card) => {
+  card.addEventListener('click', () => openSysModal(card.dataset.sys));
+  card.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openSysModal(card.dataset.sys);
+    }
+  });
+});
+sysClose?.addEventListener('click', closeSysModal);
+sysModal?.addEventListener('click', (e) => { if (e.target === sysModal) closeSysModal(); });
+window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sysModal && !sysModal.hidden) closeSysModal(); });
+
+// Command Dock Scroll Spy
+const dockLinks = document.querySelectorAll('.command-dock a[data-dock]');
+const sections = document.querySelectorAll('#hero, main section[id]');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    dockLinks.forEach((a) => a.classList.toggle('active', a.dataset.dock === entry.target.id));
+  });
+}, { threshold: 0.35 });
+sections.forEach((s) => observer.observe(s));
+
+// Credential Console with Pagination (12 per page)
+const credGrid = document.getElementById('cred-grid');
+const credCount = document.getElementById('cred-count');
+const searchInput = document.getElementById('cred-search');
+const chips = document.querySelectorAll('.chip[data-cat]');
+const loadMoreBtn = document.getElementById('cred-load-more');
+
+let activeCat = 'all';
+let query = '';
+let visibleLimit = 12;
+const PAGE_SIZE = 12;
+
+function renderCredentials() {
+  if (!credGrid) return;
+  const q = query.trim().toLowerCase();
+  const list = CREDENTIALS.filter((c) => {
+    const okCat = activeCat === 'all' || c.folder === activeCat;
+    const okQ = !q || c.title.toLowerCase().includes(q) || c.category.toLowerCase().includes(q) || c.path.toLowerCase().includes(q);
+    return okCat && okQ;
+  });
+
+  if (credCount) credCount.textContent = `${list.length} / ${CREDENTIALS.length} CREDENTIALS`;
+
+  if (!list.length) {
+    credGrid.innerHTML = '<p style="color:var(--ink-muted);">No matching credentials found.</p>';
+    if (loadMoreBtn) loadMoreBtn.hidden = true;
+    return;
+  }
+
+  const slice = q ? list : list.slice(0, visibleLimit);
+  credGrid.innerHTML = slice
+    .map(
+      (c) => `
+      <a class="cred-card" href="${encodeURI(c.path)}" target="_blank" rel="noopener">
+        <small>${c.ext} · ${c.folder}</small>
+        <strong>${c.title}</strong>
+      </a>`
+    )
+    .join('');
+
+  if (loadMoreBtn) {
+    const remaining = list.length - slice.length;
+    loadMoreBtn.hidden = Boolean(q) || remaining <= 0;
+    loadMoreBtn.textContent = `Load More (${remaining} remaining)`;
   }
 }
 
+loadMoreBtn?.addEventListener('click', () => {
+  visibleLimit += PAGE_SIZE;
+  renderCredentials();
+});
 
-
-// contact form variables
-const form = document.querySelector("[data-form]");
-const formInputs = document.querySelectorAll("[data-form-input]");
-const formBtn = document.querySelector("[data-form-btn]");
-
-// add event to all form input field
-for (let i = 0; i < formInputs.length; i++) {
-  formInputs[i].addEventListener("input", function () {
-
-    // check form validation
-    if (form.checkValidity()) {
-      formBtn.removeAttribute("disabled");
-    } else {
-      formBtn.setAttribute("disabled", "");
-    }
-
+chips.forEach((chip) => {
+  chip.addEventListener('click', () => {
+    activeCat = chip.dataset.cat;
+    visibleLimit = PAGE_SIZE;
+    chips.forEach((c) => c.classList.toggle('active', c === chip));
+    renderCredentials();
   });
-}
+});
 
+searchInput?.addEventListener('input', (e) => {
+  query = e.target.value;
+  renderCredentials();
+});
 
+renderCredentials();
+selectAgent('rag');
 
-// page navigation variables
-const navigationLinks = document.querySelectorAll("[data-nav-link]");
-const pages = document.querySelectorAll("[data-page]");
-
-// add event to all nav link
-for (let i = 0; i < navigationLinks.length; i++) {
-  navigationLinks[i].addEventListener("click", function () {
-
-    for (let i = 0; i < pages.length; i++) {
-      if (this.innerHTML.toLowerCase() === pages[i].dataset.page) {
-        pages[i].classList.add("active");
-        navigationLinks[i].classList.add("active");
-        window.scrollTo(0, 0);
-      } else {
-        pages[i].classList.remove("active");
-        navigationLinks[i].classList.remove("active");
-      }
-    }
-
-  });
-}
+window.addEventListener('beforeunload', () => sceneCtrl?.dispose());
+})();
