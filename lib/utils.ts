@@ -1,7 +1,7 @@
 import { PORTFOLIO } from '@/data/portfolio';
 
-export function cn(...classes: Array<string | false | null | undefined>): string {
-  return classes.filter(Boolean).join(' ');
+export function cn(...values: Array<string | false | null | undefined>): string {
+  return values.filter(Boolean).join(' ');
 }
 
 export function getBasePath(): string {
@@ -12,16 +12,14 @@ export function getBasePath(): string {
 
 export function withBasePath(path: string): string {
   const base = getBasePath();
-  const normalized = path.startsWith('/') ? path : `/${path}`;
-  return `${base}${normalized}`;
+  const norm = path.startsWith('/') ? path : `/${path}`;
+  return `${base}${norm}`;
 }
 
 export function safeExternalUrl(url: string | undefined): string | null {
   if (!url) return null;
-  const trimmed = url.trim();
-  if (!trimmed || trimmed === '#') return null;
   try {
-    const parsed = new URL(trimmed);
+    const parsed = new URL(url.trim());
     if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
       return parsed.toString();
     }
@@ -31,21 +29,15 @@ export function safeExternalUrl(url: string | undefined): string | null {
   }
 }
 
-export function formatMeasuredResult(value: string | undefined): {
+export function formatVerifiedResult(value: string | undefined): {
   text: string;
-  isVerified: boolean;
+  verified: boolean;
 } {
   const trimmed = value?.trim();
   if (!trimmed) {
-    return {
-      text: PORTFOLIO.projectsSection.evaluationFallback,
-      isVerified: false,
-    };
+    return { text: 'Evaluation in progress', verified: false };
   }
-  return {
-    text: trimmed,
-    isVerified: true,
-  };
+  return { text: trimmed, verified: true };
 }
 
 export function getSiteUrl(): string {
@@ -57,8 +49,8 @@ export function getSiteUrl(): string {
         return parsed.toString().replace(/\/+$/, '');
       }
     } catch {
-      // Fallback to default configured placeholder domain
+      // ignore invalid env
     }
   }
-  return PORTFOLIO.identity.defaultSiteUrl.replace(/\/+$/, '');
+  return PORTFOLIO.brand.defaultSiteUrl.replace(/\/+$/, '');
 }

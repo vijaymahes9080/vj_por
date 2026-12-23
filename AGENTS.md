@@ -1,6 +1,7 @@
-# Privacy-Safe Portfolio Invariants
+# Portfolio Invariants — THE INTELLIGENCE LAB
 
-- **Identity**: Present strictly as `Engineering Portfolio`. Never use the disallowed combined role phrase (`AI` + ampersand + `Software Engineer`), and never introduce a real name, age, gender, photograph, phone number, home address, college/university, location, registration number, personal email, or identifying social handle in source files, `public/`, metadata, Open Graph tags, JSON-LD, sitemap, or `README.md`.
-- **Single Source of Truth**: Keep all editable portfolio content, feature toggles, technology flags, metrics, and links inside `data/portfolio.ts`. Only render technologies and links explicitly enabled there.
-- **No Fabricated Proof**: Never invent employers, testimonials, client logos, certifications, metrics, or project outcomes. When verified measurements are unavailable, render `Evaluation in progress`.
-- **Static Privacy Gate**: Never place personal PDFs, photos, offer letters, or certificates inside `public/`. Run `npm run check:privacy` alongside `npm run typecheck` and `npm run build` before declaring any change complete.
+- **Identity**: Present as **Vijay Pradhap S** — **`AI & Software Engineer`** (MCA & B.Sc. Computer Science, Gandhigram Rural Institute, Tamil Nadu, India). Use the neutral, faceless, stylized 3D engineer hologram avatar (no real photograph on the public site).
+- **Real Proof Only**: Never invent employers, clients, testimonials, certifications, or project metrics. Unverified metrics render **`Evaluation in progress`**.
+- **Contact & Sensitive PII Guard**: Never expose raw personal email addresses, direct email links, phone numbers, home addresses, or offer-letter/registration IDs in source files, `public/`, metadata, or compiled `out/`. Keep the contact form endpoint configurable via `NEXT_PUBLIC_CONTACT_ENDPOINT` (disabled by default).
+- **Single Source of Truth**: Keep all editable content in `data/` (`portfolio.ts`, `projects.ts`, `skills.ts`, `credentials.ts`, `github-repos.ts`).
+- **Static Privacy Gate**: Keep `public/` free of personal PDFs, photos, and certificates. Run `npm run check:privacy` alongside `npm run typecheck`, `npm run test`, and `npm run build` before pushing.

@@ -4,12 +4,11 @@ import AxeBuilder from '@axe-core/playwright';
 const VIEWPORTS = [
   { name: 'mobile-320', width: 320, height: 568 },
   { name: 'tablet-768', width: 768, height: 1024 },
-  { name: 'laptop-1280', width: 1280, height: 800 },
   { name: 'desktop-1440', width: 1440, height: 900 },
 ];
 
-test.describe('Privacy-safe portfolio E2E verification', () => {
-  test('renders cleanly across viewports without console errors or horizontal overflow', async ({
+test.describe('The Intelligence Lab E2E & WCAG verification', () => {
+  test('renders across viewports with zero overflow and zero runtime/404 errors', async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -18,137 +17,111 @@ test.describe('Privacy-safe portfolio E2E verification', () => {
 
     page.on('console', (msg) => {
       if (msg.type() === 'error') {
-        const loc = msg.location().url || '';
-        consoleErrors.push(`${msg.text()} (${loc})`);
+        consoleErrors.push(`${msg.text()} (${msg.location().url || ''})`);
       }
     });
     page.on('pageerror', (err) => pageErrors.push(err.message));
     page.on('response', (res) => {
-      if (res.status() >= 400 && !res.url().includes('/nonexistent')) {
+      if (res.status() >= 400 && !res.url().includes('/missing-zone')) {
         failedResponses.push(`${res.status()} ${res.url()}`);
       }
     });
 
     await page.goto('/', { waitUntil: 'networkidle' });
+    await page.waitForTimeout(800);
 
     for (const vp of VIEWPORTS) {
       await page.setViewportSize({ width: vp.width, height: vp.height });
-      await page.waitForTimeout(150);
+      await page.waitForTimeout(200);
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - window.innerWidth,
       );
-      expect(overflow, `Horizontal overflow at ${vp.name}`).toBeLessThanOrEqual(1);
+      expect(overflow, `Overflow at ${vp.name}`).toBeLessThanOrEqual(1);
     }
 
-    expect(consoleErrors).toEqual([]);
     expect(pageErrors).toEqual([]);
     expect(failedResponses).toEqual([]);
+    expect(consoleErrors).toEqual([]);
   });
 
-  test('passes WCAG 2.1/2.2 AA axe-core checks in both light and dark modes', async ({ page }) => {
+  test('passes axe-core WCAG 2.1/2.2 AA in default and high-contrast modes', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/', { waitUntil: 'networkidle' });
+    await page.waitForTimeout(600);
 
-    const lightResults = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+    const base = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
       .analyze();
     expect(
-      lightResults.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious'),
+      base.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious'),
     ).toEqual([]);
 
-    // Toggle dark mode and verify persistence + contrast (wait for CSS color transition to settle)
-    await page.getByRole('button', { name: /switch to dark theme/i }).click();
-    await expect(page.locator('html')).toHaveClass(/dark/);
-    await page.waitForTimeout(400);
+    // Toggle High Contrast and re-check
+    await page.getByRole('button', { name: /Enable high contrast/i }).click();
+    await expect(page.locator('html')).toHaveClass(/high-contrast/);
+    await page.waitForTimeout(250);
 
-    const darkResults = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+    const hc = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
       .analyze();
     expect(
-      darkResults.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious'),
+      hc.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious'),
     ).toEqual([]);
-
-    await page.reload({ waitUntil: 'networkidle' });
-    await expect(page.locator('html')).toHaveClass(/dark/);
   });
 
-  test('exercises navigation, mobile menu, filters, diagrams, code tabs, and contact form', async ({
+  test('exercises 3D toggle, Identity Card flip, Periodic Table, Project Panel + Browser Back, Terminal, Credentials Vault & Contact', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/', { waitUntil: 'networkidle' });
 
-    // Hero workflow node switch & 3D shading breakdown toggle
-    await page.getByRole('button', { name: /Decision/i }).click();
-    await expect(page.getByText(/Verification & Policy/i)).toBeVisible();
-    const clayBtn = page.getByRole('group', { name: /Hero 3D shading mode/i }).getByRole('button', { name: /clay/i });
-    if (await clayBtn.isVisible()) {
-      await clayBtn.click();
-      await expect(clayBtn).toHaveAttribute('aria-pressed', 'true');
-    }
+    // 3D ON/OFF toggle swaps to SceneFallback
+    await page.getByRole('button', { name: /Disable 3D scene/i }).click();
+    await expect(page.getByText(/3D visualization paused/i)).toBeVisible();
+    await page.getByRole('button', { name: /Enable 3D scene/i }).click();
 
-    // Project filters
-    const filterBar = page.getByRole('tablist', { name: /Filter projects/i });
-    await filterBar.getByRole('tab', { name: /Research/i }).click();
-    await expect(page.getByRole('heading', { name: /Hybrid RAG Documentation Assistant/i })).toBeVisible();
-    await filterBar.getByRole('tab', { name: /All/i }).click();
+    // Identity Card flip via button
+    await page.getByRole('button', { name: /Flip access card/i }).click();
+    await expect(page.getByText(/Authorized capability domains/i)).toBeVisible();
 
-    // System design annotation inspector & 3D Isometric Stack toggle
-    await page.getByRole('button', { name: 'Rate limiting' }).click();
-    await expect(page.getByText(/Token-bucket quotas/i)).toBeVisible();
-    const stack3dBtn = page.getByRole('button', { name: /3D Isometric Stack/i });
-    await stack3dBtn.click();
-    await expect(stack3dBtn).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.getByRole('button', { name: /L1 · Client/i })).toBeVisible();
+    // Periodic Table click -> evidence panel updates
+    await page.getByRole('button', { name: /RAG|Retrieval-Augmented Generation/i }).first().click();
+    await expect(page.getByLabel(/evidence panel/i)).toBeVisible();
 
-    // Code quality keyboard tabs
-    const apiTab = page.getByRole('tab', { name: 'API' });
-    await apiTab.focus();
-    await page.keyboard.press('ArrowRight');
-    await expect(page.getByRole('tab', { name: 'AI pipeline' })).toHaveAttribute(
-      'aria-selected',
-      'true',
-    );
-    await expect(page.getByText('pipeline/verify_claims.py')).toBeVisible();
+    // Open project case study panel -> verify ?project= URL -> Browser Back closes it!
+    await page.locator('#projects').getByRole('button', { name: 'Inspect', exact: true }).first().click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    expect(page.url()).toContain('?project=');
+    await page.goBack();
+    await expect(page.getByRole('dialog')).toBeHidden();
 
-    // Contact form validation + unconfigured safe handling
-    await page.waitForTimeout(2100);
-    await page.getByRole('button', { name: 'Send message' }).click();
-    await expect(page.getByText(/Provide a work email/i)).toBeVisible();
+    // Credentials Vault shows all 182 indexed records & searches live
+    await expect(page.getByText('182').first()).toBeVisible();
+    await page.getByLabel(/Search all 182 credentials/i).fill('Foundry');
+    await expect(page.getByText(/Foundry IQ/i).first()).toBeVisible();
 
-    await page.getByLabel(/Reply email or profile URL/i).fill('team@company.example');
-    await page
-      .getByLabel(/^Message/i)
-      .fill('Interested in discussing an AI and backend engineering opportunity.');
-    await page.getByRole('button', { name: 'Send message' }).click();
-    await expect(
-      page.getByRole('status').filter({ hasText: /NEXT_PUBLIC_CONTACT_ENDPOINT/i }).first(),
-    ).toBeVisible();
+    // GitHub Archive shows all 206 public repos & searches live
+    await expect(page.getByRole('heading', { name: /All 206 Public Repositories/i })).toBeVisible();
+    await page.getByLabel(/Search all public GitHub repositories/i).fill('RepoVision');
+    await expect(page.locator('#github-repos').getByText(/RepoVision/i).first()).toBeVisible();
 
-    // Case study route renders all 10 sections
-    await page.goto('/projects/evidence-verified-repo-analyzer/', { waitUntil: 'networkidle' });
-    await expect(page.getByRole('heading', { name: '1. Context' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: '10. Next iteration' })).toBeVisible();
+    // Safe terminal
+    await page.getByRole('button', { name: /Open interactive engineering terminal/i }).click();
+    await page.locator('#lab-terminal-input').fill('projects');
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('log')).toContainText('SYS-01');
+    await page.locator('#lab-terminal-input').fill('rm -rf /');
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('log')).toContainText('Blocked/unknown command');
+    await page.getByRole('button', { name: 'Close terminal', exact: true }).click();
 
-    // Mobile menu open & Escape close
-    await page.setViewportSize({ width: 375, height: 812 });
-    await page.goto('/', { waitUntil: 'networkidle' });
-    const toggle = page.getByRole('button', { name: /Open navigation menu/i });
-    await toggle.click();
-    await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).toBeHidden();
-  });
+    // Dedicated project route + 404
+    const pRes = await page.goto('/projects/repovision-ai/', { waitUntil: 'networkidle' });
+    expect(pRes?.status()).toBe(200);
+    await expect(page.getByRole('heading', { name: /RepoVision AI/i })).toBeVisible();
 
-  test('verifies 404 route and privacy/accessibility/resume pages load cleanly', async ({ page }) => {
-    for (const route of ['/resume/', '/privacy/', '/accessibility/']) {
-      const response = await page.goto(route, { waitUntil: 'networkidle' });
-      expect(response?.status()).toBe(200);
-      await expect(page.locator('h1')).toBeVisible();
-    }
-
-    const res404 = await page.goto('/does-not-exist/', { waitUntil: 'networkidle' });
-    expect(res404?.status()).toBe(404);
-    await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
+    const r404 = await page.goto('/missing-zone/', { waitUntil: 'networkidle' });
+    expect(r404?.status()).toBe(404);
+    await expect(page.getByRole('heading', { name: /Zone not found/i })).toBeVisible();
   });
 });

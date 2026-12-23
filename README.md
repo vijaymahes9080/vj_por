@@ -1,118 +1,39 @@
-# Engineering Portfolio — Privacy-Safe Build
+# Vijay Pradhap S — AI & Software Engineer | THE INTELLIGENCE LAB
 
-A production-ready, strictly privacy-safe portfolio website built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4**, **Framer Motion**, and **Lucide Icons**, configured for **GitHub Pages** static export.
+A cinematic, dark-mode 3D portfolio built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS v4**, **React Three Fiber v9**, **Drei v10**, **Three.js 0.188**, **GSAP ScrollTrigger**, **Lenis**, **Zustand**, **Framer Motion**, **React Hook Form**, **Zod**, and **Lucide Icons** — deployed to **GitHub Pages** via static export.
 
-## Privacy Guarantees
+- **206 Public GitHub Repositories** indexed in `data/github-repos.ts` (searchable, filterable by domain, zero fake metrics)
+- **182 Indexed Local Credentials** in `data/credentials.ts` (`32` Internship + `140` Online Courses + `10` Events)
+- **12 Flagship & Track Project Architectures** with custom animated data-packet pipelines & `?project=<slug>` Browser Back case panels
+- **GitHub & LinkedIn** verified links + optional configurable platform slots
+- **Privacy & Security Hygiene**: Stylized faceless 3D avatar, zero raw email, zero phone numbers, zero offer-letter IDs, and zero personal PDFs in `public/` or `./out`
 
-- Uses a strictly neutral title (**`Engineering Portfolio`**) with zero personal identity markers.
-- Contains **no** real name, age, gender, photograph, phone number, home address, educational institution, location, registration number, or raw email address in application code, `public/`, metadata, Open Graph tags, JSON-LD, or static output.
-- All editable content, technology toggles, project records, evaluation slots, and optional links live in one documented file: **`data/portfolio.ts`**.
-- Unverified project metrics automatically render **`Evaluation in progress`**, and AI Lab cards never display fabricated numbers.
-- Automated static privacy gate (`npm run check:privacy`) inspects source files, `public/`, and compiled `out/` before deployment.
+## Highlights
 
-> **Sample Records Notice:** Project entries, journey milestones, and architectural snippets are anonymized reference/sample records clearly flagged in `data/portfolio.ts`. Replace them with verified links and reproducible measurements before sharing publicly.
+- **Zone 01 — Identity**: Procedural 3D hero laboratory featuring a neutral faceless geometric hologram avatar, illuminated neural core, counter-rotating labeled orbital rings, floor grid, pointer parallax, scroll depth, `0–4s` non-blocking entrance, plus a spring-physics **3D flipping Engineering Access Card**.
+- **Zone 02 — Capabilities**: Interactive **Periodic Table of Engineering** (28 elements, `TS` = TypeScript, `TE` = Testing) with relation highlighting and project-linked evidence panels. Zero percentage skill bars.
+- **Zone 03 — Systems Gallery**: 12 documented flagship repository, internship, and lab builds rendered as **3D monolith modules** on desktop (2D cards on mobile), opening a slide-over case-study panel synchronized with `?project=<slug>` (**closes on `Escape` and Browser Back**) plus custom animated per-project **Architecture Visualizers**.
+- **Zone 04 — Engineering Process**: **AI Engineering Lab** (13 evaluation modules orbiting the core, zero fabricated metrics), **9-stage Production Engineering Pipeline** with 14 standards, **Kinetic Typography** (`THINK / ARCHITECT / BUILD / EVALUATE / DEPLOY`), complete redacted **182-record Internships & Certificates Vault** (`32` Internship + `140` Online Courses + `10` Events), and GSAP **horizontal scroll-linked Engineering Journey** (vertical on mobile).
+- **Zone 05 — Contact Terminal**: React Hook Form + Zod validated form (configurable via `NEXT_PUBLIC_CONTACT_ENDPOINT`, disabled by default, no personal email in source), **GitHub & LinkedIn** links plus optional configurable platform slots, and a **read-only safe CLI Terminal** (`help`, `about`, `skills`, `projects`, `architecture`, `lab`, `contact`, `clear`).
+- **Accessibility & Performance Controls**: `3D ON/OFF`, `Lite Mode`, `Reduced Motion`, `High Contrast`, `Sound OFF` default, tab-hidden & off-screen RAF pause, procedural `0 KB` external 3D asset payload, `SceneFallback` on WebGL failure.
 
-## Project Structure
+## Centralized Content Files (No Component Edits Needed)
 
-```text
-app/
-  layout.tsx                 # Fonts, anti-FOUC theme init, SEO/OG/JSON-LD, landmarks
-  page.tsx                   # Composes all portfolio sections
-  projects/[slug]/page.tsx   # Static 10-part featured case-study routes
-  resume/page.tsx            # Printable privacy-safe technical profile
-  privacy/page.tsx           # Privacy notice
-  accessibility/page.tsx     # Accessibility statement
-  not-found.tsx              # Custom 404 page
-  error.tsx                  # Route error boundary
-  global-error.tsx           # Root error boundary
-  loading.tsx                # Non-blocking loading skeleton
-  sitemap.ts                 # Static sitemap.xml generator
-  robots.ts                  # Static robots.txt generator
-components/
-  layout/                    # Navbar, Footer, ThemeProvider, SkipLink, SectionWrapper
-  sections/                  # Hero, Value, Expertise, Projects, AI Lab, Engineering, etc.
-  projects/                  # ProjectCard, ProjectFilterBar, CaseStudyView
-  diagrams/                  # HeroWorkflowDiagram, HeroIntelligence3D, ProjectArchDiagram, SystemDesignDiagram, SystemStack3D
-  ui/                        # Button, Badge, CodeBlock, SectionHeader, LiveRegion, EmptyState
-data/
-  portfolio.ts               # Single editable source of truth
-lib/
-  types.ts                   # Strict TypeScript configuration schema
-  contact.ts                 # Zod validation, honeypot, cooldown, HTTPS form adapter
-  seo.ts                     # Privacy-safe Metadata & JSON-LD helpers
-  theme.ts                   # Anti-FOUC light/dark persistence script
-  analytics.ts               # Cookieless no-op analytics hook
-  utils.ts                   # Shared helpers
-public/
-  icon.svg                   # Geometric node mark (no initials or photo)
-  og-image.svg               # Privacy-safe social preview card
-  .nojekyll                  # Ensures GitHub Pages serves `_next/` assets
-styles/
-  globals.css                # Tailwind v4 tokens, dark theme, motion & print styles
-scripts/
-  check-privacy.mjs          # Automated PII & forbidden-asset scanner
-  serve-out.mjs              # Local static preview server for Playwright E2E
-tests/
-  unit/                      # Vitest suites
-  e2e/                       # Playwright + @axe-core/playwright accessibility tests
-```
+| File | What to edit |
+| :--- | :--- |
+| `data/portfolio.ts` | Headlines, lab zones, AI Lab metrics, 9-stage pipeline, kinetic words, journey, contact & platform links, section toggles |
+| `data/projects.ts` | Projects, custom per-project architecture pipelines, repo/demo URLs, verified results (`Evaluation in progress` when blank) |
+| `data/skills.ts` | Periodic Table of Engineering elements, group filters, relations, and project evidence links |
+| `data/credentials.ts` | Complete redacted index of all **182** records (`32` internships, `140` courses, `10` competitions/events) |
+| `data/github-repos.ts` | Complete synced index of all **206** non-fork public GitHub repositories |
 
-## Local Development
+## Privacy & Automated Gates
 
-```bash
-npm install
-npm run dev
-```
+- Displays verified professional identity (**Vijay Pradhap S** — `AI & Software Engineer`, education, location, GitHub, and LinkedIn) with a **neutral, faceless 3D hologram avatar** instead of a personal photograph.
+- Zero raw personal email addresses, direct email links, phone numbers, home addresses, or offer-letter/registration IDs in app code, `public/`, or `./out`.
+- Zero personal PDFs are copied into `public/` or `./out`.
+- Run `npm run verify` (`typecheck` -> `lint` -> `test` -> `build` -> `check:privacy`) and `npm run test:e2e` (Playwright + `axe-core` WCAG AA).
 
-Open `http://localhost:3000`.
+## Deployment
 
-## Verification & Quality Gates
-
-```bash
-npm run typecheck       # Next.js typegen + strict TypeScript check
-npm run lint            # ESLint (Next.js + accessibility rules)
-npm run test            # Vitest unit tests (data integrity + contact validation)
-npm run build           # Static export build into ./out
-npm run check:privacy   # PII & unapproved public/ asset gate
-npm run test:e2e        # Playwright + axe-core WCAG 2.1/2.2 AA verification
-```
-
-Run `npm run verify` to execute typecheck, lint, unit tests, static build, and the privacy gate together.
-
-### Custom Privacy Denylist
-
-To block specific personal strings without committing them into source control, pass a comma-separated list via environment variable (or GitHub Actions secret `PRIVACY_DENYLIST`):
-
-```bash
-PRIVACY_DENYLIST="term1,term2,term3" npm run check:privacy
-```
-
-## Customizing Content
-
-1. Open **`data/portfolio.ts`**.
-2. Set `enabled: true | false` under `expertiseSection.categories` to show only technologies you genuinely use.
-3. Update `projectsSection.projects` with verified URLs and add `measuredResult` **only** when backed by reproducible evidence.
-4. Set `flags.experienceMode` to `'professional'` only when adding verified employer roles.
-5. Keep personal PDFs out of `public/`. If you later publish a **redacted**, privacy-safe PDF at `public/resume.pdf`, set `resumeSection.downloadUrl: '/resume.pdf'` and build with `ALLOW_RESUME_PDF=true`.
-
-## Contact Form Configuration
-
-No personal email address is embedded in source code. To enable live submissions:
-
-1. Provision an HTTPS form receiver (e.g., Formspree, Web3Forms, or your own serverless endpoint).
-2. Add the repository variable **`NEXT_PUBLIC_CONTACT_ENDPOINT`** in GitHub → **Settings → Secrets and variables → Actions → Variables**.
-3. Without this variable, the form validates normally and displays an explicit configuration notice rather than faking delivery.
-
-## GitHub Pages Deployment
-
-The included workflow `.github/workflows/deploy.yml` runs on pushes to `main`:
-
-1. Enables **Typecheck → Lint → Unit Tests → Static Build (`./out`) → Privacy Gate**.
-2. Automatically sets `NEXT_PUBLIC_BASE_PATH` to `/<repo-name>` (or empty string for `<owner>.github.io` repos).
-3. Publishes `./out` via `actions/deploy-pages@v4`.
-
-Enable GitHub Pages in repository settings: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-
-## Cleaning Historical Repository Files (Optional Manual Step)
-
-This migration removes personal assets from `public/` so nothing personal enters the compiled `./out` bundle. If older commits or root-level archive folders remain in your repository, review and relocate or purge them manually outside Git before making the repository public.
+Pushes to `main` run `.github/workflows/deploy.yml` and publish `./out` to **GitHub Pages**. Set `NEXT_PUBLIC_CONTACT_ENDPOINT` in **Settings → Secrets and variables → Actions → Variables** to activate live contact form delivery.
