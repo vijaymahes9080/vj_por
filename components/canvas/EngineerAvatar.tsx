@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
@@ -9,111 +9,146 @@ interface EngineerAvatarProps {
   startTimeRef: React.RefObject<number>;
 }
 
+const PORTRAIT_WIDTH = 2.04;
+const PORTRAIT_HEIGHT = 2.3; // Matches 800x904 aspect ratio
+
 /**
- * Neutral, faceless, gender-free geometric digital engineer hologram.
- * Pure procedural Three.js geometry — zero photos, zero face features, 0 KB download.
+ * Creative 3D holographic portrait monolith featuring the engineer's real photo
+ * framed with layered depth, neon rim edges, corner brackets, and floor projection rings.
  */
 export function EngineerAvatar({ reducedMotion = false, startTimeRef }: EngineerAvatarProps) {
   const groupRef = useRef<THREE.Group | null>(null);
   const haloRef = useRef<THREE.Mesh | null>(null);
+  const outerRingRef = useRef<THREE.Mesh | null>(null);
+  const [texture, setTexture] = useState<THREE.Texture | null>(null);
+
+  useEffect(() => {
+    const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+    const loader = new THREE.TextureLoader();
+    let active = true;
+    let loadedTex: THREE.Texture | null = null;
+
+    loader.load(
+      `${basePath}/portrait.jpg`,
+      (tex) => {
+        if (!active) {
+          tex.dispose();
+          return;
+        }
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.minFilter = THREE.LinearFilter;
+        tex.magFilter = THREE.LinearFilter;
+        tex.anisotropy = 4;
+        tex.needsUpdate = true;
+        loadedTex = tex;
+        setTexture(tex);
+      },
+      undefined,
+      () => {
+        // Keep sleek dark monolith backing gracefully if texture fails to load
+      },
+    );
+
+    return () => {
+      active = false;
+      loadedTex?.dispose();
+    };
+  }, []);
 
   useFrame((state, rawDelta) => {
     const dt = Math.max(0, Math.min(rawDelta, 0.1));
     const elapsed = state.clock.elapsedTime - (startTimeRef.current ?? 0);
-    // Visible smoothly between 2.0s–3.5s
-    const opacityTarget = reducedMotion ? 1 : Math.min(1, Math.max(0, (elapsed - 0.6) / 1.4));
+    const enter = reducedMotion ? 1 : Math.min(1, Math.max(0, (elapsed - 0.3) / 1.1));
 
     if (groupRef.current) {
-      groupRef.current.scale.setScalar(0.88 + opacityTarget * 0.12);
+      groupRef.current.scale.setScalar(0.9 + enter * 0.1);
       if (!reducedMotion) {
-        groupRef.current.position.y = -0.35 + Math.sin(state.clock.elapsedTime * 0.9) * 0.06;
-        groupRef.current.rotation.y = Math.sin(state.clock.elapsedTime * 0.35) * 0.14;
+        groupRef.current.position.y = 0.08 + Math.sin(state.clock.elapsedTime * 0.85) * 0.07;
+        groupRef.current.rotation.y = -0.14 + Math.sin(state.clock.elapsedTime * 0.4) * 0.08;
+        groupRef.current.rotation.x = Math.cos(state.clock.elapsedTime * 0.3) * 0.03;
       }
     }
     if (haloRef.current && !reducedMotion) {
-      haloRef.current.rotation.z += dt * 0.35;
+      haloRef.current.rotation.z += dt * 0.32;
+    }
+    if (outerRingRef.current && !reducedMotion) {
+      outerRingRef.current.rotation.z -= dt * 0.18;
     }
   });
 
-  const holoMatProps = {
-    color: '#0B0D10',
-    emissive: '#1D9BFF',
-    emissiveIntensity: 0.25,
-    metalness: 0.8,
-    roughness: 0.28,
-    transparent: true,
-    opacity: 0.88,
-  };
+  const frameW = PORTRAIT_WIDTH + 0.18;
+  const frameH = PORTRAIT_HEIGHT + 0.18;
+  const hw = frameW / 2;
+  const hh = frameH / 2;
 
   return (
-    <group ref={groupRef} position={[0.25, -0.35, -0.55]}>
-      {/* Faceless beveled head / visor monolith */}
-      <mesh position={[0, 1.48, 0]}>
-        <cylinderGeometry args={[0.26, 0.22, 0.56, 6]} />
-        <meshStandardMaterial {...holoMatProps} />
-      </mesh>
-      <mesh position={[0, 1.5, 0.2]}>
-        <boxGeometry args={[0.38, 0.09, 0.08]} />
-        <meshBasicMaterial color="#43E6FF" />
-      </mesh>
-      <mesh position={[0, 1.48, 0]}>
-        <cylinderGeometry args={[0.275, 0.235, 0.58, 6]} />
-        <meshBasicMaterial color="#1D9BFF" wireframe transparent opacity={0.38} />
+    <group ref={groupRef} position={[0.95, 0.08, -0.35]} rotation={[0, -0.14, 0]}>
+      {/* Back depth glow plate */}
+      <mesh position={[0, 0, -0.22]}>
+        <planeGeometry args={[frameW + 0.42, frameH + 0.42]} />
+        <meshBasicMaterial color="#1D9BFF" transparent opacity={0.14} side={THREE.DoubleSide} />
       </mesh>
 
-      {/* Neck connector */}
-      <mesh position={[0, 1.08, 0]}>
-        <cylinderGeometry args={[0.09, 0.13, 0.26, 8]} />
-        <meshStandardMaterial color="#1E293B" emissive="#43E6FF" emissiveIntensity={0.25} roughness={0.4} metalness={0.7} />
+      {/* Secondary offset violet wireframe shadow frame */}
+      <mesh position={[-0.14, -0.1, -0.16]}>
+        <boxGeometry args={[frameW, frameH, 0.02]} />
+        <meshBasicMaterial color="#7657FF" wireframe transparent opacity={0.45} />
       </mesh>
 
-      {/* Geometric shoulder & upper torso chassis */}
-      <mesh position={[0, 0.42, 0]}>
-        <cylinderGeometry args={[0.58, 0.36, 1.08, 6]} />
-        <meshStandardMaterial {...holoMatProps} />
-      </mesh>
-      <mesh position={[0, 0.42, 0]}>
-        <cylinderGeometry args={[0.6, 0.38, 1.1, 6]} />
-        <meshBasicMaterial color="#43E6FF" wireframe transparent opacity={0.28} />
-      </mesh>
-
-      {/* Chest signal node (Signal Lime focal heartbeat) */}
-      <mesh position={[0, 0.56, 0.42]}>
-        <octahedronGeometry args={[0.1, 0]} />
-        <meshStandardMaterial color="#C7FF2E" emissive="#C7FF2E" emissiveIntensity={1.1} />
-      </mesh>
-
-      {/* Shoulder pylons */}
-      <mesh position={[-0.72, 0.68, 0]} rotation={[0, 0, 0.18]}>
-        <boxGeometry args={[0.22, 0.66, 0.28]} />
-        <meshStandardMaterial {...holoMatProps} />
-      </mesh>
-      <mesh position={[0.72, 0.68, 0]} rotation={[0, 0, -0.18]}>
-        <boxGeometry args={[0.22, 0.66, 0.28]} />
-        <meshStandardMaterial {...holoMatProps} />
-      </mesh>
-
-      {/* Lower core plinth fading into floor grid */}
-      <mesh position={[0, -0.45, 0]}>
-        <cylinderGeometry args={[0.34, 0.22, 0.72, 6]} />
+      {/* Main brushed slate/silver monolith slab */}
+      <mesh position={[0, 0, -0.06]}>
+        <boxGeometry args={[frameW, frameH, 0.1]} />
         <meshStandardMaterial
-          color="#0B0D10"
-          emissive="#7657FF"
-          emissiveIntensity={0.18}
-          transparent
-          opacity={0.7}
-          metalness={0.7}
-          roughness={0.35}
+          color="#e2e8f0"
+          metalness={0.35}
+          roughness={0.32}
+          emissive="#0284c7"
+          emissiveIntensity={0.04}
         />
       </mesh>
 
-      {/* Hologram projection ring on floor */}
-      <mesh ref={haloRef} position={[0, -1.25, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[0.92, 1.0, 48]} />
-        <meshBasicMaterial color="#43E6FF" transparent opacity={0.48} side={THREE.DoubleSide} />
+      {/* Crisp portrait photo layer */}
+      <mesh position={[0, 0, 0.005]}>
+        <planeGeometry args={[PORTRAIT_WIDTH, PORTRAIT_HEIGHT]} />
+        {texture ? (
+          <meshBasicMaterial map={texture} toneMapped={false} />
+        ) : (
+          <meshStandardMaterial color="#0F172A" emissive="#1D9BFF" emissiveIntensity={0.15} />
+        )}
       </mesh>
-      <mesh position={[0, -1.26, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[1.28, 1.31, 64]} />
+
+      {/* Electric cyan inner rim */}
+      <mesh position={[0, 0, 0.02]}>
+        <boxGeometry args={[PORTRAIT_WIDTH + 0.04, PORTRAIT_HEIGHT + 0.04, 0.015]} />
+        <meshBasicMaterial color="#43E6FF" wireframe transparent opacity={0.5} />
+      </mesh>
+
+      {/* Signal Lime corner brackets (creative motion-poster framing) */}
+      {([
+        [-hw, hh],
+        [hw, hh],
+        [-hw, -hh],
+        [hw, -hh],
+      ] as [number, number][]).map(([cx, cy], idx) => (
+        <mesh key={idx} position={[cx, cy, 0.06]}>
+          <boxGeometry args={[0.2, 0.2, 0.05]} />
+          <meshBasicMaterial color={idx % 2 === 0 ? '#C7FF2E' : '#43E6FF'} />
+        </mesh>
+      ))}
+
+      {/* Subtle floating side accent bar */}
+      <mesh position={[hw + 0.14, 0, 0.02]}>
+        <boxGeometry args={[0.04, 1.35, 0.04]} />
+        <meshBasicMaterial color="#C7FF2E" />
+      </mesh>
+
+      {/* Hologram projection rings beneath portrait */}
+      <mesh ref={haloRef} position={[0, -1.68, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[1.02, 1.1, 48]} />
+        <meshBasicMaterial color="#43E6FF" transparent opacity={0.5} side={THREE.DoubleSide} />
+      </mesh>
+      <mesh ref={outerRingRef} position={[0, -1.7, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[1.38, 1.42, 64]} />
         <meshBasicMaterial color="#C7FF2E" transparent opacity={0.35} side={THREE.DoubleSide} />
       </mesh>
     </group>

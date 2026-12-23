@@ -66,23 +66,23 @@ export function HeroScene({
 
   return (
     <>
-      <color attach="background" args={['#050505']} />
-      <fog attach="fog" args={['#050505', 8, 22]} />
+      <color attach="background" args={['#f8fafc']} />
+      <fog attach="fog" args={['#f8fafc', 10, 24]} />
 
-      {/* Procedural lighting rig (zero external HDR downloads) */}
-      <ambientLight intensity={0.28} />
-      <directionalLight position={[6, 8, 5]} intensity={1.1} color="#f4f4f2" />
-      <pointLight ref={keyLightRef} position={[2, 2.5, 4]} intensity={28} distance={14} color="#1D9BFF" />
-      <pointLight position={[-4, 1.5, -2]} intensity={18} distance={12} color="#7657FF" />
-      <pointLight position={[3, -1, 2]} intensity={10} distance={10} color="#C7FF2E" />
+      {/* Clean light-studio lighting rig */}
+      <ambientLight intensity={0.95} />
+      <directionalLight position={[6, 8, 5]} intensity={1.25} color="#ffffff" />
+      <pointLight ref={keyLightRef} position={[2, 2.5, 4]} intensity={14} distance={14} color="#0284c7" />
+      <pointLight position={[-4, 1.5, -2]} intensity={8} distance={12} color="#6366f1" />
+      <pointLight position={[3, -1, 2]} intensity={6} distance={10} color="#10b981" />
 
       <Environment resolution={128} frames={1}>
-        <Lightformer intensity={1.4} position={[0, 6, 2]} scale={[12, 4, 1]} color="#1D9BFF" />
-        <Lightformer intensity={1.0} position={[-6, 3, -4]} scale={[6, 6, 1]} color="#7657FF" />
-        <Lightformer intensity={0.6} position={[6, 2, 4]} scale={[5, 5, 1]} color="#C7FF2E" />
+        <Lightformer intensity={1.8} position={[0, 6, 2]} scale={[12, 4, 1]} color="#e0f2fe" />
+        <Lightformer intensity={1.2} position={[-6, 3, -4]} scale={[6, 6, 1]} color="#ede9fe" />
+        <Lightformer intensity={0.8} position={[6, 2, 4]} scale={[5, 5, 1]} color="#d1fae5" />
       </Environment>
 
-      {/* Hero laboratory centerpieces */}
+      {/* Hero studio centerpieces */}
       <EngineerAvatar reducedMotion={reducedMotion} startTimeRef={startTimeRef} />
       <NeuralCore
         particleCount={particleCount}
@@ -96,14 +96,14 @@ export function HeroScene({
         showLabels={!liteMode}
       />
 
-      {/* Subtle architectural floor grid */}
+      {/* Subtle architectural light-studio floor grid */}
       <gridHelper
-        args={[28, 28, '#1D9BFF', '#132033']}
+        args={[28, 28, '#93c5fd', '#e2e8f0']}
         position={[0, -1.62, 0]}
       />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.64, 0]}>
         <planeGeometry args={[28, 28]} />
-        <meshStandardMaterial color="#050505" roughness={0.95} metalness={0.1} />
+        <meshStandardMaterial color="#f8fafc" roughness={0.95} metalness={0.02} />
       </mesh>
     </>
   );

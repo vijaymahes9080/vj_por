@@ -13,7 +13,7 @@ const TEXT_EXTENSIONS = new Set([
   '.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.css', '.html', '.xml', '.txt', '.json', '.svg', '.md',
 ]);
 
-const SAFE_PUBLIC_EXTENSIONS = new Set(['.svg', '.png', '.webp', '.ico']);
+const SAFE_PUBLIC_EXTENSIONS = new Set(['.svg', '.png', '.webp', '.jpg', '.ico']);
 const SAFE_PUBLIC_FILENAMES = new Set(['.nojekyll', 'robots.txt']);
 
 const FORBIDDEN_PUBLIC_SEGMENTS = [
