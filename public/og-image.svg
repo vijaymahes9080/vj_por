@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#F8F9FC"/>
+  <defs>
+    <radialGradient id="g1" cx="0%" cy="0%" r="100%" gradientTransform="translate(960 120) scale(520 420)">
+      <stop stop-color="#2563EB" stop-opacity="0.14"/>
+      <stop offset="0.6" stop-color="#7C3AED" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#F8F9FC" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="flow" x1="760" y1="300" x2="1080" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2563EB"/>
+      <stop offset="0.55" stop-color="#7C3AED"/>
+      <stop offset="1" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#g1)"/>
+  <g opacity="0.45" stroke="#CBD5E1" stroke-width="1">
+    <path d="M80 120H1120M80 510H1120"/>
+  </g>
+  <rect x="80" y="168" width="290" height="34" rx="17" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="102" y="190" fill="#1D4ED8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" letter-spacing="1.6">AI ENGINEER x SOFTWARE ENGINEER</text>
+  <text x="80" y="286" fill="#0F172A" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="54" font-weight="700" letter-spacing="-1.6">Intelligent systems that</text>
+  <text x="80" y="352" fill="#0F172A" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="54" font-weight="700" letter-spacing="-1.6">work beyond the demo.</text>
+  <text x="80" y="416" fill="#475569" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="22" font-weight="400">Production AI applications, scalable backend systems, and measurable software quality.</text>
+  <text x="80" y="556" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">Engineering Portfolio  /  Privacy-Safe Technical Showcase</text>
+  <g transform="translate(800, 198)">
+    <rect x="0" y="0" width="320" height="236" rx="18" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <path d="M44 118H276" stroke="url(#flow)" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="44" cy="118" r="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/>
+    <circle cx="121" cy="118" r="14" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.5"/>
+    <circle cx="199" cy="118" r="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/>
+    <circle cx="276" cy="118" r="14" fill="#ECFDF5" stroke="#059669" stroke-width="2.5"/>
+    <text x="44" y="158" text-anchor="middle" fill="#475569" font-family="ui-monospace, monospace" font-size="11">INPUT</text>
+    <text x="121" y="158" text-anchor="middle" fill="#475569" font-family="ui-monospace, monospace" font-size="11">MODEL</text>
+    <text x="199" y="158" text-anchor="middle" fill="#475569" font-family="ui-monospace, monospace" font-size="11">VERIFY</text>
+    <text x="276" y="158" text-anchor="middle" fill="#475569" font-family="ui-monospace, monospace" font-size="11">ACTION</text>
+    <path d="M276 102C276 58 44 58 44 102" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <text x="160" y="54" text-anchor="middle" fill="#64748B" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.2">EVALUATION &amp; FEEDBACK</text>
+    <rect x="30" y="186" width="260" height="28" rx="8" fill="#F8F9FC" stroke="#E2E8F0"/>
+    <circle cx="48" cy="200" r="4" fill="#059669"/>
+    <text x="62" y="204" fill="#334155" font-family="ui-monospace, monospace" font-size="11">System status: open to opportunities</text>
+  </g>
+</svg>
