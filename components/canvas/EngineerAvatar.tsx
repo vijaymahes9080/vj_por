@@ -20,7 +20,17 @@ export function EngineerAvatar({ reducedMotion = false, startTimeRef }: Engineer
   const groupRef = useRef<THREE.Group | null>(null);
   const haloRef = useRef<THREE.Mesh | null>(null);
   const outerRingRef = useRef<THREE.Mesh | null>(null);
+  const pointerRef = useRef({ x: 0, y: 0 });
   const [texture, setTexture] = useState<THREE.Texture | null>(null);
+
+  useEffect(() => {
+    const onMove = (e: PointerEvent) => {
+      pointerRef.current.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointerRef.current.y = -((e.clientY / window.innerHeight) * 2 - 1);
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    return () => window.removeEventListener('pointermove', onMove);
+  }, []);
 
   useEffect(() => {
     const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
@@ -58,21 +68,28 @@ export function EngineerAvatar({ reducedMotion = false, startTimeRef }: Engineer
   useFrame((state, rawDelta) => {
     const dt = Math.max(0, Math.min(rawDelta, 0.1));
     const elapsed = state.clock.elapsedTime - (startTimeRef.current ?? 0);
-    const enter = reducedMotion ? 1 : Math.min(1, Math.max(0, (elapsed - 0.3) / 1.1));
+    const enter = reducedMotion ? 1 : Math.min(1, Math.max(0, elapsed / 0.95));
+    const easedEnter = 1 - Math.pow(1 - enter, 3);
 
     if (groupRef.current) {
-      groupRef.current.scale.setScalar(0.9 + enter * 0.1);
+      groupRef.current.scale.setScalar(0.92 + easedEnter * 0.08);
       if (!reducedMotion) {
-        groupRef.current.position.y = 0.08 + Math.sin(state.clock.elapsedTime * 0.85) * 0.07;
-        groupRef.current.rotation.y = -0.14 + Math.sin(state.clock.elapsedTime * 0.4) * 0.08;
-        groupRef.current.rotation.x = Math.cos(state.clock.elapsedTime * 0.3) * 0.03;
+        const px = pointerRef.current.x;
+        const py = pointerRef.current.y;
+        const targetY = 0.22 + Math.sin(state.clock.elapsedTime * 0.85) * 0.06 - (1 - easedEnter) * 0.25;
+        const targetRotY = -0.14 + px * 0.12 + Math.sin(state.clock.elapsedTime * 0.4) * 0.03;
+        const targetRotX = -py * 0.07;
+
+        groupRef.current.position.y += (targetY - groupRef.current.position.y) * Math.min(1, dt * 6);
+        groupRef.current.rotation.y += (targetRotY - groupRef.current.rotation.y) * Math.min(1, dt * 5);
+        groupRef.current.rotation.x += (targetRotX - groupRef.current.rotation.x) * Math.min(1, dt * 5);
       }
     }
     if (haloRef.current && !reducedMotion) {
-      haloRef.current.rotation.z += dt * 0.32;
+      haloRef.current.rotation.z += dt * 0.34;
     }
     if (outerRingRef.current && !reducedMotion) {
-      outerRingRef.current.rotation.z -= dt * 0.18;
+      outerRingRef.current.rotation.z -= dt * 0.2;
     }
   });
 
