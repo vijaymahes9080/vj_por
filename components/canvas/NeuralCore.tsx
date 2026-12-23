@@ -119,11 +119,11 @@ export function NeuralCore({
         pulsesRef.current.setMatrixAt(i, tmpMatrix);
 
         if (s.colorType > 0.8) {
-          tmpColor.setHex(0xc7ff2e); // Signal lime spark
+          tmpColor.setHex(0x059669); // Emerald spark
         } else if (s.colorType > 0.45) {
-          tmpColor.setHex(0x43e6ff); // Intelligence cyan
+          tmpColor.setHex(0x4f46e5); // Indigo
         } else {
-          tmpColor.setHex(0x1d9bff); // Electric blue
+          tmpColor.setHex(0x0284c7); // Electric blue
         }
         pulsesRef.current.setColorAt(i, tmpColor);
       }
@@ -135,18 +135,18 @@ export function NeuralCore({
   });
 
   return (
-    <group ref={groupRef} position={[2.25, 0.35, 0.25]}>
+    <group ref={groupRef} position={[2.95, 0.65, -1.55]}>
       {/* Transparent faceted AI core shell */}
       <mesh ref={shellRef}>
         <icosahedronGeometry args={[1.18, 1]} />
         <meshStandardMaterial
-          color="#1D9BFF"
-          emissive="#1D9BFF"
-          emissiveIntensity={0.28}
+          color="#0284c7"
+          emissive="#0284c7"
+          emissiveIntensity={0.14}
           transparent
-          opacity={0.14}
-          roughness={0.15}
-          metalness={0.6}
+          opacity={0.1}
+          roughness={0.2}
+          metalness={0.4}
           wireframe={false}
           depthWrite={false}
         />
@@ -155,31 +155,31 @@ export function NeuralCore({
       {/* Outer crisp technical wireframe cage */}
       <mesh>
         <icosahedronGeometry args={[1.22, 1]} />
-        <meshBasicMaterial color="#43E6FF" wireframe transparent opacity={0.3} />
+        <meshBasicMaterial color="#0284c7" wireframe transparent opacity={0.24} />
       </mesh>
 
       {/* Illuminated inner octahedral intelligence nucleus */}
       <mesh ref={innerRef}>
         <octahedronGeometry args={[0.42, 0]} />
         <meshStandardMaterial
-          color="#43E6FF"
-          emissive="#1D9BFF"
-          emissiveIntensity={1.2}
-          roughness={0.18}
-          metalness={0.4}
+          color="#0284c7"
+          emissive="#4f46e5"
+          emissiveIntensity={0.45}
+          roughness={0.2}
+          metalness={0.35}
         />
       </mesh>
 
       {/* Neural lattice edges */}
       <lineSegments geometry={lineGeo}>
-        <lineBasicMaterial color="#43E6FF" transparent opacity={0.45} />
+        <lineBasicMaterial color="#0284c7" transparent opacity={0.35} />
       </lineSegments>
 
       {/* Neural node spheres */}
       {nodePositions.map((pos, idx) => (
         <mesh key={idx} position={pos}>
           <sphereGeometry args={[0.042, 8, 8]} />
-          <meshBasicMaterial color={idx % 5 === 0 ? '#C7FF2E' : idx % 3 === 0 ? '#7657FF' : '#43E6FF'} />
+          <meshBasicMaterial color={idx % 5 === 0 ? '#059669' : idx % 3 === 0 ? '#4f46e5' : '#0284c7'} />
         </mesh>
       ))}
 

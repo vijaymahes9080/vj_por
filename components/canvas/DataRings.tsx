@@ -13,10 +13,10 @@ interface DataRingsProps {
 }
 
 const RING_CONFIGS = [
-  { radius: 2.35, tiltX: 1.25, tiltZ: 0.22, speed: 0.14, color: '#1D9BFF', tube: 0.012 },
-  { radius: 2.95, tiltX: 1.35, tiltZ: -0.28, speed: -0.1, color: '#43E6FF', tube: 0.01 },
-  { radius: 3.55, tiltX: 1.18, tiltZ: 0.35, speed: 0.08, color: '#C7FF2E', tube: 0.009 },
-  { radius: 4.15, tiltX: 1.42, tiltZ: -0.16, speed: -0.06, color: '#7657FF', tube: 0.008 },
+  { radius: 2.35, tiltX: 1.25, tiltZ: 0.22, speed: 0.14, color: '#0284c7', tube: 0.012 },
+  { radius: 2.95, tiltX: 1.35, tiltZ: -0.28, speed: -0.1, color: '#0369a1', tube: 0.01 },
+  { radius: 3.55, tiltX: 1.18, tiltZ: 0.35, speed: 0.08, color: '#059669', tube: 0.009 },
+  { radius: 4.15, tiltX: 1.42, tiltZ: -0.16, speed: -0.06, color: '#4f46e5', tube: 0.008 },
 ];
 
 export function DataRings({
@@ -66,7 +66,7 @@ export function DataRings({
               distanceFactor={10}
               style={{ pointerEvents: 'none' }}
             >
-              <span className="whitespace-nowrap rounded border border-[#2f3847] bg-[#050505]/80 px-2 py-0.5 font-mono text-[9px] tracking-[0.14em] text-[#f4f4f2]/90">
+              <span className="whitespace-nowrap rounded-full border border-slate-300 bg-white/92 px-2.5 py-0.5 font-mono text-[9px] font-medium tracking-[0.12em] text-slate-900 shadow-sm backdrop-blur-sm">
                 {labels[idx]}
               </span>
             </Html>

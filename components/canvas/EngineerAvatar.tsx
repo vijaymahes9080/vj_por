@@ -82,48 +82,48 @@ export function EngineerAvatar({ reducedMotion = false, startTimeRef }: Engineer
   const hh = frameH / 2;
 
   return (
-    <group ref={groupRef} position={[0.95, 0.08, -0.35]} rotation={[0, -0.14, 0]}>
-      {/* Back depth glow plate */}
-      <mesh position={[0, 0, -0.22]}>
-        <planeGeometry args={[frameW + 0.42, frameH + 0.42]} />
-        <meshBasicMaterial color="#1D9BFF" transparent opacity={0.14} side={THREE.DoubleSide} />
+    <group ref={groupRef} position={[1.45, 0.1, 0.1]} rotation={[0, -0.16, 0]}>
+      {/* Soft architectural studio halo behind portrait */}
+      <mesh position={[0, 0, -0.26]}>
+        <planeGeometry args={[frameW + 0.52, frameH + 0.52]} />
+        <meshBasicMaterial color="#0284c7" transparent opacity={0.12} side={THREE.DoubleSide} />
       </mesh>
 
-      {/* Secondary offset violet wireframe shadow frame */}
-      <mesh position={[-0.14, -0.1, -0.16]}>
+      {/* Secondary offset indigo wireframe frame (layered motion-poster depth) */}
+      <mesh position={[-0.18, -0.14, -0.18]}>
         <boxGeometry args={[frameW, frameH, 0.02]} />
-        <meshBasicMaterial color="#7657FF" wireframe transparent opacity={0.45} />
+        <meshBasicMaterial color="#4f46e5" wireframe transparent opacity={0.4} />
       </mesh>
 
-      {/* Main brushed slate/silver monolith slab */}
+      {/* Frosted brushed aluminum studio monolith slab */}
       <mesh position={[0, 0, -0.06]}>
-        <boxGeometry args={[frameW, frameH, 0.1]} />
+        <boxGeometry args={[frameW, frameH, 0.11]} />
         <meshStandardMaterial
           color="#e2e8f0"
           metalness={0.35}
-          roughness={0.32}
+          roughness={0.28}
           emissive="#0284c7"
           emissiveIntensity={0.04}
         />
       </mesh>
 
       {/* Crisp portrait photo layer */}
-      <mesh position={[0, 0, 0.005]}>
+      <mesh position={[0, 0, 0.006]}>
         <planeGeometry args={[PORTRAIT_WIDTH, PORTRAIT_HEIGHT]} />
         {texture ? (
           <meshBasicMaterial map={texture} toneMapped={false} />
         ) : (
-          <meshStandardMaterial color="#0F172A" emissive="#1D9BFF" emissiveIntensity={0.15} />
+          <meshStandardMaterial color="#cbd5e1" emissive="#0284c7" emissiveIntensity={0.08} />
         )}
       </mesh>
 
-      {/* Electric cyan inner rim */}
-      <mesh position={[0, 0, 0.02]}>
+      {/* Crisp electric-blue hairline bezel */}
+      <mesh position={[0, 0, 0.022]}>
         <boxGeometry args={[PORTRAIT_WIDTH + 0.04, PORTRAIT_HEIGHT + 0.04, 0.015]} />
-        <meshBasicMaterial color="#43E6FF" wireframe transparent opacity={0.5} />
+        <meshBasicMaterial color="#0284c7" wireframe transparent opacity={0.45} />
       </mesh>
 
-      {/* Signal Lime corner brackets (creative motion-poster framing) */}
+      {/* Precision corner brackets (emerald & electric blue) */}
       {([
         [-hw, hh],
         [hw, hh],
@@ -131,25 +131,25 @@ export function EngineerAvatar({ reducedMotion = false, startTimeRef }: Engineer
         [hw, -hh],
       ] as [number, number][]).map(([cx, cy], idx) => (
         <mesh key={idx} position={[cx, cy, 0.06]}>
-          <boxGeometry args={[0.2, 0.2, 0.05]} />
-          <meshBasicMaterial color={idx % 2 === 0 ? '#C7FF2E' : '#43E6FF'} />
+          <boxGeometry args={[0.18, 0.18, 0.045]} />
+          <meshBasicMaterial color={idx % 2 === 0 ? '#059669' : '#0284c7'} />
         </mesh>
       ))}
 
-      {/* Subtle floating side accent bar */}
+      {/* Minimal vertical studio accent rail */}
       <mesh position={[hw + 0.14, 0, 0.02]}>
-        <boxGeometry args={[0.04, 1.35, 0.04]} />
-        <meshBasicMaterial color="#C7FF2E" />
+        <boxGeometry args={[0.045, 1.4, 0.045]} />
+        <meshBasicMaterial color="#059669" />
       </mesh>
 
-      {/* Hologram projection rings beneath portrait */}
+      {/* Architectural projection rings beneath portrait */}
       <mesh ref={haloRef} position={[0, -1.68, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <ringGeometry args={[1.02, 1.1, 48]} />
-        <meshBasicMaterial color="#43E6FF" transparent opacity={0.5} side={THREE.DoubleSide} />
+        <meshBasicMaterial color="#0284c7" transparent opacity={0.45} side={THREE.DoubleSide} />
       </mesh>
       <mesh ref={outerRingRef} position={[0, -1.7, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <ringGeometry args={[1.38, 1.42, 64]} />
-        <meshBasicMaterial color="#C7FF2E" transparent opacity={0.35} side={THREE.DoubleSide} />
+        <meshBasicMaterial color="#059669" transparent opacity={0.32} side={THREE.DoubleSide} />
       </mesh>
     </group>
   );

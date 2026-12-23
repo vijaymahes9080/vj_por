@@ -80,6 +80,21 @@ export function Hero() {
               {hero.secondaryCta.label}
             </a>
           </div>
+
+          <dl className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-line pt-6">
+            <div>
+              <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">Public Repos</dt>
+              <dd className="tabular-nums mt-1 font-display text-2xl font-bold text-alabaster">206</dd>
+            </div>
+            <div>
+              <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">Credentials</dt>
+              <dd className="tabular-nums mt-1 font-display text-2xl font-bold text-alabaster">182</dd>
+            </div>
+            <div>
+              <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">Architectures</dt>
+              <dd className="tabular-nums mt-1 font-display text-2xl font-bold text-alabaster">12</dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>
