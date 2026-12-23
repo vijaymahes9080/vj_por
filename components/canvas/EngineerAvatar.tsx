@@ -9,8 +9,8 @@ interface EngineerAvatarProps {
   startTimeRef: React.RefObject<number>;
 }
 
-const PORTRAIT_WIDTH = 2.95;
-const PORTRAIT_HEIGHT = 3.33; // Full-size 800x904 aspect ratio showcase
+const PORTRAIT_WIDTH = 2.7;
+const PORTRAIT_HEIGHT = 3.6; // Exact 3:4 (864x1152) full-body studio portrait ratio
 
 /**
  * Creative 3D holographic portrait monolith featuring the engineer's real photo
@@ -29,7 +29,7 @@ export function EngineerAvatar({ reducedMotion = false, startTimeRef }: Engineer
     let loadedTex: THREE.Texture | null = null;
 
     loader.load(
-      `${basePath}/portrait.jpg`,
+      `${basePath}/portrait-3d.jpg`,
       (tex) => {
         if (!active) {
           tex.dispose();
