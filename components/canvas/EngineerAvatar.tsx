@@ -9,8 +9,8 @@ interface EngineerAvatarProps {
   startTimeRef: React.RefObject<number>;
 }
 
-const PORTRAIT_WIDTH = 2.04;
-const PORTRAIT_HEIGHT = 2.3; // Matches 800x904 aspect ratio
+const PORTRAIT_WIDTH = 2.95;
+const PORTRAIT_HEIGHT = 3.33; // Full-size 800x904 aspect ratio showcase
 
 /**
  * Creative 3D holographic portrait monolith featuring the engineer's real photo
@@ -82,7 +82,7 @@ export function EngineerAvatar({ reducedMotion = false, startTimeRef }: Engineer
   const hh = frameH / 2;
 
   return (
-    <group ref={groupRef} position={[1.45, 0.1, 0.1]} rotation={[0, -0.16, 0]}>
+    <group ref={groupRef} position={[1.55, 0.22, 0.12]} rotation={[0, -0.14, 0]}>
       {/* Soft architectural studio halo behind portrait */}
       <mesh position={[0, 0, -0.26]}>
         <planeGeometry args={[frameW + 0.52, frameH + 0.52]} />
@@ -142,13 +142,13 @@ export function EngineerAvatar({ reducedMotion = false, startTimeRef }: Engineer
         <meshBasicMaterial color="#059669" />
       </mesh>
 
-      {/* Architectural projection rings beneath portrait */}
-      <mesh ref={haloRef} position={[0, -1.68, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[1.02, 1.1, 48]} />
+      {/* Architectural projection rings beneath full-size portrait */}
+      <mesh ref={haloRef} position={[0, -1.96, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[1.42, 1.52, 48]} />
         <meshBasicMaterial color="#0284c7" transparent opacity={0.45} side={THREE.DoubleSide} />
       </mesh>
-      <mesh ref={outerRingRef} position={[0, -1.7, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[1.38, 1.42, 64]} />
+      <mesh ref={outerRingRef} position={[0, -1.98, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[1.88, 1.94, 64]} />
         <meshBasicMaterial color="#059669" transparent opacity={0.32} side={THREE.DoubleSide} />
       </mesh>
     </group>
