@@ -4,7 +4,10 @@ import { ArrowRight } from 'lucide-react';
 import { PORTFOLIO } from '@/data/portfolio';
 import { useLabStore } from '@/lib/store';
 import { MetricPanel } from '@/components/ui/MetricPanel';
+import { DisplayHeading, SectionLabel } from '@/components/ui/SectionHeading';
 import { cn } from '@/lib/utils';
+
+const WORKFLOW_STAGES = ['Input', 'Preprocessing', 'Retrieval', 'Model', 'Validation', 'Output'];
 
 export function AILab() {
   const { aiLab } = PORTFOLIO;
@@ -18,51 +21,58 @@ export function AILab() {
     <section
       id="lab"
       aria-labelledby="ai-lab-heading"
-      className="border-t border-line bg-void py-20 sm:py-24"
+      className="border-t border-line bg-surface py-20 md:py-28"
     >
       <div className="lab-shell">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#a794ff]">
-              Zone 04A · Evaluation Rigor
-            </p>
-            <h2
-              id="ai-lab-heading"
-              className="mt-2 text-3xl font-bold uppercase tracking-[-0.03em] text-alabaster sm:text-5xl"
-            >
-              {aiLab.title}
-            </h2>
+            <SectionLabel index="04A">AI Evaluation Lab</SectionLabel>
+            <div className="mt-5">
+              <DisplayHeading id="ai-lab-heading" lead="How I evaluate" accent="AI systems." />
+            </div>
             <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
               {aiLab.subtitle}
             </p>
           </div>
-
-          <div
-            className="inline-flex flex-wrap items-center gap-2 rounded-xl border border-line-strong bg-carbon px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.1em]"
-            aria-label="AI engineering evaluation loop"
-          >
-            {aiLab.workflow.map((step, idx) => (
-              <span key={step} className="inline-flex items-center gap-2">
-                <span className={idx === aiLab.workflow.length - 1 ? 'text-lime' : 'text-cyan'}>
-                  {step}
-                </span>
-                {idx < aiLab.workflow.length - 1 ? (
-                  <ArrowRight className="h-3 w-3 text-muted" aria-hidden="true" />
-                ) : null}
-              </span>
-            ))}
-          </div>
+          <span className="inline-flex w-fit items-center rounded-full border border-line-strong bg-bg px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+            Conceptual demonstration · No live API keys
+          </span>
         </div>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:items-center">
-          {/* Illuminated model core + orbiting evaluation nodes */}
+        {/* Clean editorial AI flow rail */}
+        <div
+          className="mt-10 flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-bg p-4"
+          aria-label="AI workflow stages"
+        >
+          {WORKFLOW_STAGES.map((step, idx) => (
+            <span key={step} className="inline-flex items-center gap-2">
+              <span
+                className={cn(
+                  'rounded-full px-3.5 py-1.5 font-mono text-[11px] font-medium',
+                  idx === WORKFLOW_STAGES.length - 1
+                    ? 'bg-accent-green text-on-ink'
+                    : 'bg-surface text-ink border border-line',
+                )}
+              >
+                {step}
+              </span>
+              {idx < WORKFLOW_STAGES.length - 1 ? (
+                <ArrowRight className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
+              ) : null}
+            </span>
+          ))}
+        </div>
+
+        <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-7">
-            <div className="relative rounded-2xl border border-line bg-[radial-gradient(circle_at_center,rgba(29,155,255,0.14),rgba(118,87,255,0.06)_45%,transparent_72%)] p-6 sm:p-8">
-              <div className="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full border border-cyan/60 bg-carbon shadow-[0_0_48px_-8px_rgba(67,230,255,0.4)]">
-                <div className="text-center font-mono">
-                  <p className="text-[10px] uppercase tracking-[0.14em] text-cyan">MODEL</p>
-                  <p className="text-xs font-semibold text-lime">CORE</p>
-                </div>
+            <div className="rounded-card border border-line bg-bg p-6">
+              <div className="mb-5 flex items-center justify-between">
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                  Select an evaluation module
+                </p>
+                <span className="font-mono text-[10px] text-ink tabular-nums">
+                  {aiLab.modules.length} modules
+                </span>
               </div>
 
               <div
@@ -79,18 +89,21 @@ export function AILab() {
                       aria-pressed={active}
                       onClick={() => setActiveMetricId(mod.id)}
                       className={cn(
-                        'flex min-h-[58px] flex-col items-start justify-between rounded-xl border p-3 text-left transition-all',
+                        'flex min-h-[68px] flex-col items-start justify-between rounded-2xl border p-3 text-left transition-colors',
                         active
-                          ? 'border-lime bg-lime/10 text-alabaster ring-1 ring-lime/50'
-                          : 'border-line bg-carbon/90 text-muted hover:border-cyan/50 hover:text-alabaster',
+                          ? 'border-ink bg-ink text-on-ink'
+                          : 'border-line bg-surface text-ink hover:border-ink',
                       )}
                     >
-                      <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-cyan">
+                      <span
+                        className={cn(
+                          'font-mono text-[10px] font-semibold uppercase tracking-[0.1em]',
+                          active ? 'text-[#c8a97e]' : 'text-accent-green',
+                        )}
+                      >
                         {mod.shortLabel}
                       </span>
-                      <span className="mt-1 text-xs font-medium leading-tight">
-                        {mod.label}
-                      </span>
+                      <span className="mt-1 text-xs font-medium leading-tight">{mod.label}</span>
                     </button>
                   );
                 })}
@@ -102,7 +115,11 @@ export function AILab() {
             <MetricPanel
               metric={selectedMetric}
               fallbackLabel={aiLab.unmeasuredFallback}
-              onReset={selectedMetric.id !== aiLab.modules[0]!.id ? () => setActiveMetricId(aiLab.modules[0]!.id) : undefined}
+              onReset={
+                selectedMetric.id !== aiLab.modules[0]!.id
+                  ? () => setActiveMetricId(aiLab.modules[0]!.id)
+                  : undefined
+              }
             />
           </div>
         </div>

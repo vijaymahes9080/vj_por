@@ -5,10 +5,10 @@ import { X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const TONE_CLASS = {
-  electric: 'text-electric border-electric/40 bg-electric/10',
-  cyan: 'text-cyan border-cyan/40 bg-cyan/10',
-  lime: 'text-lime border-lime/40 bg-lime/10',
-  violet: 'text-violet border-violet/40 bg-violet/10',
+  electric: 'bg-ink text-on-ink',
+  cyan: 'bg-tone-2 text-on-ink',
+  lime: 'bg-accent-green text-on-ink',
+  violet: 'bg-surface-2 text-ink border border-line-strong',
 } as const;
 
 export function MetricPanel({
@@ -24,26 +24,26 @@ export function MetricPanel({
     <div
       role="region"
       aria-label={`${metric.label} evaluation details`}
-      className="rounded-2xl border border-line-strong bg-carbon p-5 sm:p-6"
+      className="rounded-card border border-line-strong bg-surface p-6"
     >
       <div className="flex items-start justify-between gap-3">
-        <div className="space-y-2">
+        <div className="space-y-2.5">
           <span
             className={cn(
-              'inline-flex rounded border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em]',
+              'inline-flex rounded-full px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em]',
               TONE_CLASS[metric.tone],
             )}
           >
             {metric.shortLabel}
           </span>
-          <h3 className="text-xl font-semibold text-alabaster">{metric.label}</h3>
+          <h3 className="font-display text-2xl font-bold text-ink">{metric.label}</h3>
         </div>
         {onReset ? (
           <button
             type="button"
             onClick={onReset}
             aria-label="Reset to first evaluation metric"
-            className="inline-flex h-8 w-8 items-center justify-center rounded border border-line-strong text-muted hover:text-alabaster"
+            className="inline-flex size-8 items-center justify-center rounded-full border border-line text-muted hover:border-ink hover:text-ink"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -52,29 +52,30 @@ export function MetricPanel({
 
       <dl className="mt-5 space-y-4 text-sm">
         <div>
-          <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+          <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
             What it measures
           </dt>
-          <dd className="mt-1 leading-relaxed text-alabaster/90">{metric.meaning}</dd>
+          <dd className="mt-1 leading-relaxed text-ink-soft">{metric.meaning}</dd>
         </div>
         <div>
-          <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+          <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
             Test method
           </dt>
-          <dd className="mt-1 leading-relaxed text-alabaster/90">{metric.testMethod}</dd>
+          <dd className="mt-1 leading-relaxed text-ink-soft">{metric.testMethod}</dd>
         </div>
-        <div className="rounded-xl border border-line bg-void p-4">
-          <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+        <div className="rounded-2xl border border-line bg-bg p-4">
+          <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
             Verified result
           </dt>
-          <dd className="mt-1 font-mono text-sm font-semibold text-lime">
+          <dd className="mt-1 font-mono text-sm font-semibold text-accent-green">
             {metric.verifiedValue ?? fallbackLabel}
           </dd>
         </div>
       </dl>
       {!metric.verifiedValue ? (
         <p className="mt-3 text-xs text-muted">
-          No synthetic values displayed. Supply verified benchmark figures inside data/portfolio.ts.
+          Conceptual demonstration only. Verified benchmarks are published inside data/portfolio.ts
+          once measured.
         </p>
       ) : null}
     </div>

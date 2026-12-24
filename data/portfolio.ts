@@ -40,6 +40,18 @@ export interface JourneyEntry {
  *   is configured during deployment.
  */
 export const PORTFOLIO = {
+  studio: {
+    monogram: 'VP',
+    about: 'About me',
+    bio: 'I’m Vijay, an MCA student at Gandhigram Rural Institute in Tamil Nadu. I build software that connects language models to documents, tools and real workflows.',
+    skills: 'My toolkit',
+    projects: 'Selected work',
+    intro: 'Explore a featured build or filter the collection below. Open a case study to see the architecture and evidence.',
+    archive: 'Code archive',
+    credentials: 'Learning & internships',
+    previous: 'Previous credentials',
+    next: 'Next credentials',
+  },
   brand: {
     labName: 'THE INTELLIGENCE LAB',
     ownerName: 'Vijay Pradhap S',
@@ -47,7 +59,7 @@ export const PORTFOLIO = {
     education: 'MCA (Ongoing) · B.Sc. Computer Science — Gandhigram Rural Institute',
     location: 'Tamil Nadu, India',
     eyebrow: 'AI & SOFTWARE ENGINEER',
-    availability: 'AVAILABLE FOR ENGINEERING OPPORTUNITIES',
+    availability: 'Open to opportunities',
     seoTitle: 'Vijay Pradhap S — AI & Software Engineer | The Intelligence Lab',
     seoDescription:
       'Interactive 3D engineering portfolio of Vijay Pradhap S (AI & Software Engineer) showcasing intelligent systems, 206 public GitHub repositories, RAG and agentic builds, and 182 indexed internship and course credentials.',
@@ -69,20 +81,21 @@ export const PORTFOLIO = {
   },
 
   navigation: [
-    { id: 'identity', label: 'INDEX', zone: 'ZONE 01' },
-    { id: 'capabilities', label: 'CAPABILITIES', zone: 'ZONE 02' },
-    { id: 'projects', label: 'PROJECTS', zone: 'ZONE 03' },
-    { id: 'lab', label: 'LAB', zone: 'ZONE 04' },
-    { id: 'contact', label: 'CONTACT', zone: 'ZONE 05' },
+    { id: 'identity', label: 'Home', zone: '00' },
+    { id: 'identity-card', label: 'About', zone: '01' },
+    { id: 'capabilities', label: 'Skills', zone: '02' },
+    { id: 'projects', label: 'Work', zone: '03' },
+    { id: 'journey', label: 'Journey', zone: '04' },
+    { id: 'contact', label: 'Contact', zone: '05' },
   ] as const,
 
   hero: {
     eyebrow: 'VIJAY PRADHAP S · AI & SOFTWARE ENGINEER',
-    headlineLines: ['I BUILD INTELLIGENT SYSTEMS', 'THAT SURVIVE THE REAL WORLD.'],
+    headlineLines: ['Vijay', 'Pradhap S'],
     supporting:
-      'Engineering reliable AI products, scalable software platforms and production-ready automation—from model integration to deployment.',
-    primaryCta: { label: 'ENTER THE LAB', target: '#identity-card' },
-    secondaryCta: { label: 'EXPLORE SYSTEMS', target: '#projects' },
+      'I build AI search tools, software platforms and automations that turn repetitive work into reusable workflows.',
+    primaryCta: { label: 'About me', target: '#identity-card' },
+    secondaryCta: { label: 'View projects', target: '#projects' },
     rings: [
       'AI SYSTEMS',
       'SOFTWARE ENGINEERING',
@@ -108,7 +121,7 @@ export const PORTFOLIO = {
   },
 
   aiLab: {
-    title: 'AI ENGINEERING LAB',
+    title: 'AI evaluation',
     subtitle:
       'Evaluating intelligent systems beyond single-prompt demonstrations. Metrics orbit the illuminated model core; numbers appear only once verified in project data.',
     workflow: ['EXPERIMENT', 'EVALUATE', 'OBSERVE', 'IMPROVE', 'DEPLOY'],
@@ -131,7 +144,7 @@ export const PORTFOLIO = {
   },
 
   pipeline: {
-    title: 'PRODUCTION ENGINEERING PIPELINE',
+    title: 'How I build',
     subtitle: 'Nine disciplined stages turning experimental models into dependable software systems.',
     principles: [
       'Clean architecture',
@@ -151,9 +164,9 @@ export const PORTFOLIO = {
     ],
     stages: [
       { number: '01', title: 'Understand', principle: 'Define the user bottleneck and non-goals before picking a model.', practices: ['Clean architecture', 'API contracts'] },
-      { number: '02', title: 'Architect', principle: 'Draw data ownership, trust boundaries, and failure fallbacks explicitly.', practices: ['Database modelling', 'Caching'] },
-      { number: '03', title: 'Build', principle: 'Ship typed schemas, deterministic services, and modular UI first.', practices: ['Clean architecture', 'Input validation'] },
-      { number: '04', title: 'Integrate', principle: 'Mount LLMs, RAG indexes, and MCP tools behind swappable adapters.', practices: ['API contracts', 'Background jobs'] },
+      { number: '02', title: 'Research', principle: 'Compare retrieval patterns, data contracts, and failure modes with evidence.', practices: ['Database modelling', 'Caching'] },
+      { number: '03', title: 'Design', principle: 'Draw data ownership, trust boundaries, and failure fallbacks explicitly.', practices: ['Clean architecture', 'API contracts'] },
+      { number: '04', title: 'Build', principle: 'Ship typed schemas, deterministic services, LLMs, and modular UI cleanly.', practices: ['Input validation', 'Background jobs'] },
       { number: '05', title: 'Test', principle: 'Assert happy paths, malformed payloads, timeouts, and claim rejection.', practices: ['Automated testing', 'Failure handling'] },
       { number: '06', title: 'Secure', principle: 'Enforce auth, least privilege, rate limits, CSRF, and PII scrubbing.', practices: ['Authentication and authorization', 'Rate limiting'] },
       { number: '07', title: 'Deploy', principle: 'Promote reproducible builds through automated privacy and quality gates.', practices: ['Deployment strategy', 'Performance optimization'] },
@@ -163,17 +176,17 @@ export const PORTFOLIO = {
   },
 
   kinetic: {
-    words: ['THINK', 'ARCHITECT', 'BUILD', 'EVALUATE', 'DEPLOY'],
-    caption: 'From hypothesis to hardened production surface.',
+    words: ['THINK.', 'DESIGN.', 'BUILD.', 'EVALUATE.', 'DEPLOY.'],
+    caption: 'From hypothesis to dependable software.',
   },
 
   /**
-   * ENGINEERING JOURNEY (Horizontal scroll-pinned on desktop, vertical on mobile).
+   * My journey (Horizontal scroll-pinned on desktop, vertical on mobile).
    * Leave array empty to hide the section automatically.
    */
   journey: {
     title: 'ENGINEERING JOURNEY',
-    subtitle: 'Verified project builds, structured internship tracks, and technical milestones—no fabricated employers or dates.',
+    subtitle: 'Projects, internships and coursework that shaped my engineering practice.',
     entries: [
       {
         id: 'j-01',
@@ -227,7 +240,7 @@ export const PORTFOLIO = {
   },
 
   contact: {
-    headline: 'LET’S ENGINEER SOMETHING INTELLIGENT.',
+    headline: 'Let’s work together.',
     supporting:
       'Open to AI engineering, software engineering and intelligent-product opportunities.',
     purposes: [

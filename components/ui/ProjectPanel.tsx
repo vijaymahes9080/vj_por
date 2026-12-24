@@ -47,7 +47,7 @@ export function ProjectPanel({ project, onClose }: ProjectPanelProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => onClose()}
-            className="absolute inset-0 bg-black/75 backdrop-blur-sm"
+            className="absolute inset-0 bg-ink/50 backdrop-blur-sm"
           />
 
           <motion.aside
@@ -55,20 +55,20 @@ export function ProjectPanel({ project, onClose }: ProjectPanelProps) {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-            className="relative z-10 flex h-full w-full max-w-2xl flex-col overflow-y-auto border-l border-line-strong bg-carbon p-6 sm:p-8"
+            className="relative z-10 flex h-full w-full max-w-2xl flex-col overflow-y-auto border-l border-line-strong bg-surface p-6 text-ink sm:p-8"
           >
             <div className="flex items-start justify-between gap-4 border-b border-line pb-5">
               <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em]">
-                  <span className="rounded border border-electric/40 bg-electric/10 px-2 py-0.5 text-electric">
+                <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                  <span className="rounded-full bg-ink px-2.5 py-0.5 text-on-ink">
                     {project.code}
                   </span>
-                  <span className="text-cyan">{project.category}</span>
-                  <span className="text-muted">· {project.status}</span>
+                  <span>{project.category}</span>
+                  <span>· {project.status}</span>
                 </div>
                 <h2
                   id="project-panel-title"
-                  className="mt-3 text-2xl font-bold tracking-[-0.02em] text-alabaster sm:text-3xl"
+                  className="mt-3 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl"
                 >
                   {project.title}
                 </h2>
@@ -81,35 +81,33 @@ export function ProjectPanel({ project, onClose }: ProjectPanelProps) {
                 type="button"
                 onClick={() => onClose()}
                 aria-label="Close case study panel (Escape)"
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-line-strong bg-void text-alabaster hover:border-lime hover:text-lime"
+                className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-line-strong bg-bg text-ink hover:border-ink hover:bg-ink hover:text-on-ink"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
             <div className="mt-6 space-y-6 text-sm">
-              <div className="rounded-xl border border-lime/25 bg-lime/5 p-4">
-                <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-lime">
+              <div className="rounded-2xl border border-line bg-bg p-4">
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent-green">
                   Verified result
                 </p>
-                <p className="mt-1 font-mono text-sm font-semibold text-alabaster">
-                  {result.text}
-                </p>
+                <p className="mt-1 font-mono text-sm font-semibold text-ink">{result.text}</p>
                 <p className="mt-1 text-xs text-muted">{project.originLabel}</p>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <div className="rounded-xl border border-line bg-void p-4">
-                  <h3 className="font-mono text-[10px] uppercase tracking-[0.12em] text-cyan">
+                <div className="rounded-2xl border border-line bg-bg p-4">
+                  <h3 className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
                     Problem
                   </h3>
-                  <p className="mt-1.5 leading-relaxed text-alabaster/90">{project.problem}</p>
+                  <p className="mt-1.5 leading-relaxed text-ink-soft">{project.problem}</p>
                 </div>
-                <div className="rounded-xl border border-line bg-void p-4">
-                  <h3 className="font-mono text-[10px] uppercase tracking-[0.12em] text-electric">
-                    Engineering solution
+                <div className="rounded-2xl border border-line bg-bg p-4">
+                  <h3 className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent-green">
+                    Solution
                   </h3>
-                  <p className="mt-1.5 leading-relaxed text-alabaster/90">{project.solution}</p>
+                  <p className="mt-1.5 leading-relaxed text-ink-soft">{project.solution}</p>
                 </div>
               </div>
 
@@ -117,35 +115,35 @@ export function ProjectPanel({ project, onClose }: ProjectPanelProps) {
 
               <dl className="space-y-4">
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-violet">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
                     AI component
                   </dt>
-                  <dd className="mt-1 leading-relaxed text-alabaster/90">{project.aiComponent}</dd>
+                  <dd className="mt-1 leading-relaxed text-ink-soft">{project.aiComponent}</dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
-                    Key technical challenge &amp; design trade-off
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                    Key challenge &amp; trade-off
                   </dt>
-                  <dd className="mt-1 leading-relaxed text-alabaster/90">
+                  <dd className="mt-1 leading-relaxed text-ink-soft">
                     {project.keyChallenge} — {project.tradeoff}
                   </dd>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="rounded-xl border border-line bg-void p-4">
-                    <dt className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-electric">
+                  <div className="rounded-2xl border border-line bg-bg p-4">
+                    <dt className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ink">
                       <TestTube2 className="h-3.5 w-3.5" aria-hidden="true" />
-                      Testing method
+                      Testing
                     </dt>
-                    <dd className="mt-1.5 text-xs leading-relaxed text-alabaster/90">
+                    <dd className="mt-1.5 text-xs leading-relaxed text-muted">
                       {project.testingMethod}
                     </dd>
                   </div>
-                  <div className="rounded-xl border border-line bg-void p-4">
-                    <dt className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-lime">
+                  <div className="rounded-2xl border border-line bg-bg p-4">
+                    <dt className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-accent-green">
                       <Shield className="h-3.5 w-3.5" aria-hidden="true" />
-                      Security consideration
+                      Security
                     </dt>
-                    <dd className="mt-1.5 text-xs leading-relaxed text-alabaster/90">
+                    <dd className="mt-1.5 text-xs leading-relaxed text-muted">
                       {project.securityConsideration}
                     </dd>
                   </div>
@@ -156,7 +154,7 @@ export function ProjectPanel({ project, onClose }: ProjectPanelProps) {
                 {project.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded border border-line-strong bg-void px-2.5 py-1 font-mono text-[11px] text-alabaster/85"
+                    className="rounded-full border border-line bg-bg px-3 py-1 font-mono text-[11px] text-ink-soft"
                   >
                     {tech}
                   </span>
@@ -168,7 +166,7 @@ export function ProjectPanel({ project, onClose }: ProjectPanelProps) {
                   href={`/projects/${project.slug}/`}
                   prefetch={false}
                   onClick={() => onClose(true)}
-                  className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-lime px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-void hover:bg-[#d8ff66]"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-ink px-5 py-2 text-xs font-medium text-on-ink hover:bg-ink-soft"
                 >
                   Open full case study
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -178,10 +176,9 @@ export function ProjectPanel({ project, onClose }: ProjectPanelProps) {
                     href={repoHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg border border-line-strong bg-void px-4 py-2 font-mono text-xs uppercase tracking-[0.08em] text-alabaster hover:border-electric"
+                    className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-ink/80 px-4 py-2 text-xs font-medium text-ink hover:bg-ink hover:text-on-ink"
                   >
-                    GitHub
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    GitHub <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 ) : null}
                 {demoHref ? (
@@ -189,10 +186,9 @@ export function ProjectPanel({ project, onClose }: ProjectPanelProps) {
                     href={demoHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg border border-line-strong bg-void px-4 py-2 font-mono text-xs uppercase tracking-[0.08em] text-cyan hover:border-cyan"
+                    className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-line-strong px-4 py-2 text-xs font-medium text-ink hover:border-ink"
                   >
-                    Live demo
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    Live demo <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 ) : null}
               </div>

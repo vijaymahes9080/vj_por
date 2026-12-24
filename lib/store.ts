@@ -2,7 +2,13 @@
 
 import { create } from 'zustand';
 
-export type LabZoneId = 'identity' | 'capabilities' | 'projects' | 'lab' | 'contact';
+export type LabZoneId =
+  | 'identity'
+  | 'identity-card'
+  | 'capabilities'
+  | 'projects'
+  | 'journey'
+  | 'contact';
 
 interface LabState {
   activeZone: LabZoneId;

@@ -1,10 +1,10 @@
 'use client';
 
-import { Box, Contrast, Volume2, VolumeX, Zap } from 'lucide-react';
+import { Box, Contrast, EyeOff, Volume2, VolumeX, Zap } from 'lucide-react';
 import { useLabStore } from '@/lib/store';
 import { cn } from '@/lib/utils';
 
-export function MotionToggle() {
+export function MotionToggle({ compact = false }: { compact?: boolean }) {
   const scene3DEnabled = useLabStore((s) => s.scene3DEnabled);
   const liteMode = useLabStore((s) => s.liteMode);
   const reducedMotion = useLabStore((s) => s.reducedMotion);
@@ -19,17 +19,19 @@ export function MotionToggle() {
 
   const btn = (active: boolean) =>
     cn(
-      'inline-flex min-h-[32px] items-center gap-1 rounded border px-2 font-mono text-[10px] font-medium uppercase tracking-[0.08em] transition-colors',
+      compact
+        ? 'flex w-full items-center justify-between rounded-xl border px-3 py-2 text-xs font-medium transition-colors'
+        : 'inline-flex min-h-[34px] items-center gap-1.5 rounded-full border px-3 text-[11px] font-medium transition-colors',
       active
-        ? 'border-lime/60 bg-lime/15 text-lime'
-        : 'border-line bg-carbon text-muted hover:border-line-strong hover:text-alabaster',
+        ? 'border-ink bg-ink text-on-ink'
+        : 'border-line bg-bg text-ink-soft hover:border-ink hover:text-ink',
     );
 
   return (
     <div
       role="group"
       aria-label="Laboratory display and accessibility controls"
-      className="flex flex-wrap items-center gap-1.5"
+      className={compact ? 'grid gap-1.5' : 'flex flex-wrap items-center gap-1.5'}
     >
       <button
         type="button"
@@ -38,8 +40,11 @@ export function MotionToggle() {
         onClick={toggle3D}
         className={btn(scene3DEnabled)}
       >
-        <Box className="h-3 w-3" aria-hidden="true" />
-        <span>3D {scene3DEnabled ? 'ON' : 'OFF'}</span>
+        <span className="inline-flex items-center gap-2">
+          <Box className="h-3.5 w-3.5" aria-hidden="true" />
+          3D Scene
+        </span>
+        <span className="font-mono text-[10px] opacity-80">{scene3DEnabled ? 'ON' : 'OFF'}</span>
       </button>
 
       <button
@@ -49,8 +54,11 @@ export function MotionToggle() {
         onClick={toggleLiteMode}
         className={btn(liteMode)}
       >
-        <Zap className="h-3 w-3" aria-hidden="true" />
-        <span>Lite</span>
+        <span className="inline-flex items-center gap-2">
+          <Zap className="h-3.5 w-3.5" aria-hidden="true" />
+          Lite Mode
+        </span>
+        <span className="font-mono text-[10px] opacity-80">{liteMode ? 'ON' : 'OFF'}</span>
       </button>
 
       <button
@@ -60,7 +68,11 @@ export function MotionToggle() {
         onClick={toggleReducedMotion}
         className={btn(reducedMotion)}
       >
-        <span>RM</span>
+        <span className="inline-flex items-center gap-2">
+          <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
+          Reduced Motion
+        </span>
+        <span className="font-mono text-[10px] opacity-80">{reducedMotion ? 'ON' : 'OFF'}</span>
       </button>
 
       <button
@@ -70,24 +82,32 @@ export function MotionToggle() {
         onClick={toggleHighContrast}
         className={btn(highContrast)}
       >
-        <Contrast className="h-3 w-3" aria-hidden="true" />
-        <span className="sr-only">Contrast</span>
+        <span className="inline-flex items-center gap-2">
+          <Contrast className="h-3.5 w-3.5" aria-hidden="true" />
+          High Contrast
+        </span>
+        <span className="font-mono text-[10px] opacity-80">{highContrast ? 'ON' : 'OFF'}</span>
       </button>
 
       <button
         type="button"
         aria-pressed={soundEnabled}
-        aria-label={soundEnabled ? 'Mute sound cues (currently enabled)' : 'Sound disabled by default'}
+        aria-label={
+          soundEnabled ? 'Mute sound cues (currently enabled)' : 'Sound disabled by default'
+        }
         onClick={toggleSound}
         className={btn(soundEnabled)}
         title="No audio autoplays"
       >
-        {soundEnabled ? (
-          <Volume2 className="h-3 w-3" aria-hidden="true" />
-        ) : (
-          <VolumeX className="h-3 w-3" aria-hidden="true" />
-        )}
-        <span className="sr-only">Sound</span>
+        <span className="inline-flex items-center gap-2">
+          {soundEnabled ? (
+            <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+          ) : (
+            <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+          )}
+          Sound Cues
+        </span>
+        <span className="font-mono text-[10px] opacity-80">{soundEnabled ? 'ON' : 'OFF'}</span>
       </button>
     </div>
   );

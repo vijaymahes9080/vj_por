@@ -22,6 +22,7 @@ import {
 } from '@/lib/validation';
 import { useLabStore } from '@/lib/store';
 import { safeExternalUrl } from '@/lib/utils';
+import { DisplayHeading, SectionLabel } from '@/components/ui/SectionHeading';
 
 function PlatformIcon({ id }: { id: string }) {
   if (id === 'github') {
@@ -73,7 +74,6 @@ export function Contact() {
   const enabledPlatforms = contact.platformLinks.filter(
     (p) => p.enabled && safeExternalUrl(p.url) !== null,
   );
-  const optionalPlatforms = contact.platformLinks.filter((p) => !p.enabled);
 
   async function onSubmit(values: ContactInput) {
     const res = await submitContactWithGuards(
@@ -95,28 +95,23 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="border-t border-line bg-carbon py-20 sm:py-28"
+      className="border-t border-line bg-bg py-20 md:py-28"
     >
       <div className="lab-shell grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <p className="font-mono text-xs uppercase tracking-[0.16em] text-lime">
-            Zone 05 · Contact Terminal
-          </p>
-          <h2
-            id="contact-heading"
-            className="mt-2 text-3xl font-bold uppercase leading-[1.02] tracking-[-0.03em] text-alabaster sm:text-5xl"
-          >
-            {contact.headline}
-          </h2>
+          <SectionLabel index="06">Contact</SectionLabel>
+          <div className="mt-5">
+            <DisplayHeading
+              id="contact-heading"
+              lead="Let's build something"
+              accent="intelligent."
+            />
+          </div>
           <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
             {contact.supporting}
           </p>
 
-          {/* Verified platform links */}
           <div className="mt-8 space-y-2.5">
-            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-              Engineering Platforms
-            </p>
             {enabledPlatforms.map((platform) => {
               const safeUrl = safeExternalUrl(platform.url);
               if (!safeUrl) return null;
@@ -126,58 +121,43 @@ export function Contact() {
                   href={safeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between gap-3 rounded-xl border border-line-strong bg-void px-4 py-3 text-sm text-alabaster transition-colors hover:border-cyan"
+                  className="group flex items-center justify-between gap-3 rounded-2xl border border-line bg-surface px-4 py-3.5 text-sm text-ink transition-colors hover:border-ink hover:bg-ink hover:text-on-ink"
                 >
                   <span className="flex items-center gap-3">
-                    <span className="text-cyan">
-                      <PlatformIcon id={platform.id} />
-                    </span>
+                    <PlatformIcon id={platform.id} />
                     <span>
                       <strong className="block font-semibold">{platform.label}</strong>
-                      <span className="font-mono text-[10px] text-muted">{platform.handle}</span>
+                      <span className="font-mono text-[10px] text-muted group-hover:text-on-ink/70">
+                        {platform.handle}
+                      </span>
                     </span>
                   </span>
-                  <ArrowUpRight className="h-4 w-4 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-lime" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4 text-muted group-hover:text-on-ink" aria-hidden="true" />
                 </a>
               );
             })}
           </div>
 
-          {optionalPlatforms.length > 0 ? (
-            <div className="mt-4 flex flex-wrap gap-1.5">
-              {optionalPlatforms.map((p) => (
-                <span
-                  key={p.id}
-                  className="rounded border border-dashed border-line-strong bg-void/50 px-2.5 py-1 font-mono text-[10px] text-muted"
-                >
-                  {p.label} (slot ready)
-                </span>
-              ))}
-            </div>
-          ) : null}
-
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setTerminalOpen(true)}
-              className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-line-strong bg-void px-4 py-2 font-mono text-xs uppercase tracking-[0.1em] text-cyan hover:border-lime hover:text-lime"
-            >
-              <Terminal className="h-4 w-4" aria-hidden="true" />
-              Launch CLI terminal
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setTerminalOpen(true)}
+            className="mt-6 inline-flex min-h-[42px] items-center gap-2 rounded-full border border-ink/80 px-5 py-2 text-xs font-medium text-ink transition-colors hover:bg-ink hover:text-on-ink"
+          >
+            <Terminal className="h-4 w-4" aria-hidden="true" />
+            Launch CLI terminal
+          </button>
         </div>
 
         <div className="lg:col-span-7">
           <form
             onSubmit={handleSubmit(onSubmit)}
             noValidate
-            className="rounded-2xl border border-line-strong bg-void p-6 sm:p-8"
+            className="rounded-card border border-line-strong bg-surface p-6 sm:p-8"
           >
             <div className="mb-6 flex items-center justify-between gap-2 border-b border-line pb-4 font-mono text-[10px] uppercase tracking-[0.12em]">
-              <span className="inline-flex items-center gap-2 text-lime">
+              <span className="inline-flex items-center gap-2 text-accent-green">
                 <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                Encrypted-transport ready · No email in source
+                Zero raw email in source
               </span>
               <span className="text-muted">RHF + Zod</span>
             </div>
@@ -185,20 +165,29 @@ export function Contact() {
             {/* Honeypot spam trap */}
             <div className="hidden" aria-hidden="true">
               <label htmlFor="lab-hp">Leave blank</label>
-              <input id="lab-hp" type="text" tabIndex={-1} autoComplete="off" {...register('honeypot')} />
+              <input
+                id="lab-hp"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                {...register('honeypot')}
+              />
             </div>
 
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
-                <label htmlFor="sender-label" className="block font-mono text-[11px] uppercase tracking-[0.08em] text-alabaster">
-                  Team / Label <span className="text-muted">(optional)</span>
+                <label
+                  htmlFor="sender-label"
+                  className="block font-mono text-[11px] uppercase tracking-[0.08em] text-ink"
+                >
+                  Name / Team <span className="text-muted">(optional)</span>
                 </label>
                 <input
                   id="sender-label"
                   type="text"
                   placeholder="Hiring team or project"
                   aria-invalid={Boolean(errors.senderLabel)}
-                  className="mt-1.5 min-h-[44px] w-full rounded-lg border border-line-strong bg-carbon px-3.5 text-sm text-alabaster placeholder:text-dim focus:border-cyan focus:outline-none"
+                  className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line-strong bg-bg px-3.5 text-sm text-ink placeholder:text-muted focus:border-ink focus:outline-none"
                   {...register('senderLabel')}
                 />
                 {errors.senderLabel ? (
@@ -207,8 +196,11 @@ export function Contact() {
               </div>
 
               <div>
-                <label htmlFor="reply-channel" className="block font-mono text-[11px] uppercase tracking-[0.08em] text-alabaster">
-                  Reply email / HTTPS URL <span className="text-danger">*</span>
+                <label
+                  htmlFor="reply-channel"
+                  className="block font-mono text-[11px] uppercase tracking-[0.08em] text-ink"
+                >
+                  Reply channel <span className="text-danger">*</span>
                 </label>
                 <input
                   id="reply-channel"
@@ -216,7 +208,7 @@ export function Contact() {
                   placeholder="team@company.example"
                   aria-invalid={Boolean(errors.replyChannel)}
                   aria-describedby={errors.replyChannel ? 'err-reply' : undefined}
-                  className="mt-1.5 min-h-[44px] w-full rounded-lg border border-line-strong bg-carbon px-3.5 text-sm text-alabaster placeholder:text-dim focus:border-cyan focus:outline-none"
+                  className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line-strong bg-bg px-3.5 text-sm text-ink placeholder:text-muted focus:border-ink focus:outline-none"
                   {...register('replyChannel')}
                 />
                 {errors.replyChannel ? (
@@ -228,16 +220,19 @@ export function Contact() {
             </div>
 
             <div className="mt-5">
-              <label htmlFor="contact-purpose" className="block font-mono text-[11px] uppercase tracking-[0.08em] text-alabaster">
-                Purpose <span className="text-danger">*</span>
+              <label
+                htmlFor="contact-purpose"
+                className="block font-mono text-[11px] uppercase tracking-[0.08em] text-ink"
+              >
+                Opportunity type <span className="text-danger">*</span>
               </label>
               <select
                 id="contact-purpose"
-                className="mt-1.5 min-h-[44px] w-full rounded-lg border border-line-strong bg-carbon px-3.5 text-sm text-alabaster focus:border-cyan focus:outline-none"
+                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-line-strong bg-bg px-3.5 text-sm text-ink focus:border-ink focus:outline-none"
                 {...register('purpose')}
               >
                 {contact.purposes.map((p) => (
-                  <option key={p} value={p} className="bg-carbon">
+                  <option key={p} value={p}>
                     {p}
                   </option>
                 ))}
@@ -245,7 +240,10 @@ export function Contact() {
             </div>
 
             <div className="mt-5">
-              <label htmlFor="contact-msg" className="block font-mono text-[11px] uppercase tracking-[0.08em] text-alabaster">
+              <label
+                htmlFor="contact-msg"
+                className="block font-mono text-[11px] uppercase tracking-[0.08em] text-ink"
+              >
                 Message <span className="text-danger">*</span>
               </label>
               <textarea
@@ -254,7 +252,7 @@ export function Contact() {
                 placeholder="Describe the engineering problem, role scope, or system goal..."
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? 'err-msg' : undefined}
-                className="mt-1.5 w-full rounded-lg border border-line-strong bg-carbon px-3.5 py-2.5 text-sm text-alabaster placeholder:text-dim focus:border-cyan focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-line-strong bg-bg px-3.5 py-2.5 text-sm text-ink placeholder:text-muted focus:border-ink focus:outline-none"
                 {...register('message')}
               />
               {errors.message ? (
@@ -270,10 +268,10 @@ export function Contact() {
                 aria-live="polite"
                 className={
                   outcome.tone === 'success'
-                    ? 'mt-5 flex items-start gap-2.5 rounded-lg border border-lime/40 bg-lime/10 p-3.5 text-xs text-lime'
+                    ? 'mt-5 flex items-start gap-2.5 rounded-xl border border-accent-green/40 bg-accent-green/10 p-3.5 text-xs text-accent-green'
                     : outcome.tone === 'warning'
-                      ? 'mt-5 flex items-start gap-2.5 rounded-lg border border-cyan/40 bg-cyan/10 p-3.5 text-xs text-cyan'
-                      : 'mt-5 flex items-start gap-2.5 rounded-lg border border-danger/40 bg-danger/10 p-3.5 text-xs text-danger'
+                      ? 'mt-5 flex items-start gap-2.5 rounded-xl border border-line-strong bg-bg p-3.5 text-xs text-ink'
+                      : 'mt-5 flex items-start gap-2.5 rounded-xl border border-danger/40 bg-danger/10 p-3.5 text-xs text-danger'
                 }
               >
                 {outcome.tone === 'success' ? (
@@ -294,10 +292,10 @@ export function Contact() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-lg bg-lime px-6 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-void hover:bg-[#d8ff66] disabled:opacity-50"
+                className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-full bg-ink px-7 py-2.5 text-xs font-medium text-on-ink transition-colors hover:bg-ink-soft disabled:opacity-50"
               >
-                <Send className="h-4 w-4" aria-hidden="true" />
-                {isSubmitting ? 'Sending…' : 'Transmit'}
+                <Send className="h-3.5 w-3.5" aria-hidden="true" />
+                {isSubmitting ? 'Sending…' : 'Send message'}
               </button>
             </div>
           </form>

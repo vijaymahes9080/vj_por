@@ -9,17 +9,15 @@ interface EngineerAvatarProps {
   startTimeRef: React.RefObject<number>;
 }
 
-const PORTRAIT_WIDTH = 2.7;
-const PORTRAIT_HEIGHT = 3.6; // Exact 3:4 (864x1152) full-body studio portrait ratio
+const PORTRAIT_HEIGHT = 3.55;
+const PORTRAIT_WIDTH = PORTRAIT_HEIGHT * (800 / 904);
 
 /**
- * Creative 3D holographic portrait monolith featuring the engineer's real photo
- * framed with layered depth, neon rim edges, corner brackets, and floor projection rings.
+ * Clean, sculptural 3D portrait monolith featuring Vijay's approved portrait
+ * completely unobstructed (zero wireframes or diagonal lines across the face).
  */
 export function EngineerAvatar({ reducedMotion = false, startTimeRef }: EngineerAvatarProps) {
   const groupRef = useRef<THREE.Group | null>(null);
-  const haloRef = useRef<THREE.Mesh | null>(null);
-  const outerRingRef = useRef<THREE.Mesh | null>(null);
   const pointerRef = useRef({ x: 0, y: 0 });
   const [texture, setTexture] = useState<THREE.Texture | null>(null);
 
@@ -39,7 +37,7 @@ export function EngineerAvatar({ reducedMotion = false, startTimeRef }: Engineer
     let loadedTex: THREE.Texture | null = null;
 
     loader.load(
-      `${basePath}/portrait-3d.jpg`,
+      `${basePath}/portrait.jpg`,
       (tex) => {
         if (!active) {
           tex.dispose();
@@ -54,9 +52,7 @@ export function EngineerAvatar({ reducedMotion = false, startTimeRef }: Engineer
         setTexture(tex);
       },
       undefined,
-      () => {
-        // Keep sleek dark monolith backing gracefully if texture fails to load
-      },
+      () => {},
     );
 
     return () => {
@@ -72,101 +68,62 @@ export function EngineerAvatar({ reducedMotion = false, startTimeRef }: Engineer
     const easedEnter = 1 - Math.pow(1 - enter, 3);
 
     if (groupRef.current) {
-      groupRef.current.scale.setScalar(0.92 + easedEnter * 0.08);
+      groupRef.current.scale.setScalar(0.94 + easedEnter * 0.06);
       if (!reducedMotion) {
         const px = pointerRef.current.x;
         const py = pointerRef.current.y;
-        const targetY = 0.22 + Math.sin(state.clock.elapsedTime * 0.85) * 0.06 - (1 - easedEnter) * 0.25;
-        const targetRotY = -0.14 + px * 0.12 + Math.sin(state.clock.elapsedTime * 0.4) * 0.03;
-        const targetRotX = -py * 0.07;
+        const targetY =
+          0.12 + Math.sin(state.clock.elapsedTime * 0.85) * 0.06 - (1 - easedEnter) * 0.22;
+        const targetRotY = -0.1 + px * 0.16 + Math.sin(state.clock.elapsedTime * 0.4) * 0.025;
+        const targetRotX = -py * 0.09;
 
-        groupRef.current.position.y += (targetY - groupRef.current.position.y) * Math.min(1, dt * 6);
-        groupRef.current.rotation.y += (targetRotY - groupRef.current.rotation.y) * Math.min(1, dt * 5);
-        groupRef.current.rotation.x += (targetRotX - groupRef.current.rotation.x) * Math.min(1, dt * 5);
+        groupRef.current.position.y +=
+          (targetY - groupRef.current.position.y) * Math.min(1, dt * 6);
+        groupRef.current.rotation.y +=
+          (targetRotY - groupRef.current.rotation.y) * Math.min(1, dt * 5);
+        groupRef.current.rotation.x +=
+          (targetRotX - groupRef.current.rotation.x) * Math.min(1, dt * 5);
       }
-    }
-    if (haloRef.current && !reducedMotion) {
-      haloRef.current.rotation.z += dt * 0.34;
-    }
-    if (outerRingRef.current && !reducedMotion) {
-      outerRingRef.current.rotation.z -= dt * 0.2;
     }
   });
 
-  const frameW = PORTRAIT_WIDTH + 0.18;
-  const frameH = PORTRAIT_HEIGHT + 0.18;
-  const hw = frameW / 2;
-  const hh = frameH / 2;
+  const frameW = PORTRAIT_WIDTH + 0.22;
+  const frameH = PORTRAIT_HEIGHT + 0.22;
 
   return (
-    <group ref={groupRef} position={[1.55, 0.22, 0.12]} rotation={[0, -0.14, 0]}>
-      {/* Soft architectural studio halo behind portrait */}
-      <mesh position={[0, 0, -0.26]}>
-        <planeGeometry args={[frameW + 0.52, frameH + 0.52]} />
-        <meshBasicMaterial color="#0284c7" transparent opacity={0.12} side={THREE.DoubleSide} />
+    <group ref={groupRef} position={[0, 0.12, 0.1]} rotation={[0, -0.1, 0]}>
+      {/* Deep offset navy architectural shadow slab behind portrait */}
+      <mesh position={[0.16, -0.16, -0.34]}>
+        <boxGeometry args={[frameW, frameH, 0.08]} />
+        <meshStandardMaterial color="#121a2e" metalness={0.25} roughness={0.65} />
       </mesh>
 
-      {/* Secondary offset indigo wireframe frame (layered motion-poster depth) */}
-      <mesh position={[-0.18, -0.14, -0.18]}>
-        <boxGeometry args={[frameW, frameH, 0.02]} />
-        <meshBasicMaterial color="#4f46e5" wireframe transparent opacity={0.4} />
+      {/* Warm cream matte monolith body */}
+      <mesh position={[0, 0, -0.09]}>
+        <boxGeometry args={[frameW, frameH, 0.16]} />
+        <meshStandardMaterial color="#fbf8f2" metalness={0.08} roughness={0.42} />
       </mesh>
 
-      {/* Frosted brushed aluminum studio monolith slab */}
-      <mesh position={[0, 0, -0.06]}>
-        <boxGeometry args={[frameW, frameH, 0.11]} />
-        <meshStandardMaterial
-          color="#e2e8f0"
-          metalness={0.35}
-          roughness={0.28}
-          emissive="#0284c7"
-          emissiveIntensity={0.04}
-        />
+      {/* Fine recessed brass/gold trim border behind photo plane */}
+      <mesh position={[0, 0, -0.005]}>
+        <planeGeometry args={[PORTRAIT_WIDTH + 0.06, PORTRAIT_HEIGHT + 0.06]} />
+        <meshStandardMaterial color="#957852" metalness={0.55} roughness={0.35} />
       </mesh>
 
-      {/* Crisp portrait photo layer */}
-      <mesh position={[0, 0, 0.006]}>
+      {/* Completely unobstructed approved portrait plane */}
+      <mesh position={[0, 0, 0.012]}>
         <planeGeometry args={[PORTRAIT_WIDTH, PORTRAIT_HEIGHT]} />
         {texture ? (
           <meshBasicMaterial map={texture} toneMapped={false} />
         ) : (
-          <meshStandardMaterial color="#cbd5e1" emissive="#0284c7" emissiveIntensity={0.08} />
+          <meshStandardMaterial color="#efe8db" roughness={0.8} />
         )}
       </mesh>
 
-      {/* Crisp electric-blue hairline bezel */}
-      <mesh position={[0, 0, 0.022]}>
-        <boxGeometry args={[PORTRAIT_WIDTH + 0.04, PORTRAIT_HEIGHT + 0.04, 0.015]} />
-        <meshBasicMaterial color="#0284c7" wireframe transparent opacity={0.45} />
-      </mesh>
-
-      {/* Precision corner brackets (emerald & electric blue) */}
-      {([
-        [-hw, hh],
-        [hw, hh],
-        [-hw, -hh],
-        [hw, -hh],
-      ] as [number, number][]).map(([cx, cy], idx) => (
-        <mesh key={idx} position={[cx, cy, 0.06]}>
-          <boxGeometry args={[0.18, 0.18, 0.045]} />
-          <meshBasicMaterial color={idx % 2 === 0 ? '#059669' : '#0284c7'} />
-        </mesh>
-      ))}
-
-      {/* Minimal vertical studio accent rail */}
-      <mesh position={[hw + 0.14, 0, 0.02]}>
-        <boxGeometry args={[0.045, 1.4, 0.045]} />
-        <meshBasicMaterial color="#059669" />
-      </mesh>
-
-      {/* Architectural projection rings beneath full-size portrait */}
-      <mesh ref={haloRef} position={[0, -1.96, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[1.42, 1.52, 48]} />
-        <meshBasicMaterial color="#0284c7" transparent opacity={0.45} side={THREE.DoubleSide} />
-      </mesh>
-      <mesh ref={outerRingRef} position={[0, -1.98, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[1.88, 1.94, 64]} />
-        <meshBasicMaterial color="#059669" transparent opacity={0.32} side={THREE.DoubleSide} />
+      {/* Subtle architectural plinth shadow ring below monolith */}
+      <mesh position={[0, -2.05, -0.1]} rotation={[-Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[1.25, 1.32, 64]} />
+        <meshBasicMaterial color="#121a2e" transparent opacity={0.14} side={THREE.DoubleSide} />
       </mesh>
     </group>
   );

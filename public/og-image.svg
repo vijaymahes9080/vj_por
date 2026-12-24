@@ -1,25 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
-  <rect width="1200" height="630" fill="#050505"/>
-  <defs>
-    <radialGradient id="labGlow" cx="0%" cy="0%" r="100%" gradientTransform="translate(920 260) scale(480 380)">
-      <stop stop-color="#1D9BFF" stop-opacity="0.32"/>
-      <stop offset="0.55" stop-color="#7657FF" stop-opacity="0.14"/>
-      <stop offset="1" stop-color="#050505" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#labGlow)"/>
-  <g stroke="#1D9BFF" stroke-opacity="0.18" stroke-width="1">
-    <path d="M0 500H1200M0 550H1200M160 440V630M360 440V630M560 440V630M760 440V630M960 440V630"/>
-  </g>
-  <rect x="80" y="138" width="290" height="32" rx="16" fill="#C7FF2E" fill-opacity="0.12" stroke="#C7FF2E" stroke-opacity="0.55"/>
-  <text x="102" y="159" fill="#C7FF2E" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="600" letter-spacing="1.6">THE INTELLIGENCE LAB // 3D</text>
-  <text x="80" y="256" fill="#F4F4F2" font-family="Inter, system-ui, sans-serif" font-size="56" font-weight="700" letter-spacing="-1.6">I BUILD INTELLIGENT</text>
-  <text x="80" y="322" fill="#43E6FF" font-family="Inter, system-ui, sans-serif" font-size="56" font-weight="700" letter-spacing="-1.6">SYSTEMS THAT SURVIVE.</text>
-  <text x="80" y="388" fill="#A1A8B3" font-family="Inter, system-ui, sans-serif" font-size="22">AI Engineering · Production Software · 12 Systems · 182 Indexed Records</text>
-  <text x="80" y="572" fill="#7B8492" font-family="ui-monospace, Menlo, monospace" font-size="14">VIJAY PRADHAP S  ·  AI &amp; SOFTWARE ENGINEER  ·  206 REPOS · 182 CREDENTIALS</text>
-  <g transform="translate(940 270)">
-    <polygon points="0,-105 90,-52 90,52 0,105 -90,52 -90,-52" stroke="#43E6FF" stroke-width="2" fill="#0B0D10" fill-opacity="0.7"/>
-    <circle cx="0" cy="0" r="145" stroke="#1D9BFF" stroke-opacity="0.5" stroke-width="1.5"/>
-    <circle cx="0" cy="0" r="24" fill="#C7FF2E"/>
-  </g>
+  <rect width="1200" height="630" fill="#F4EFE6"/>
+  <rect x="36" y="36" width="1128" height="558" rx="28" fill="#FBF8F2" stroke="#DDD5C6" stroke-width="2"/>
+  <circle cx="116" cy="116" r="32" fill="#121A2E"/>
+  <text x="116" y="125" text-anchor="middle" fill="#F8F5EE" font-family="Georgia, serif" font-style="italic" font-size="24">VP</text>
+  <text x="168" y="122" fill="#625F59" font-family="ui-monospace, Menlo, monospace" font-size="14" letter-spacing="2.4">THE INTELLIGENCE LAB</text>
+  <text x="84" y="290" fill="#121A2E" font-family="system-ui, -apple-system, sans-serif" font-size="78" font-weight="700" letter-spacing="-3">Vijay Pradhap S.</text>
+  <text x="84" y="362" fill="#32604E" font-family="Georgia, serif" font-style="italic" font-size="44">AI &amp; Software Engineer</text>
+  <text x="84" y="432" fill="#625F59" font-family="system-ui, -apple-system, sans-serif" font-size="22">Intelligent software connecting AI models, data, and real-world applications.</text>
+  <text x="84" y="534" fill="#625F59" font-family="ui-monospace, Menlo, monospace" font-size="14" letter-spacing="1.4">206 PUBLIC REPOSITORIES  ·  182 INDEXED CREDENTIALS  ·  TAMIL NADU, INDIA</text>
 </svg>

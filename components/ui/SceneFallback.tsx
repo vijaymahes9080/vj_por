@@ -3,27 +3,25 @@
 import { PORTFOLIO } from '@/data/portfolio';
 
 export function SceneFallback({ reason }: { reason?: string }) {
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+
   return (
     <div
-      className="lab-grid-bg relative flex h-full w-full items-center justify-center overflow-hidden bg-void"
       role="img"
-      aria-label="Static schematic representation of The Intelligence Lab"
+      aria-label={PORTFOLIO.brand.ownerName}
+      title={reason}
+      className="relative grid h-full w-full place-items-center bg-bg p-6"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none h-72 w-72 rounded-full border border-electric/25 bg-[radial-gradient(circle,rgba(29,155,255,0.16),rgba(118,87,255,0.06)_45%,transparent_72%)] sm:h-96 sm:w-96"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute h-52 w-52 rounded-full border border-cyan/30 sm:h-64 sm:w-64"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute h-24 w-24 rounded-full border border-lime/40 bg-lime/5"
-      />
-      <div className="absolute bottom-6 left-6 right-6 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-        <span>{PORTFOLIO.hero.rings.join(' · ')}</span>
-        {reason ? <span className="text-cyan">{reason}</span> : null}
+      {reason ? <span className="sr-only">{reason}</span> : null}
+      <div className="relative w-full max-w-[340px] rounded-[24px] border border-line-strong bg-surface p-3 shadow-sm">
+        <div
+          className="aspect-[800/904] w-full overflow-hidden rounded-[16px] border border-line bg-cover bg-center"
+          style={{ backgroundImage: `url("${basePath}/portrait.jpg")` }}
+        />
+        <div className="mt-3 flex items-center justify-between px-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          <span>{PORTFOLIO.brand.ownerName}</span>
+          <span className="text-accent-green">2D view</span>
+        </div>
       </div>
     </div>
   );

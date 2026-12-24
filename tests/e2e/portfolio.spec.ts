@@ -56,7 +56,8 @@ test.describe('The Intelligence Lab E2E & WCAG verification', () => {
       base.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious'),
     ).toEqual([]);
 
-    // Toggle High Contrast and re-check
+    // Open preferences menu, toggle High Contrast and re-check
+    await page.getByRole('button', { name: /Open display preferences/i }).click();
     await page.getByRole('button', { name: /Enable high contrast/i }).click();
     await expect(page.locator('html')).toHaveClass(/high-contrast/);
     await page.waitForTimeout(250);
@@ -75,14 +76,16 @@ test.describe('The Intelligence Lab E2E & WCAG verification', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/', { waitUntil: 'networkidle' });
 
-    // 3D ON/OFF toggle swaps to SceneFallback
+    // 3D ON/OFF toggle swaps to SceneFallback (inside Preferences popover)
+    await page.getByRole('button', { name: /Open display preferences/i }).click();
     await page.getByRole('button', { name: /Disable 3D scene/i }).click();
-    await expect(page.getByText(/3D visualization paused/i)).toBeVisible();
+    await expect(page.getByText(/2D view/i)).toBeVisible();
     await page.getByRole('button', { name: /Enable 3D scene/i }).click();
+    await page.keyboard.press('Escape');
 
     // Identity Card flip via button
     await page.getByRole('button', { name: /Flip access card/i }).click();
-    await expect(page.getByText(/Authorized capability domains/i)).toBeVisible();
+    await expect(page.getByText(/Authorized capability domains/i).first()).toBeVisible();
 
     // Periodic Table click -> evidence panel updates
     await page.getByRole('button', { name: /RAG|Retrieval-Augmented Generation/i }).first().click();
@@ -106,7 +109,7 @@ test.describe('The Intelligence Lab E2E & WCAG verification', () => {
     await expect(page.locator('#github-repos').getByText(/RepoVision/i).first()).toBeVisible();
 
     // Safe terminal
-    await page.getByRole('button', { name: /Open interactive engineering terminal/i }).click();
+    await page.getByRole('button', { name: /Launch CLI terminal/i }).click();
     await page.locator('#lab-terminal-input').fill('projects');
     await page.keyboard.press('Enter');
     await expect(page.getByRole('log')).toContainText('SYS-01');

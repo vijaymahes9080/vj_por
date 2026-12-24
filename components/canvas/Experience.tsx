@@ -87,7 +87,7 @@ export default function Experience() {
       <div
         className="relative h-full w-full"
         role="img"
-        aria-label="Interactive 3D laboratory showing a faceless digital engineer hologram, glowing neural core, rotating labeled rings, and horizon floor grid"
+        aria-label="Interactive 3D portrait of Vijay Pradhap S"
       >
         <Canvas
           dpr={budget.dpr}

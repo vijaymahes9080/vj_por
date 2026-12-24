@@ -28,14 +28,14 @@ function runSafeCommand(cmd: TerminalCommand): { lines: string[]; jumpTarget?: s
     case 'help':
       return {
         lines: [
-          'Available safe commands (no real shell execution):',
+          'Available safe commands (read-only sandbox):',
           '  help          Show command index',
-          '  about         System identity & lab objective',
-          '  skills        List Periodic Table element groups',
-          '  projects      Summarize flagship systems',
-          '  architecture  Show production pipeline stages',
+          '  about         Identity & education overview',
+          '  skills        List Periodic Table elements',
+          '  projects      List featured & archived systems',
+          '  architecture  Show 9-stage engineering pipeline',
           '  lab           Summarize AI evaluation modules',
-          '  contact       Show contact terminal & platforms',
+          '  contact       Show verified links & endpoint status',
           '  clear         Clear terminal output',
         ],
       };
@@ -45,7 +45,7 @@ function runSafeCommand(cmd: TerminalCommand): { lines: string[]; jumpTarget?: s
           `${PORTFOLIO.brand.ownerName} — ${PORTFOLIO.brand.title}`,
           `${PORTFOLIO.brand.education} · ${PORTFOLIO.brand.location}`,
           PORTFOLIO.hero.supporting,
-          'No raw personal email, phone number, or offer-letter IDs exposed.',
+          'Zero raw personal email, phone number, or offer-letter IDs exposed.',
         ],
         jumpTarget: '#identity-card',
       };
@@ -109,8 +109,8 @@ export function Terminal() {
       id: 0,
       command: 'boot',
       lines: [
-        'THE INTELLIGENCE LAB // SAFE COMMAND INTERFACE v1.0',
-        'Type "help" (or press Tab to autocomplete). All GUI links mirror these commands.',
+        'THE INTELLIGENCE LAB // READ-ONLY COMMAND INTERFACE',
+        'Type "help" (Tab to autocomplete). Every command mirrors visible site sections.',
       ],
     },
   ]);
@@ -195,7 +195,7 @@ export function Terminal() {
     <AnimatePresence>
       {open ? (
         <div
-          className="fixed inset-0 z-[80] flex items-center justify-center p-4"
+          className="fixed inset-0 z-[90] flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
           aria-label="Safe engineering terminal"
@@ -207,7 +207,7 @@ export function Terminal() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setOpen(false)}
-            className="absolute inset-0 bg-black/75 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#121a2e]/60 backdrop-blur-sm"
           />
 
           <motion.div
@@ -215,30 +215,30 @@ export function Terminal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.18 }}
-            className="relative z-10 flex max-h-[82vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-line-strong bg-[#07090d] shadow-2xl"
+            className="relative z-10 flex max-h-[82vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-[#2b3550] bg-[#121a2e] text-[#f8f5ee] shadow-2xl"
           >
-            <div className="flex items-center justify-between gap-3 border-b border-line bg-carbon px-4 py-3">
-              <div className="flex items-center gap-2 font-mono text-xs text-alabaster">
-                <TerminalIcon className="h-4 w-4 text-lime" aria-hidden="true" />
+            <div className="flex items-center justify-between gap-3 border-b border-[#f8f5ee]/15 px-5 py-3.5">
+              <div className="flex items-center gap-2 font-mono text-xs text-[#f8f5ee]">
+                <TerminalIcon className="h-4 w-4 text-[#c8a97e]" aria-hidden="true" />
                 <span>lab-terminal (read-only sandbox)</span>
               </div>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close terminal"
-                className="inline-flex h-8 w-8 items-center justify-center rounded border border-line-strong text-muted hover:border-lime hover:text-lime"
+                className="inline-flex size-8 items-center justify-center rounded-full border border-[#f8f5ee]/25 text-[#f8f5ee]/80 hover:border-[#f8f5ee] hover:text-[#f8f5ee]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="flex flex-wrap gap-1.5 border-b border-line bg-void px-4 py-2">
+            <div className="flex flex-wrap gap-1.5 border-b border-[#f8f5ee]/10 px-5 py-2.5">
               {TERMINAL_COMMANDS.map((cmd) => (
                 <button
                   key={cmd}
                   type="button"
                   onClick={() => execute(cmd)}
-                  className="rounded border border-line bg-carbon px-2 py-1 font-mono text-[10px] text-cyan hover:border-cyan"
+                  className="rounded-full border border-[#f8f5ee]/20 px-2.5 py-1 font-mono text-[10px] text-[#f8f5ee]/85 hover:border-[#c8a97e] hover:text-[#c8a97e]"
                 >
                   {cmd}
                 </button>
@@ -248,15 +248,15 @@ export function Terminal() {
             <div
               role="log"
               aria-live="polite"
-              className="flex-1 space-y-4 overflow-y-auto p-4 font-mono text-xs leading-relaxed"
+              className="flex-1 space-y-4 overflow-y-auto p-5 font-mono text-xs leading-relaxed"
             >
               {logs.map((entry) => (
                 <div key={entry.id} className="space-y-1">
-                  <p className="text-lime">
-                    <span className="text-muted">lab&gt;</span> {entry.command}
+                  <p className="text-[#c8a97e]">
+                    <span className="text-[#f8f5ee]/50">lab&gt;</span> {entry.command}
                   </p>
                   {entry.lines.map((line, i) => (
-                    <p key={i} className="whitespace-pre-wrap text-alabaster/90">
+                    <p key={i} className="whitespace-pre-wrap text-[#f8f5ee]/90">
                       {line}
                     </p>
                   ))}
@@ -265,7 +265,7 @@ export function Terminal() {
                       href={isHome ? entry.jumpTarget : `/${entry.jumpTarget}`}
                       prefetch={false}
                       onClick={() => setOpen(false)}
-                      className="inline-block pt-1 text-[11px] text-electric underline"
+                      className="inline-block pt-1 text-[11px] text-[#c8a97e] underline"
                     >
                       Jump to {entry.jumpTarget}
                     </Link>
@@ -274,8 +274,11 @@ export function Terminal() {
               ))}
             </div>
 
-            <form onSubmit={handleSubmit} className="flex items-center gap-2 border-t border-line bg-carbon px-4 py-3">
-              <label htmlFor="lab-terminal-input" className="font-mono text-xs text-lime">
+            <form
+              onSubmit={handleSubmit}
+              className="flex items-center gap-2 border-t border-[#f8f5ee]/15 px-5 py-3.5"
+            >
+              <label htmlFor="lab-terminal-input" className="font-mono text-xs text-[#c8a97e]">
                 lab&gt;
               </label>
               <input
@@ -288,11 +291,11 @@ export function Terminal() {
                 placeholder="help (Tab to autocomplete)"
                 autoComplete="off"
                 spellCheck={false}
-                className="flex-1 bg-transparent font-mono text-xs text-alabaster placeholder:text-dim focus:outline-none"
+                className="flex-1 bg-transparent font-mono text-xs text-[#f8f5ee] placeholder:text-[#f8f5ee]/45 focus:outline-none"
               />
               <button
                 type="submit"
-                className="rounded border border-electric/50 bg-electric/15 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-cyan hover:bg-electric/25"
+                className="rounded-full bg-[#f8f5ee] px-4 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-[#121a2e] hover:bg-[#e8e1d4]"
               >
                 Run
               </button>
